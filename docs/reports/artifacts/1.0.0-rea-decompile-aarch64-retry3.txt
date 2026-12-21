@@ -1,0 +1,59 @@
+$ env -u REA_GHIDRA_NATIVEAOT_JAR TMPDIR=$PWD/docs/reports/artifacts/.tmp-rea-1.0.0 timeout 600 rea decompile --provider ghidra docs/reports/artifacts/1.0.0-arch-aarch64.elf greet_arabic
+evidence_id: ev_4dd008eb0b3aa534e70e454ee549d5a068ba9a9a084c6e961e8483a65ddaf2f0
+evidence_format: 2
+subject:
+  identity:
+    kind: file
+    sha256: 180ebc39e9c26a8d0dccb816127a14c28947bd97878e69f352ee7d82c53f2cc7
+    selection: null
+    format: elf
+    architecture: arm64
+  name: 1.0.0-arch-aarch64.elf
+  local_path: /home/hatch/workspace/nuitka-decompiler/docs/reports/artifacts/1.0.0-arch-aarch64.elf
+provider:
+  id: ghidra
+  name: Ghidra
+  version: "12.2"
+analysis_profile:
+  provider:
+    id: ghidra
+    name: Ghidra
+    version: "12.2"
+  parameters:
+    target_kind: executable
+    target_format: elf
+    architecture: arm64
+    available_architectures[1]: arm64
+    import_mode: ephemeral-source-immutable
+    producer:
+      rea_version: 6.10.1
+      sources_sha256: 8b451ef55e5f17d5542f85109427b24ccca6c0bfc8afa11a49db664755cd7779
+    annotation_policy: atomic-function-entry-metadata
+    loader_relocation_semantics: volatile-unapplied-relocation-destinations
+    no_return_repair: returning-imports-decoded-return
+    process_launch: inspected-jvm-launch-support
+    decompiler_jump_loads: true
+    loader: auto-from-header
+    language_id: auto-from-header
+    compiler_spec_id: auto-default
+    analyzer_preset: ghidra-default
+    function_coordinate_context:
+      kind: native-function-coordinate-context-v1
+      selected_image: null
+      mapping_sha256: 55a7964dc0bcdf067484a281c658e6ca8457a49405e0ea9dbd080366ee4c3198
+  digest: e08be776e4570f0e089700f9d21a9da7a567a7110f6d404acf95410d076b1d3c
+predicate_type: rea.analysis
+operation: procedure_pseudo_code
+parameters:
+  procedure: greet_arabic
+caller_input_path: docs/reports/artifacts/1.0.0-arch-aarch64.elf
+raw_result: null
+normalized_result: "\nundefined1 * greet_arabic(void)\n\n{\n  return &DAT_00100980;\n}\n\n"
+confidence: observed
+authority: shipped-artifact
+environment: null
+limitations[7]: The session serves operations only after Ghidra reports default auto-analysis complete; incomplete analysis does not expose partial results.,"Ghidra Program checkpoint mode is disabled: closing discards metadata edits; original executable bytes are unchanged. For stock ELF/PE/Mach-O on Linux/macOS, set REA_GHIDRA_CHECKPOINT_DIR to a private absolute directory before starting REA (restart MCP after changing its startup environment).",Cancelling an active Ghidra request terminates its ephemeral database and discards session annotations. The selected target remains open; the next provider query imports the original artifact again.,"Default-space addresses use lowercase 0x-prefixed hexadecimal; other address spaces use <percent-encoded-space>:0x<hex>.","Pseudocode is Ghidra decompiler output, not original source and not text-equivalent to Hopper output.",External functions and functions without an analyzable body return null; other decompiler failures remain explicit.,"Known provider defect ghidra-10154 (jump-table-unrecovered-function-truncated): Ghidra 12.2 leaves an aarch64 switch unrecovered when it is a byte-offset bounded by and-0xff. The function body stops at the indirect branch. Upstream issue https://github.com/NationalSecurityAgency/ghidra/issues/10154 is open and names a Swift -O swift-enum switch; it has no fix commit and no milestone. REA reproduced the unrecovered jump table on the exact 12.2 build with an AArch64 ELF object of that instruction shape. A compare-bounded byte table still recovers. This record stays on every admitted build until a release is known to clear it."
+relationship_coverage: null
+locations: []
+evidence_links: []
+exit=0

@@ -1,0 +1,61 @@
+error: Analysis failed
+code: invalid_request
+category: invalid_input
+message: "No procedure exists at the requested address: ram:0x1103b0; Ghidra image base: 0x100000. Choose an observed analysis address. CLI: rea search <path> . --kind procedures --mode regex --provider ghidra --json; MCP: list_procedures. Inspect the loaded base and source mappings with CLI rea analyze <path> --provider ghidra --json and rea inspect-native-load-image <path> --provider ghidra --json, or MCP binary_overview and inspect_native_load_image. Repeat the original target options. For decompile, select source coordinates explicitly with --file-offset=0x... or MCP procedure file-offset:0x...."
+retryable: false
+remediation:
+  action: "Choose an observed name or address from the current Ghidra inventory. CLI: rea search <path> . --kind procedures --mode regex --provider ghidra. MCP: use search_procedures or list_procedures. An inventory miss leaves the function's presence in the artifact unknown."
+details:
+  operation: procedure_pseudo_code
+  issues[1]:
+    - path[1]: procedure
+      reason: invalid_value
+      message: "No procedure exists at the requested address: ram:0x1103b0; Ghidra image base: 0x100000. Choose an observed analysis address. CLI: rea search <path> . --kind procedures --mode regex --provider ghidra --json; MCP: list_procedures. Inspect the loaded base and source mappings with CLI rea analyze <path> --provider ghidra --json and rea inspect-native-load-image <path> --provider ghidra --json, or MCP binary_overview and inspect_native_load_image. Repeat the original target options. For decompile, select source coordinates explicitly with --file-offset=0x... or MCP procedure file-offset:0x...."
+      observed:
+        procedure: "ram:0x1103b0"
+  related_operations[2]: list_procedures,search_procedures
+  diagnostics:
+    diagnostic_scope: request
+    target_path: /home/hatch/workspace/nuitka-decompiler/fixtures/build/module/sample_app.cpython-312-x86_64-linux-gnu.so
+    target_sha256: 94af9c1ee43157859ee2feb353bd443720bf499b6a5f564c7163be3f7a603f36
+    transport: unix-socket
+    provider_version: "12.2"
+    profile_digest: df071f9cc125582c8aa1d9564b5f609c8fde12e8380d2727d35adb838d64d882
+    run_id: c8bd03a3-b54b-4d1f-b5b3-22fa40a449cb
+    runtime_root: /tmp/rea-ghidra-A2Fj04
+    endpoint_path: /tmp/rea-ghidra-A2Fj04/bridge.sock
+    project_root: /tmp/rea-ghidra-A2Fj04/project
+    ghidra_log_path: /tmp/rea-ghidra-A2Fj04/ghidra.log
+    script_log_path: /tmp/rea-ghidra-A2Fj04/script.log
+    process_id: 15103
+    configured_jvm_max_heap: 2G
+    exit_code: null
+    exit_signal: null
+    stop_requested: false
+    diagnostic_truncated: false
+    output_incomplete: false
+    failure_output:
+      stdout:
+        text: ""
+        bytes: 0
+        retained_bytes: 0
+      stderr:
+        text: ""
+        bytes: 0
+        retained_bytes: 0
+      complete: true
+      launcher_failures:
+        failures: []
+        truncated: false
+      observed_oome: []
+    failure_cause:
+      name: GhidraRemoteError
+      message: "No procedure exists at the requested address: ram:0x1103b0; Ghidra image base: 0x100000. Choose an observed analysis address. CLI: rea search <path> . --kind procedures --mode regex --provider ghidra --json; MCP: list_procedures. Inspect the loaded base and source mappings with CLI rea analyze <path> --provider ghidra --json and rea inspect-native-load-image <path> --provider ghidra --json, or MCP binary_overview and inspect_native_load_image. Repeat the original target options. For decompile, select source coordinates explicitly with --file-offset=0x... or MCP procedure file-offset:0x...."
+      code: procedure_not_found
+    failure_kind: remote
+    failure_message: "No procedure exists at the requested address: ram:0x1103b0; Ghidra image base: 0x100000. Choose an observed analysis address. CLI: rea search <path> . --kind procedures --mode regex --provider ghidra --json; MCP: list_procedures. Inspect the loaded base and source mappings with CLI rea analyze <path> --provider ghidra --json and rea inspect-native-load-image <path> --provider ghidra --json, or MCP binary_overview and inspect_native_load_image. Repeat the original target options. For decompile, select source coordinates explicitly with --file-offset=0x... or MCP procedure file-offset:0x...."
+    remote_code: procedure_not_found
+    remote_message: "No procedure exists at the requested address: ram:0x1103b0; Ghidra image base: 0x100000. Choose an observed analysis address. CLI: rea search <path> . --kind procedures --mode regex --provider ghidra --json; MCP: list_procedures. Inspect the loaded base and source mappings with CLI rea analyze <path> --provider ghidra --json and rea inspect-native-load-image <path> --provider ghidra --json, or MCP binary_overview and inspect_native_load_image. Repeat the original target options. For decompile, select source coordinates explicitly with --file-offset=0x... or MCP procedure file-offset:0x...."
+  related_cli_commands:
+    list_procedures: rea list-procedures
+    search_procedures: rea search --kind procedures

@@ -1,0 +1,32 @@
+pwntools version: 4.15.0
+arch: amd64 bits: 64 endian: little os: linux
+type: DYN
+entry: 0x0
+sections: [('.note.gnu.property', '0x2a8', 32), ('.note.gnu.build-id', '0x2c8', 36), ('.gnu.hash', '0x2f0', 36), ('.dynsym', '0x318', 5016), ('.dynstr', '0x16b0', 3611), ('.gnu.version', '0x24cc', 418), ('.gnu.version_r', '0x2670', 96), ('.rela.dyn', '0x26d0', 12480), ('.rela.plt', '0x5790', 3480), ('.init', '0x7000', 27), ('.plt', '0x7020', 2336), ('.plt.got', '0x7940', 16)]
+num symbols (symtab/dynsym merged view): 561
+interesting symbols: ['PyImport_ExecCodeModule', 'PyImport_ExecCodeModuleObject', 'PyImport_FrozenModules', 'PyImport_GetModuleDict', 'PyImport_ImportFrozenModule', 'PyImport_ImportModule', 'PyInit_sample_app', 'PyModuleDef_Init', 'PyModuleDef_Type', 'PyModule_ExecDef', 'PyModule_FromDefAndSpec2', 'PyModule_GetDef', 'PyModule_GetDict', 'PyModule_GetFilenameObject', 'PyModule_GetName', 'PyModule_GetState', 'PyModule_NewObject', 'PyModule_Type', 'got.PyImport_ExecCodeModule', 'got.PyImport_ExecCodeModuleObject', 'got.PyImport_FrozenModules', 'got.PyImport_GetModuleDict', 'got.PyImport_ImportFrozenModule', 'got.PyImport_ImportModule', 'got.PyModuleDef_Init', 'got.PyModuleDef_Type', 'got.PyModule_ExecDef', 'got.PyModule_FromDefAndSpec2', 'got.PyModule_GetDef', 'got.PyModule_GetDict']
+  PyImport_ExecCodeModule 0x7d94
+  PyImport_ExecCodeModuleObject 0x7b74
+  PyImport_FrozenModules 0x5ce58
+  PyImport_GetModuleDict 0x7b94
+  PyImport_ImportFrozenModule 0x7ed4
+  PyImport_ImportModule 0x7ea4
+  PyInit_sample_app 0x14ee0
+  PyModuleDef_Init 0x7a24
+  PyModuleDef_Type 0x5ced0
+  PyModule_ExecDef 0x80a4
+PLT entries: 146
+PLT sample: ['PyArg_ParseTuple', 'PyArg_ParseTupleAndKeywords', 'PyArg_UnpackTuple', 'PyByteArray_FromObject', 'PyByteArray_FromStringAndSize', 'PyBytes_FromString', 'PyCMethod_New', 'PyCapsule_New', 'PyComplex_FromDoubles', 'PyDict_New', 'PyErr_BadArgument', 'PyErr_Format', 'PyErr_NoMemory', 'PyErr_Print', 'PyErr_PrintEx']
+GOT entries: 207
+libraries: {}
+checksec:
+ RELRO:      Partial RELRO
+Stack:      Canary found
+NX:         NX enabled
+PIE:        PIE enabled
+FORTIFY:    Enabled
+SHSTK:      Enabled
+IBT:        Enabled
+search b'sample_app' ['0x1b80', '0x5296b', '0x5436e', '0x54541']
+search b'Calculator' ['0x5439d', '0x543c8', '0x543eb', '0x543f7', '0x5463b']
+search b'\xd9\x85\xd8\xb1\xd8\xad\xd8\xa8\xd8\xa7\xd9\x8b' ['0x54574']

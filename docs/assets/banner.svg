@@ -1,0 +1,85 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1280" height="400" viewBox="0 0 1280 400" role="img" aria-labelledby="title desc">
+  <title id="title">nuitka-decompiler</title>
+  <desc id="desc">Recover readable Python from Nuitka-compiled binaries: standalone, onefile and extension modules.</desc>
+  <defs>
+    <linearGradient id="bg" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#0b1026"/>
+      <stop offset="0.52" stop-color="#10233f"/>
+      <stop offset="1" stop-color="#0d3b4c"/>
+    </linearGradient>
+    <linearGradient id="accent" x1="0" y1="0" x2="1" y2="0">
+      <stop offset="0" stop-color="#2dd4bf"/>
+      <stop offset="0.55" stop-color="#4cc9f0"/>
+      <stop offset="1" stop-color="#ffd166"/>
+    </linearGradient>
+    <pattern id="dots" width="34" height="34" patternUnits="userSpaceOnUse">
+      <circle cx="3" cy="3" r="2" fill="#7dd3fc" opacity="0.16"/>
+    </pattern>
+  </defs>
+
+  <rect width="1280" height="400" fill="url(#bg)"/>
+  <rect width="1280" height="400" fill="url(#dots)"/>
+  <rect x="0" y="392" width="1280" height="8" fill="url(#accent)"/>
+
+  <!-- Icon motif: binary block -> recovered .py module -->
+  <g transform="translate(56 72)">
+    <rect x="0" y="0" width="256" height="256" rx="54" fill="#0a1628" stroke="#2dd4bf" stroke-opacity="0.55" stroke-width="3"/>
+    <rect x="34" y="66" width="92" height="110" rx="14" fill="#111c33" stroke="#38bdf8" stroke-opacity="0.8" stroke-width="3"/>
+    <g font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="20" font-weight="700">
+      <text x="48" y="102" fill="#7dd3fc">1010</text>
+      <text x="48" y="130" fill="#e2e8f0">0110</text>
+      <text x="48" y="158" fill="#7dd3fc">1101</text>
+    </g>
+    <path d="M126 121h30" stroke="#2dd4bf" stroke-width="9" stroke-linecap="round"/>
+    <path d="M146 104l24 17-24 17z" fill="#2dd4bf"/>
+    <g>
+      <path d="M168 48h34l26 26v134a12 12 0 0 1-12 12h-48a12 12 0 0 1-12-12V60a12 12 0 0 1 12-12z" fill="#f8fafc"/>
+      <path d="M202 48v26h26z" fill="#cbd5e1"/>
+      <g stroke-linecap="round" stroke-width="8">
+        <path d="M172 104h38" stroke="#2f6fed"/>
+        <path d="M182 128h40" stroke="#f59e0b"/>
+        <path d="M182 152h28" stroke="#94a3b8"/>
+      </g>
+      <text x="192" y="202" text-anchor="middle" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="21" font-weight="800" fill="#0f2a4a">.py</text>
+    </g>
+    <path d="M42 232c34-18 54 8 88-6s54-12 74 2" fill="none" stroke="#ffd166" stroke-width="6" stroke-linecap="round"/>
+  </g>
+
+  <!-- Title block -->
+  <g font-family="'Segoe UI', Arial, Helvetica, sans-serif">
+    <text x="356" y="132" font-size="58" font-weight="800" fill="#f8fafc" letter-spacing="-1">nuitka-decompiler</text>
+    <text x="358" y="178" font-size="23" fill="#cbd5e1">Recover readable Python from Nuitka-compiled binaries</text>
+    <text x="358" y="214" font-size="18" fill="#94a3b8">Constants · structure · function bodies · complete strings inventory</text>
+  </g>
+
+  <!-- Capability chips -->
+  <g font-family="'Segoe UI', Arial, Helvetica, sans-serif" font-size="17" font-weight="600">
+    <rect x="356" y="244" width="318" height="40" rx="20" fill="#0f2a4a" stroke="#2dd4bf" stroke-opacity="0.6"/>
+    <text x="515" y="270" text-anchor="middle" fill="#99f6e4">standalone · onefile · .so / .pyd</text>
+    <rect x="690" y="244" width="330" height="40" rx="20" fill="#0f2a4a" stroke="#4cc9f0" stroke-opacity="0.6"/>
+    <text x="855" y="270" text-anchor="middle" fill="#bae6fd">x86_64 · x86 · aarch64 · arm32</text>
+  </g>
+  <text x="358" y="330" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="18" fill="#7dd3fc">pip install nuitka-decompiler</text>
+
+  <!-- Terminal card -->
+  <g transform="translate(1052 64)">
+    <rect x="0" y="0" width="196" height="272" rx="18" fill="#081120" stroke="#334155" stroke-width="2"/>
+    <circle cx="24" cy="24" r="6" fill="#f87171"/>
+    <circle cx="46" cy="24" r="6" fill="#ffd166"/>
+    <circle cx="68" cy="24" r="6" fill="#2dd4bf"/>
+    <g font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="15">
+      <text x="18" y="66" fill="#2dd4bf">$ nuitka-</text>
+      <text x="18" y="88" fill="#e2e8f0">  decompiler</text>
+      <text x="18" y="110" fill="#e2e8f0">  -i ./my_app</text>
+      <text x="18" y="132" fill="#e2e8f0">  -o ./recovered</text>
+      <text x="18" y="154" fill="#ffd166">  -j 4</text>
+    </g>
+    <rect x="18" y="176" width="160" height="12" rx="6" fill="#1e293b"/>
+    <rect x="18" y="176" width="160" height="12" rx="6" fill="url(#accent)"/>
+    <g font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="14">
+      <text x="18" y="214" fill="#94a3b8">100% · report</text>
+      <text x="18" y="238" fill="#7dd3fc">__main__.py</text>
+      <text x="18" y="260" fill="#7dd3fc">strings.json</text>
+    </g>
+  </g>
+</svg>

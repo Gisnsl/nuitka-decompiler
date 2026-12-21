@@ -1,0 +1,119 @@
+$ timeout 300 analyzeHeadless /tmp/ghidra-proj-1.0.0-aarch64 arch_aarch64 -import docs/reports/artifacts/1.0.0-arch-aarch64.elf -scriptPath /tmp/ghidra-scripts-1.0.0 -postScript ExportArch.java <out> name:main name:greet_arabic name:classify_value -deleteProject
+openjdk version "25.0.5.1" 2026-11-17 LTS
+OpenJDK Runtime Environment Temurin-25.0.5.1+2 (build 25.0.5.1+2-LTS)
+OpenJDK 64-Bit Server VM Temurin-25.0.5.1+2 (build 25.0.5.1+2-LTS, mixed mode)
+INFO  Using log config file: jar:file:/home/hatch/workspace/tools/ghidra/ghidra_12.2_PUBLIC/Ghidra/Framework/Generic/lib/Generic.jar!/generic.log4j.xml (LoggingInitialization)  
+INFO  Using log file: /root/.config/ghidra/ghidra_12.2_PUBLIC/application.log (LoggingInitialization)  
+INFO  Loading user preferences: /root/.config/ghidra/ghidra_12.2_PUBLIC/preferences (Preferences)  
+INFO  Searching for classes... (ClassSearcher)  
+INFO  Class search complete (8894 ms) (ClassSearcher)  
+INFO  Initializing SSL Context (DefaultSSLContextInitializer)  
+INFO  Initializing Random Number Generator... (SecureRandomFactory)  
+INFO  Random Number Generator initialization complete: NativePRNGNonBlocking (SecureRandomFactory)  
+INFO  Loaded 121 trusted CA certificate(s) from /etc/ssl/certs/ca-certificates.crt (UnixSystemTrustKeyStoreUtil)  
+INFO  Loaded 121 trusted CA certificates from the OS trust store. (DefaultTrustManagerFactory)  
+INFO  Loaded 117 trusted CA certificates from the Java default trust store. (DefaultTrustManagerFactory)  
+INFO  Starting cache cleanup: /var/tmp/root-ghidra/fscache2 (FileCacheMaintenanceDaemon)  
+INFO  Finished cache cleanup, estimated storage used: 0 (FileCacheMaintenanceDaemon)  
+INFO  Headless startup complete (42687 ms) (AnalyzeHeadless)  
+INFO  Class searcher loaded 60 extension points (19 false positives) (ClassSearcher)  
+INFO  HEADLESS Script Paths:
+    /home/hatch/workspace/tools/ghidra/ghidra_12.2_PUBLIC/Ghidra/Features/MicrosoftCodeAnalyzer/ghidra_scripts
+    /home/hatch/workspace/tools/ghidra/ghidra_12.2_PUBLIC/Ghidra/Debug/Debugger-rmi-trace/ghidra_scripts
+    /home/hatch/workspace/tools/ghidra/ghidra_12.2_PUBLIC/Ghidra/Debug/Debugger/ghidra_scripts
+    /home/hatch/workspace/tools/ghidra/ghidra_12.2_PUBLIC/Ghidra/Processors/PIC/ghidra_scripts
+    /home/hatch/workspace/tools/ghidra/ghidra_12.2_PUBLIC/Ghidra/Features/WildcardAssembler/ghidra_scripts
+    /home/hatch/workspace/tools/ghidra/ghidra_12.2_PUBLIC/Ghidra/Processors/8051/ghidra_scripts
+    /tmp/ghidra-scripts-1.0.0
+    /home/hatch/workspace/tools/ghidra/ghidra_12.2_PUBLIC/Ghidra/Features/PyGhidra/ghidra_scripts
+    /home/hatch/workspace/tools/ghidra/ghidra_12.2_PUBLIC/Ghidra/Processors/DATA/ghidra_scripts
+    /home/hatch/workspace/tools/ghidra/ghidra_12.2_PUBLIC/Ghidra/Features/GnuDemangler/ghidra_scripts
+    /home/hatch/workspace/tools/ghidra/ghidra_12.2_PUBLIC/Ghidra/Features/DecompilerDependent/ghidra_scripts
+    /home/hatch/workspace/tools/ghidra/ghidra_12.2_PUBLIC/Ghidra/Features/VersionTracking/ghidra_scripts
+    /home/hatch/workspace/tools/ghidra/ghidra_12.2_PUBLIC/Ghidra/Features/PDB/ghidra_scripts
+    /home/hatch/workspace/tools/ghidra/ghidra_12.2_PUBLIC/Ghidra/Processors/Atmel/ghidra_scripts
+    /home/hatch/workspace/tools/ghidra/ghidra_12.2_PUBLIC/Ghidra/Features/BytePatterns/ghidra_scripts
+    /home/hatch/workspace/tools/ghidra/ghidra_12.2_PUBLIC/Ghidra/Features/BSim/ghidra_scripts
+    /home/hatch/workspace/tools/ghidra/ghidra_12.2_PUBLIC/Ghidra/Features/Swift/ghidra_scripts
+    /home/hatch/workspace/tools/ghidra/ghidra_12.2_PUBLIC/Ghidra/Features/Base/ghidra_scripts
+    /home/hatch/workspace/tools/ghidra/ghidra_12.2_PUBLIC/Ghidra/Features/SystemEmulation/ghidra_scripts
+    /home/hatch/workspace/tools/ghidra/ghidra_12.2_PUBLIC/Ghidra/Processors/JVM/ghidra_scripts
+    /home/hatch/workspace/tools/ghidra/ghidra_12.2_PUBLIC/Ghidra/Features/FunctionID/ghidra_scripts
+    /home/hatch/workspace/tools/ghidra/ghidra_12.2_PUBLIC/Ghidra/Features/Decompiler/ghidra_scripts
+    /home/hatch/workspace/tools/ghidra/ghidra_12.2_PUBLIC/Ghidra/Features/FileFormats/ghidra_scripts (HeadlessAnalyzer)  
+INFO  HEADLESS: execution starts (HeadlessAnalyzer)  
+INFO  Creating temporary project: /tmp/ghidra-proj-1.0.0-aarch64/arch_aarch64 (HeadlessAnalyzer)  
+INFO  Creating project: /tmp/ghidra-proj-1.0.0-aarch64/arch_aarch64 (DefaultProject)  
+INFO  REPORT: Processing input files:  (HeadlessAnalyzer)  
+INFO       project: /tmp/ghidra-proj-1.0.0-aarch64/arch_aarch64 (HeadlessAnalyzer)  
+INFO  IMPORTING: file:///home/hatch/workspace/nuitka-decompiler/docs/reports/artifacts/1.0.0-arch-aarch64.elf (HeadlessAnalyzer)  
+INFO  Using Loader: Executable and Linking Format (ELF) (ProgramLoader)  
+INFO  Using Language/Compiler: AARCH64:LE:64:v8A:default (ProgramLoader)  
+INFO  Using Library Search Path: [., /bin, /lib, /lib64, /lib/x86_64-linux-gnu, /lib/aarch64-linux-gnu, /usr/bin, /usr/lib, /usr/X11R6/bin, /usr/X11R6/lib, /usr/java/packages/lib, /usr/lib64] (ProgramLoader)  
+INFO  Additional info:
+Loading file:///home/hatch/workspace/nuitka-decompiler/docs/reports/artifacts/1.0.0-arch-aarch64.elf?MD5=db0ce59e6a2b3278e63fb4971f1e5ad2...
+Failed to properly markup GNU Hash table at 00100298: Insufficent memory at address 001002b4 (length: 44 bytes)
+Setting block .init_array to read-only
+Setting block .fini_array to read-only
+Setting block .dynamic to read-only
+------------------------------------------------
+
+Linking the External Programs of '1.0.0-arch-aarch64.elf' to imported libraries...
+  [libc.so.6] -> not found in project
+------------------------------------------------
+
+Resolving External Symbols of [/1.0.0-arch-aarch64.elf] - 7 unresolved symbols, no external libraries configured - skipping
+ (ProgramLoader)  
+INFO  IMPORTING: Loaded 0 additional files (HeadlessAnalyzer)  
+INFO  ANALYZING all memory and code: file:///home/hatch/workspace/nuitka-decompiler/docs/reports/artifacts/1.0.0-arch-aarch64.elf (HeadlessAnalyzer)  
+INFO  DWARF external debug information found: [BuildIdDebugInfo [buildId=[59, -18, 5, 64, -40, -80, -117, 29, -94, -57, 107, 42, -111, 69, -118, 102, -63, -97, -16, 15], objectType=DEBUGINFO, ]] (ExternalDebugFileSectionProvider)  
+INFO  Unable to find DWARF information, skipping DWARF analysis (DWARFAnalyzer)  
+WARN  Decompiling 00100840, pcode error at 00121040: Unable to disassemble EXTERNAL block location: 00121040 (DecompileCallback)  
+WARN  Decompiling 00100810, pcode error at 00121008: Unable to disassemble EXTERNAL block location: 00121008 (DecompileCallback)  
+INFO  Packed database cache: /var/tmp/root-ghidra/packed-db-cache (PackedDatabaseCache)  
+INFO  Applied data type archive: generic_clib_64 (ApplyDataArchiveAnalyzer)  
+INFO  No functions detected that make variadic function calls with format strings containing format specifiers (FormatStringAnalyzer)  
+INFO  -----------------------------------------------------
+    AARCH64 ELF PLT Thunks                     0.872 secs
+    ASCII Strings                              6.179 secs
+    Apply Data Archives                       11.962 secs
+    Basic Constant Reference Analyzer          0.908 secs
+    Call Convention ID                         1.377 secs
+    Call-Fixup Installer                       0.035 secs
+    Create Address Tables                      0.073 secs
+    Create Function                            0.000 secs
+    DWARF                                      0.302 secs
+    Data Reference                             0.091 secs
+    Decompiler Switch Analysis                 2.004 secs
+    Demangler GNU                              0.905 secs
+    Disassemble Entry Points                   0.667 secs
+    Embedded Media                             0.006 secs
+    External Entry References                  0.001 secs
+    Function ID                                1.031 secs
+    Function Start Search                      0.182 secs
+    Function Start Search After Code           0.178 secs
+    Function Start Search After Data           0.038 secs
+    Function Start Search delayed - One Time   0.006 secs
+    GCC Exception Handlers                     0.836 secs
+    Non-Returning Functions - Discovered       0.006 secs
+    Non-Returning Functions - Known            0.110 secs
+    Reference                                  0.234 secs
+    Shared Return Calls                        0.090 secs
+    Source Language Support                    0.100 secs
+    Stack                                      0.316 secs
+    Subroutine References                      0.067 secs
+    Variadic Function Signature Override       0.395 secs
+-----------------------------------------------------
+     Total Time   28 secs
+-----------------------------------------------------
+ (AutoAnalysisManager)  
+INFO  REPORT: Analysis succeeded for file: file:///home/hatch/workspace/nuitka-decompiler/docs/reports/artifacts/1.0.0-arch-aarch64.elf (HeadlessAnalyzer)  
+INFO  REPORT: Execute script: ExportArch.java '/home/hatch/workspace/nuitka-decompiler/docs/reports/artifacts/1.0.0-ghidra-aarch64.txt' 'name:main' 'name:greet_arabic' 'name:classify_value'  (HeadlessAnalyzer)  
+INFO  SCRIPT: /tmp/ghidra-scripts-1.0.0/ExportArch.java (HeadlessAnalyzer)  
+INFO  ExportArch.java> ExportArch wrote /home/hatch/workspace/nuitka-decompiler/docs/reports/artifacts/1.0.0-ghidra-aarch64.txt functions_non_external=30 (GhidraScript)  
+INFO  ANALYZING changes made by post scripts: file:///home/hatch/workspace/nuitka-decompiler/docs/reports/artifacts/1.0.0-arch-aarch64.elf (HeadlessAnalyzer)  
+INFO  REPORT: Post-analysis succeeded for file: file:///home/hatch/workspace/nuitka-decompiler/docs/reports/artifacts/1.0.0-arch-aarch64.elf (HeadlessAnalyzer)  
+INFO  /1.0.0-arch-aarch64.elf: file created (root) (LocalFileSystem)  
+INFO  REPORT: Save succeeded for: /1.0.0-arch-aarch64.elf (arch_aarch64:/1.0.0-arch-aarch64.elf) (HeadlessAnalyzer)  
+INFO  REPORT: Import succeeded (HeadlessAnalyzer)  
+exit=0

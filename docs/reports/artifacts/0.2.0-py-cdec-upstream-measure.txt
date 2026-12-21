@@ -1,0 +1,130 @@
+$ .venv-fixtures/bin/python /tmp/measure_pycdec.py  # upstream py-cdec from ~/workspace/research/py-cdec, extraction via nuitka_decompiler constants+bytecode
+encodings/cp1125.py:34: SyntaxWarning: 'int' object is not callable; perhaps you missed a comma?
+  return codecs.CodecInfo(
+encodings/cp437.py:34: SyntaxWarning: 'int' object is not callable; perhaps you missed a comma?
+  return codecs.CodecInfo(
+encodings/cp737.py:34: SyntaxWarning: 'int' object is not callable; perhaps you missed a comma?
+  return codecs.CodecInfo(
+encodings/cp775.py:34: SyntaxWarning: 'int' object is not callable; perhaps you missed a comma?
+  return codecs.CodecInfo(
+encodings/cp850.py:34: SyntaxWarning: 'int' object is not callable; perhaps you missed a comma?
+  return codecs.CodecInfo(
+encodings/cp852.py:34: SyntaxWarning: 'int' object is not callable; perhaps you missed a comma?
+  return codecs.CodecInfo(
+encodings/cp855.py:34: SyntaxWarning: 'int' object is not callable; perhaps you missed a comma?
+  return codecs.CodecInfo(
+encodings/cp857.py:34: SyntaxWarning: 'int' object is not callable; perhaps you missed a comma?
+  return codecs.CodecInfo(
+encodings/cp858.py:34: SyntaxWarning: 'int' object is not callable; perhaps you missed a comma?
+  return codecs.CodecInfo(
+encodings/cp860.py:34: SyntaxWarning: 'int' object is not callable; perhaps you missed a comma?
+  return codecs.CodecInfo(
+encodings/cp861.py:34: SyntaxWarning: 'int' object is not callable; perhaps you missed a comma?
+  return codecs.CodecInfo(
+encodings/cp862.py:34: SyntaxWarning: 'int' object is not callable; perhaps you missed a comma?
+  return codecs.CodecInfo(
+encodings/cp863.py:34: SyntaxWarning: 'int' object is not callable; perhaps you missed a comma?
+  return codecs.CodecInfo(
+encodings/cp864.py:34: SyntaxWarning: 'int' object is not callable; perhaps you missed a comma?
+  return codecs.CodecInfo(
+encodings/cp865.py:34: SyntaxWarning: 'int' object is not callable; perhaps you missed a comma?
+  return codecs.CodecInfo(
+encodings/cp866.py:34: SyntaxWarning: 'int' object is not callable; perhaps you missed a comma?
+  return codecs.CodecInfo(
+encodings/cp869.py:34: SyntaxWarning: 'int' object is not callable; perhaps you missed a comma?
+  return codecs.CodecInfo(
+encodings/mac_arabic.py:34: SyntaxWarning: 'int' object is not callable; perhaps you missed a comma?
+  return codecs.CodecInfo(
+importlib/metadata/_functools.py:11: SyntaxWarning: 'dict' object is not callable; perhaps you missed a comma?
+  underscore-prefixed protected property on first call and returns that
+importlib/metadata/_functools.py:22: SyntaxWarning: 'dict' object is not callable; perhaps you missed a comma?
+  >>> a = MyClass()
+<unknown>:444: SyntaxWarning: invalid decimal literal
+<unknown>:444: SyntaxWarning: invalid decimal literal
+<unknown>:448: SyntaxWarning: invalid decimal literal
+<unknown>:44: SyntaxWarning: invalid decimal literal
+<unknown>:44: SyntaxWarning: invalid decimal literal
+<unknown>:48: SyntaxWarning: invalid decimal literal
+<unknown>:146: SyntaxWarning: invalid decimal literal
+<unknown>:146: SyntaxWarning: invalid decimal literal
+<unknown>:150: SyntaxWarning: invalid decimal literal
+encodings/cp1125.py:34: SyntaxWarning: 'int' object is not callable; perhaps you missed a comma?
+  return codecs.CodecInfo(
+encodings/cp437.py:34: SyntaxWarning: 'int' object is not callable; perhaps you missed a comma?
+  return codecs.CodecInfo(
+encodings/cp737.py:34: SyntaxWarning: 'int' object is not callable; perhaps you missed a comma?
+  return codecs.CodecInfo(
+encodings/cp775.py:34: SyntaxWarning: 'int' object is not callable; perhaps you missed a comma?
+  return codecs.CodecInfo(
+encodings/cp850.py:34: SyntaxWarning: 'int' object is not callable; perhaps you missed a comma?
+  return codecs.CodecInfo(
+encodings/cp852.py:34: SyntaxWarning: 'int' object is not callable; perhaps you missed a comma?
+  return codecs.CodecInfo(
+encodings/cp855.py:34: SyntaxWarning: 'int' object is not callable; perhaps you missed a comma?
+  return codecs.CodecInfo(
+encodings/cp857.py:34: SyntaxWarning: 'int' object is not callable; perhaps you missed a comma?
+  return codecs.CodecInfo(
+encodings/cp858.py:34: SyntaxWarning: 'int' object is not callable; perhaps you missed a comma?
+  return codecs.CodecInfo(
+encodings/cp860.py:34: SyntaxWarning: 'int' object is not callable; perhaps you missed a comma?
+  return codecs.CodecInfo(
+encodings/cp861.py:34: SyntaxWarning: 'int' object is not callable; perhaps you missed a comma?
+  return codecs.CodecInfo(
+encodings/cp862.py:34: SyntaxWarning: 'int' object is not callable; perhaps you missed a comma?
+  return codecs.CodecInfo(
+encodings/cp863.py:34: SyntaxWarning: 'int' object is not callable; perhaps you missed a comma?
+  return codecs.CodecInfo(
+encodings/cp864.py:34: SyntaxWarning: 'int' object is not callable; perhaps you missed a comma?
+  return codecs.CodecInfo(
+encodings/cp865.py:34: SyntaxWarning: 'int' object is not callable; perhaps you missed a comma?
+  return codecs.CodecInfo(
+encodings/cp866.py:34: SyntaxWarning: 'int' object is not callable; perhaps you missed a comma?
+  return codecs.CodecInfo(
+encodings/cp869.py:34: SyntaxWarning: 'int' object is not callable; perhaps you missed a comma?
+  return codecs.CodecInfo(
+encodings/mac_arabic.py:34: SyntaxWarning: 'int' object is not callable; perhaps you missed a comma?
+  return codecs.CodecInfo(
+importlib/metadata/_functools.py:11: SyntaxWarning: 'dict' object is not callable; perhaps you missed a comma?
+  underscore-prefixed protected property on first call and returns that
+importlib/metadata/_functools.py:22: SyntaxWarning: 'dict' object is not callable; perhaps you missed a comma?
+  >>> a = MyClass()
+<unknown>:444: SyntaxWarning: invalid decimal literal
+<unknown>:444: SyntaxWarning: invalid decimal literal
+<unknown>:448: SyntaxWarning: invalid decimal literal
+<unknown>:44: SyntaxWarning: invalid decimal literal
+<unknown>:44: SyntaxWarning: invalid decimal literal
+<unknown>:48: SyntaxWarning: invalid decimal literal
+<unknown>:146: SyntaxWarning: invalid decimal literal
+<unknown>:146: SyntaxWarning: invalid decimal literal
+<unknown>:150: SyntaxWarning: invalid decimal literal
+py_cdec version: 0.1.0 from /home/hatch/workspace/research/py-cdec/py_cdec/__init__.py
+autopep8 absent: ModuleNotFoundError No module named 'autopep8'
+
+== sample_app: fixtures/build/standalone/sample_app.dist/sample_app.bin size=4619968 python_version=3.12
+extracted entries=290 written=290 formats=Counter({'pyc': 290})
+entry errors: Counter()
+pyc_total=290 nonempty=290 ast_compile_ok=131 elapsed=9.9s size_min=106 size_max=109876
+  fail[syntax_error]=159
+    e.g. _aix_support.py: line 8: invalid syntax
+    e.g. _collections_abc.py: line 8: invalid syntax
+    e.g. _compat_pickle.py: line 7: invalid syntax
+    e.g. _compression.py: line 25: invalid decimal literal
+    e.g. _markupbase.py: line 10: invalid decimal literal
+    e.g. _osx_support.py: line 7: invalid syntax
+    e.g. _py_abc.py: line 14: invalid syntax
+    e.g. _pydatetime.py: line 343: invalid decimal literal
+
+== edge_cases: fixtures/build/standalone/edge_cases.dist/edge_cases.bin size=6701600 python_version=3.12
+extracted entries=389 written=389 formats=Counter({'pyc': 389})
+entry errors: Counter()
+pyc_total=389 nonempty=389 ast_compile_ok=140 elapsed=19.8s size_min=106 size_max=147014
+  fail[syntax_error]=249
+    e.g. _aix_support.py: line 8: invalid syntax
+    e.g. _collections_abc.py: line 8: invalid syntax
+    e.g. _compat_pickle.py: line 7: invalid syntax
+    e.g. _compression.py: line 25: invalid decimal literal
+    e.g. _markupbase.py: line 10: invalid decimal literal
+    e.g. _osx_support.py: line 7: invalid syntax
+    e.g. _py_abc.py: line 14: invalid syntax
+    e.g. _pydatetime.py: line 343: invalid decimal literal
+exit=0

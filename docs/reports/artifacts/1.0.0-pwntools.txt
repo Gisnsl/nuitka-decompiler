@@ -1,0 +1,64 @@
+$ TERM=xterm ~/workspace/tools/venv-rea-pwntools/bin/python docs/reports/artifacts/1.0.0-pwntools_probe.py fixtures/build/standalone/sample_app.dist/sample_app.bin docs/reports/artifacts/1.0.0-arch-aarch64.elf docs/reports/artifacts/1.0.0-arch-arm32.elf
+pwntools version: 4.15.0
+======================================================================
+file: fixtures/build/standalone/sample_app.dist/sample_app.bin
+arch=amd64 bits=64 endian=little os=linux type=DYN
+entry=0x17b00 load_addr=0x0
+.text 0x14b90..0x69174 size=345572
+sections=29 symbols=707 plt=182 got=258
+symbol Py_Main 0x5f950
+checksec:
+RELRO:      Full RELRO
+Stack:      Canary found
+NX:         NX enabled
+PIE:        PIE enabled
+RPATH:      b'$ORIGIN'
+FORTIFY:    Enabled
+search arabic_greeting_prefix ['0x45af1a'] count=1
+search english_marker [] count=0
+search calculator ['0x45ad59', '0x45ad84', '0x45ada7', '0x45adb3', '0x45afc7', '0x45afdc', '0x45aff6', '0x45b00b'] count=8
+search classify_arabic [] count=0
+======================================================================
+file: docs/reports/artifacts/1.0.0-arch-aarch64.elf
+arch=aarch64 bits=64 endian=little os=linux type=DYN
+entry=0x7c0 load_addr=0x0
+.text 0x700..0x964 size=612
+sections=28 symbols=70 plt=8 got=13
+symbol main 0x700
+symbol greet_arabic 0x8e0
+symbol greet_english 0x8f0
+symbol classify_value 0x900
+symbol total_upto 0x930
+checksec:
+RELRO:      Full RELRO
+Stack:      No canary found
+NX:         NX enabled
+PIE:        PIE enabled
+FORTIFY:    Enabled
+Stripped:   No
+search arabic_greeting_prefix ['0x980'] count=1
+search english_marker ['0x9c8'] count=1
+search calculator [] count=0
+search classify_arabic ['0x9f0'] count=1
+======================================================================
+file: docs/reports/artifacts/1.0.0-arch-arm32.elf
+arch=arm bits=32 endian=little os=android type=DYN
+entry=0x1494 load_addr=0x0
+.text 0x1494..0x169c size=520
+sections=26 symbols=49 plt=6 got=5
+symbol main 0x1608
+symbol greet_arabic 0x1580
+symbol greet_english 0x1590
+symbol classify_value 0x15a0
+symbol total_upto 0x15d8
+checksec:
+RELRO:      Full RELRO
+Stack:      No canary found
+NX:         NX enabled
+PIE:        PIE enabled
+Stripped:   No
+search arabic_greeting_prefix ['0x408'] count=1
+search english_marker ['0x45c'] count=1
+search calculator [] count=0
+search classify_arabic ['0x3e0'] count=1
+exit=0

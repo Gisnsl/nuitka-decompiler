@@ -1,0 +1,81 @@
+// 0.2.0 Ghidra script: copy to /tmp/ghidra-scripts-0.2.0/ExportImplXrefs.java
+// Args: <outPath> <leaSiteOffset:implOffset>... (offsets from image base, hex)
+// Exports function count, per-candidate function/xrefs, and decompiles
+// the 4th candidate (classify) plus the function containing the 1st lea site.
+import ghidra.app.script.GhidraScript;
+import ghidra.app.decompiler.DecompInterface;
+import ghidra.app.decompiler.DecompileResults;
+import ghidra.program.model.address.Address;
+import ghidra.program.model.listing.Function;
+import ghidra.program.model.listing.FunctionIterator;
+import ghidra.program.model.symbol.Reference;
+import ghidra.program.model.symbol.ReferenceIterator;
+import java.io.FileWriter;
+import java.io.PrintWriter;
+import java.util.ArrayList;
+import java.util.List;
+
+public class ExportImplXrefs extends GhidraScript {
+    @Override
+    public void run() throws Exception {
+        String[] args = getScriptArgs();
+        String outPath = args[0];
+        Address base = currentProgram.getImageBase();
+        int funcCount = 0;
+        FunctionIterator it = currentProgram.getFunctionManager().getFunctions(true);
+        while (it.hasNext()) {
+            if (!it.next().isExternal()) funcCount++;
+        }
+        List<Function> toDecompile = new ArrayList<>();
+        try (PrintWriter out = new PrintWriter(new FileWriter(outPath))) {
+            out.println("// ExportImplXrefs program=" + currentProgram.getName()
+                + " image_base=" + base + " non-external functions=" + funcCount);
+            for (int i = 1; i < args.length; i++) {
+                String[] pair = args[i].split(":");
+                Address site = base.add(Long.parseLong(pair[0], 16));
+                Address impl = base.add(Long.parseLong(pair[1], 16));
+                Function implFn = getFunctionAt(impl);
+                Function siteFn = getFunctionContaining(site);
+                out.println("CANDIDATE " + i + " lea_site=" + site
+                    + " impl=" + impl
+                    + " impl_function=" + (implFn == null ? "NONE"
+                        : implFn.getName() + " body_bytes=" + implFn.getBody().getNumAddresses())
+                    + " site_function=" + (siteFn == null ? "NONE"
+                        : siteFn.getName() + "@" + siteFn.getEntryPoint()
+                          + " body_bytes=" + siteFn.getBody().getNumAddresses()));
+                ReferenceIterator refs =
+                    currentProgram.getReferenceManager().getReferencesTo(impl);
+                int n = 0;
+                while (refs.hasNext()) {
+                    Reference r = refs.next();
+                    out.println("  xref from=" + r.getFromAddress()
+                        + " type=" + r.getReferenceType());
+                    n++;
+                }
+                out.println("  xref_count=" + n);
+                if (i == 1 && siteFn != null) toDecompile.add(siteFn);
+                if (i == 4 && implFn != null) toDecompile.add(implFn);
+            }
+            DecompInterface decomp = new DecompInterface();
+            decomp.openProgram(currentProgram);
+            for (Function f : toDecompile) {
+                out.println("\n// ===== DECOMPILE " + f.getName() + " @ "
+                    + f.getEntryPoint() + " body_bytes="
+                    + f.getBody().getNumAddresses() + " =====");
+                DecompileResults res = decomp.decompileFunction(f, 120, monitor);
+                if (res != null && res.getDecompiledFunction() != null) {
+                    String c = res.getDecompiledFunction().getC();
+                    if (c.length() > 8000) {
+                        c = c.substring(0, 8000) + "\n// ...[truncated at 8000 chars]\n";
+                    }
+                    out.println(c);
+                } else {
+                    out.println("// DECOMPILE FAILED: "
+                        + (res == null ? "null result" : res.getErrorMessage()));
+                }
+            }
+            decomp.dispose();
+        }
+        println("ExportImplXrefs wrote " + outPath + " functions=" + funcCount);
+    }
+}

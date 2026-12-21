@@ -1,0 +1,142 @@
+// 1.0.0 named-tools proof: export language/function count/named
+// functions/defined strings/xrefs and decompile named functions.
+// Args: <output> [name:<exactFunctionName> ...] [xref:<hexOffset> ...]
+//       [lab:<hexOffset> ...]  (count LAB_<imageBase+offset> in decompiles)
+import ghidra.app.script.GhidraScript;
+import ghidra.app.decompiler.DecompInterface;
+import ghidra.app.decompiler.DecompileResults;
+import ghidra.program.model.address.Address;
+import ghidra.program.model.listing.Data;
+import ghidra.program.model.listing.DataIterator;
+import ghidra.program.model.listing.Function;
+import ghidra.program.model.listing.FunctionIterator;
+import ghidra.program.model.symbol.Reference;
+import ghidra.program.model.symbol.ReferenceIterator;
+import java.io.FileWriter;
+import java.util.ArrayList;
+import java.util.List;
+
+public class ExportArch extends GhidraScript {
+    @Override
+    public void run() throws Exception {
+        String[] args = getScriptArgs();
+        String outPath = args[0];
+        List<String> names = new ArrayList<>();
+        List<Long> xrefs = new ArrayList<>();
+        List<Long> labs = new ArrayList<>();
+        for (int i = 1; i < args.length; i++) {
+            if (args[i].startsWith("name:")) names.add(args[i].substring(5));
+            else if (args[i].startsWith("xref:")) xrefs.add(Long.parseLong(args[i].substring(5), 16));
+            else if (args[i].startsWith("lab:")) labs.add(Long.parseLong(args[i].substring(4), 16));
+        }
+        StringBuilder sb = new StringBuilder();
+        long base = currentProgram.getImageBase().getOffset();
+        sb.append("program=").append(currentProgram.getName()).append("\n");
+        sb.append("language=").append(currentProgram.getLanguageID()).append("\n");
+        sb.append("image_base=").append(String.format("0x%x", base)).append("\n");
+        sb.append("executable_format=").append(currentProgram.getExecutableFormat()).append("\n");
+
+        int total = 0, nonExternal = 0;
+        List<Function> wanted = new ArrayList<>();
+        FunctionIterator it = currentProgram.getFunctionManager().getFunctions(true);
+        while (it.hasNext()) {
+            Function f = it.next();
+            total++;
+            if (!f.isExternal()) nonExternal++;
+            if (names.contains(f.getName())) wanted.add(f);
+        }
+        sb.append("functions_total=").append(total).append("\n");
+        sb.append("functions_non_external=").append(nonExternal).append("\n");
+        for (String n : names) {
+            boolean found = false;
+            for (Function f : wanted) {
+                if (f.getName().equals(n)) {
+                    found = true;
+                    sb.append("named_function ").append(n)
+                      .append(" @ ").append(f.getEntryPoint())
+                      .append(" offset=").append(String.format("0x%x", f.getEntryPoint().getOffset() - base))
+                      .append(" body_bytes=").append(f.getBody().getNumAddresses())
+                      .append("\n");
+                }
+            }
+            if (!found) sb.append("named_function ").append(n).append(" NOT_FOUND\n");
+        }
+
+        for (long off : xrefs) {
+            Address addr = currentProgram.getAddressFactory().getDefaultAddressSpace()
+                    .getAddress(base + off);
+            Function at = currentProgram.getFunctionManager().getFunctionAt(addr);
+            int count = 0;
+            StringBuilder detail = new StringBuilder();
+            ReferenceIterator refs = currentProgram.getReferenceManager().getReferencesTo(addr);
+            while (refs.hasNext()) {
+                Reference r = refs.next();
+                count++;
+                Function from = currentProgram.getFunctionManager()
+                        .getFunctionContaining(r.getFromAddress());
+                detail.append("  xref from=").append(r.getFromAddress())
+                      .append(" type=").append(r.getReferenceType())
+                      .append(" in_function=").append(from == null ? "NONE" : from.getName())
+                      .append("\n");
+            }
+            sb.append("xref_target offset=").append(String.format("0x%x", off))
+              .append(" function_at=").append(at == null ? "NONE" : at.getName())
+              .append(" xref_count=").append(count).append("\n").append(detail);
+        }
+
+        sb.append("defined_strings_matching_markers:\n");
+        int stringMatches = 0;
+        DataIterator data = currentProgram.getListing().getDefinedData(true);
+        while (data.hasNext()) {
+            Data d = data.next();
+            Object v = d.getValue();
+            if (v instanceof String) {
+                String s = (String) v;
+                if (s.contains("architecture sample") || s.contains("Calculator")
+                        || s.contains("مرحب") || s.contains("سالب") || s.contains("__main__")) {
+                    stringMatches++;
+                    if (stringMatches <= 12) {
+                        sb.append("  string @ ").append(d.getAddress())
+                          .append(" offset=").append(String.format("0x%x", d.getAddress().getOffset() - base))
+                          .append(" value=").append(s.length() > 80 ? s.substring(0, 80) : s)
+                          .append("\n");
+                    }
+                }
+            }
+        }
+        sb.append("defined_strings_matching_count=").append(stringMatches).append("\n");
+
+        DecompInterface decomp = new DecompInterface();
+        decomp.openProgram(currentProgram);
+        for (Function f : wanted) {
+            DecompileResults res = decomp.decompileFunction(f, 120, monitor);
+            sb.append("===== decompile ").append(f.getName()).append(" @ ")
+              .append(f.getEntryPoint()).append(" =====\n");
+            if (res != null && res.getDecompiledFunction() != null) {
+                String c = res.getDecompiledFunction().getC();
+                sb.append("decompile_chars=").append(c.length()).append("\n");
+                for (long off : labs) {
+                    String lab = String.format("LAB_%08x", base + off);
+                    int count = 0, idx = 0;
+                    while ((idx = c.indexOf(lab, idx)) >= 0) { count++; idx += lab.length(); }
+                    sb.append("lab_ref ").append(lab)
+                      .append(" offset=").append(String.format("0x%x", off))
+                      .append(" count=").append(count).append("\n");
+                }
+                if (c.length() > 7000) {
+                    sb.append(c.substring(0, 3500))
+                      .append("\n...[middle truncated by script]...\n")
+                      .append(c.substring(c.length() - 3500));
+                } else {
+                    sb.append(c);
+                }
+            } else {
+                sb.append("DECOMPILE_FAILED\n");
+            }
+            sb.append("\n");
+        }
+        decomp.dispose();
+        try (FileWriter w = new FileWriter(outPath)) { w.write(sb.toString()); }
+        println("ExportArch wrote " + outPath + " functions_non_external=" + nonExternal);
+    }
+}

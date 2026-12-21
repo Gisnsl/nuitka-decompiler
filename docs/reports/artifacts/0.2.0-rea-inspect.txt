@@ -1,0 +1,106 @@
+evidence_id: ev_17eb524732a955ca935fad675f52993a59a13515717bf2ecef1c3c21a39f1cbd
+evidence_format: 2
+subject:
+  identity:
+    kind: file
+    sha256: 94af9c1ee43157859ee2feb353bd443720bf499b6a5f564c7163be3f7a603f36
+    selection: null
+    format: elf
+    architecture: x86_64
+  name: sample_app.cpython-312-x86_64-linux-gnu.so
+  local_path: /home/hatch/workspace/nuitka-decompiler/fixtures/build/module/sample_app.cpython-312-x86_64-linux-gnu.so
+provider:
+  id: rea-workflow
+  name: REA composed investigation workflow
+  version: "1"
+analysis_profile:
+  provider:
+    id: rea-workflow
+    name: REA composed investigation workflow
+    version: "1"
+  parameters:
+    upstream_analysis_profile:
+      provider:
+        id: ghidra
+        name: Ghidra
+        version: "12.2"
+      parameters:
+        target_kind: executable
+        target_format: elf
+        architecture: x86_64
+        available_architectures[1]: x86_64
+        import_mode: ephemeral-source-immutable
+        producer:
+          rea_version: 6.10.1
+          sources_sha256: 8b451ef55e5f17d5542f85109427b24ccca6c0bfc8afa11a49db664755cd7779
+        annotation_policy: atomic-function-entry-metadata
+        loader_relocation_semantics: volatile-unapplied-relocation-destinations
+        no_return_repair: returning-imports-decoded-return
+        process_launch: inspected-jvm-launch-support
+        decompiler_jump_loads: true
+        loader: auto-from-header
+        language_id: auto-from-header
+        compiler_spec_id: auto-default
+        analyzer_preset: ghidra-default
+        function_coordinate_context:
+          kind: native-function-coordinate-context-v1
+          selected_image: null
+          mapping_sha256: 55a7964dc0bcdf067484a281c658e6ca8457a49405e0ea9dbd080366ee4c3198
+        analysis_extensions[1]{id,path,configured_path,sha256,entry_class,integration_api}:
+          nativeaot,/home/hatch/workspace/tools/ghidra-nativeaot/rea-ghidra-nativeaot.jar,/home/hatch/workspace/tools/ghidra-nativeaot/rea-ghidra-nativeaot.jar,e5bf5a195bf773ce030748a50d6b342fba3f205f458b2399690e80846f35247d,rea.extensions.nativeaot.NativeAotExtension,1
+      digest: df071f9cc125582c8aa1d9564b5f609c8fde12e8380d2727d35adb838d64d882
+    source_limitations: provider-operation-caveats-v1
+    workflow_revision: 5
+  digest: 3a48130d861579090c7c1e0d6c07202e145f370d35f1b10f6b5d86166428b4a7
+predicate_type: rea.analysis
+operation: binary_overview
+parameters:
+caller_input_path: fixtures/build/module/sample_app.cpython-312-x86_64-linux-gnu.so
+raw_result: null
+normalized_result:
+  document: target-94af9c1ee431.so
+  image_base: 0x100000
+  segments[30]{name,start,end,length,image_base,address_space}:
+    segment_0.1,0x100000,0x1002a8,680,0x100000,ram
+    .note.gnu.property,0x1002a8,0x1002c8,32,0x100000,ram
+    .note.gnu.build-id,0x1002c8,0x1002ec,36,0x100000,ram
+    .gnu.hash,0x1002f0,0x100314,36,0x100000,ram
+    .dynsym,0x100318,0x1016b0,5016,0x100000,ram
+    .dynstr,0x1016b0,0x1024cb,3611,0x100000,ram
+    .gnu.version,0x1024cc,0x10266e,418,0x100000,ram
+    .gnu.version_r,0x102670,0x1026d0,96,0x100000,ram
+    .rela.dyn,0x1026d0,0x105790,12480,0x100000,ram
+    .rela.plt,0x105790,0x106528,3480,0x100000,ram
+    .init,0x107000,0x10701b,27,0x100000,ram
+    .plt,0x107020,0x107940,2336,0x100000,ram
+    .plt.got,0x107940,0x107950,16,0x100000,ram
+    .plt.sec,0x107950,0x108260,2320,0x100000,ram
+    .text,0x108260,0x14fb48,293096,0x100000,ram
+    .fini,0x14fb48,0x14fb55,13,0x100000,ram
+    .rodata,0x150000,0x154721,18209,0x100000,ram
+    .eh_frame_hdr,0x154724,0x155698,3956,0x100000,ram
+    .eh_frame,0x155698,0x15bd90,26360,0x100000,ram
+    .init_array,0x15cc28,0x15cc30,8,0x100000,ram
+    .fini_array,0x15cc30,0x15cc38,8,0x100000,ram
+    .dynamic,0x15cc38,0x15cdf8,448,0x100000,ram
+    .got,0x15cdf8,0x15cfe8,496,0x100000,ram
+    .got.plt,0x15cfe8,0x15d488,1184,0x100000,ram
+    .data,0x15d4a0,0x160708,12904,0x100000,ram
+    .bss,0x160720,0x161598,3704,0x100000,ram
+    EXTERNAL,0x162000,0x162678,1656,0x100000,ram
+    .comment,".comment:0x0",".comment:0x2d",45,0x100000,.comment
+    .shstrtab,".shstrtab:0x0",".shstrtab:0xfd",253,0x100000,.shstrtab
+    _elfSectionHeaders,"_elfSectionHeaders:0x0","_elfSectionHeaders:0x700",1792,0x100000,_elfSectionHeaders
+  segment_count: 30
+  procedure_count: 653
+  string_count: 820
+  inventory_coverage:
+    scope: provider_inventory
+    discovery_coverage: unknown
+confidence: derived
+authority: shipped-artifact
+environment: null
+limitations[13]: Derived by an REA composed workflow.,"Ghidra (ghidra 12.2) read_binary_inventory_summary: Cancelling an active Ghidra request terminates its ephemeral database and discards session annotations. The selected target remains open; the next provider query imports the original artifact again.","Ghidra (ghidra 12.2) read_binary_inventory_summary: Counts use the complete defined-string inventory and the same local/external function inventory as list_strings and list_procedures. They do not establish discovery of undefined strings or unidentified functions.","Ghidra (ghidra 12.2) read_binary_inventory_summary: Default-space addresses use lowercase 0x-prefixed hexadecimal; other address spaces use <percent-encoded-space>:0x<hex>.","Ghidra (ghidra 12.2) read_binary_inventory_summary: Ghidra Program checkpoint mode is disabled: closing discards metadata edits; original executable bytes are unchanged. For stock ELF/PE/Mach-O on Linux/macOS, set REA_GHIDRA_CHECKPOINT_DIR to a private absolute directory before starting REA (restart MCP after changing its startup environment).","Ghidra (ghidra 12.2) read_binary_inventory_summary: Known provider defect ghidra-9996 (jump-table-flow-references-omitted): Ghidra 12.2 can omit jump-table flow references and emit incorrect decompiler output for clang -O0 x86-64 switches whose case labels start above zero. Upstream issue https://github.com/NationalSecurityAgency/ghidra/issues/9996 is closed by c93917a622211349998f641de54cfdbe0e0e5bee, milestone 12.2.1, which is not yet released. This limitation is recorded for parsed 12.2 releases whose patch is below 12.2.1, including a zero patch and a suffix, and clears on 12.2.1. REA's verified switch lane compiles with -O2 and does not cover this shape.","Ghidra (ghidra 12.2) read_binary_inventory_summary: Memory-block end addresses are exclusive; segment lengths use those observed address coordinates.","Ghidra (ghidra 12.2) read_binary_inventory_summary: Method prototypes are Ghidra inferences, not original signatures. Pre-recovery conventions are retained; new functions use the loaded compiler default. Verify parameter roles against instructions and call sites.","Ghidra (ghidra 12.2) read_binary_inventory_summary: Only Ghidra-defined string Data is observed; packed or undefined string bytes may be absent. Completeness applies to that inventory, and an empty search does not establish that text is absent from the artifact. If an address is known, use read_bytes and xrefs to inspect bytes and references.","Ghidra (ghidra 12.2) read_binary_inventory_summary: Optional NativeAOT recovery is verified for .NET 8.0.22 RTR 9.1 Linux x64 ELF and Windows x64 PE targets on a Linux host. Other runtime layouts, target architectures and hosts are unsupported.","Ghidra (ghidra 12.2) read_binary_inventory_summary: The configured extension retains its actual JAR digest. Its reported source revision is not an attestation of caller-supplied build bytes.","Ghidra (ghidra 12.2) read_binary_inventory_summary: The session serves operations only after Ghidra reports default auto-analysis complete; incomplete analysis does not expose partial results.","Ghidra (ghidra 12.2) read_binary_inventory_summary: Type names and relationships use recovery heuristics; original C# source and custom field layouts are not recovered. Rehydrated analysis-memory bytes are derived, without original file offsets or runtime observations."
+relationship_coverage: null
+locations: []
+evidence_links[1]: ev_e0acbe7e7af622e35901f37665fefcafb27e27e87fdab987f595f96a402f2525

@@ -1,0 +1,11 @@
+$ aarch64-linux-gnu-gcc -O2 -o 1.0.0-arch-aarch64.elf 1.0.0-arch-sample.c
+exit=0
+$ armv7a-linux-androideabi21-clang -O2 -o 1.0.0-arch-arm32.elf 1.0.0-arch-sample.c
+exit=0
+Android (13691557, +pgo, +bolt, +lto, +mlgo, based on r522817d) clang version 18.0.4 (https://android.googlesource.com/toolchain/llvm-project d8003a456d14a3deb8054cdaa529ffbf02d9b262)
+1.0.0-arch-aarch64.elf: ELF 64-bit LSB pie executable, ARM aarch64, version 1 (SYSV), dynamically linked, interpreter /lib/ld-linux-aarch64.so.1, BuildID[sha1]=3bee0540d8b08b1da2c76b2a91458a66c19ff00f, for GNU/Linux 3.7.0, not stripped
+1.0.0-arch-arm32.elf:   ELF 32-bit LSB pie executable, ARM, EABI5 version 1 (SYSV), dynamically linked, interpreter /system/bin/linker, not stripped
+-rwxrwx--- 1 root nogroup 70592 Dec 20 19:56 1.0.0-arch-aarch64.elf
+-rwxrwx--- 1 root nogroup  4940 Dec 20 19:56 1.0.0-arch-arm32.elf
+180ebc39e9c26a8d0dccb816127a14c28947bd97878e69f352ee7d82c53f2cc7  1.0.0-arch-aarch64.elf
+0b9a53ee25ecaaad59a881432e666e465b4aa1990e63c7fb65309e8fceed340d  1.0.0-arch-arm32.elf

@@ -1,0 +1,42 @@
+$ rz-bin -i fixtures/build/module/sample_app.cpython-312-x86_64-linux-gnu.so | head -n 40
+ERROR: Cannot determine entrypoint, using 0x00008260.
+[Imports]
+nth      vaddr bind   type   lib name                               
+--------------------------------------------------------------------
+  1 0x00007950 GLOBAL NOTYPE     PyUnicode_FromFormat
+  2 0x00007960 GLOBAL NOTYPE     PyNumber_Negative
+  3 ---------- GLOBAL NOTYPE     PyExc_SystemError
+  4 0x00007970 GLOBAL FUNC       __snprintf_chk
+  5 0x00007980 GLOBAL FUNC       dlerror
+  6 0x00007990 GLOBAL FUNC       free
+  7 0x000079a0 GLOBAL NOTYPE     PySet_New
+  8 ---------- GLOBAL NOTYPE     PyModule_Type
+  9 0x000079b0 GLOBAL NOTYPE     PyArg_ParseTupleAndKeywords
+ 10 0x000079c0 GLOBAL FUNC       abort
+ 11 ---------- GLOBAL NOTYPE     PyMethod_Type
+ 12 0x000079d0 GLOBAL FUNC       strncpy
+ 13 0x000079e0 GLOBAL FUNC       strncmp
+ 14 ---------- WEAK   NOTYPE     _ITM_deregisterTMCloneTable
+ 15 ---------- GLOBAL NOTYPE     PyFloat_Type
+ 16 ---------- GLOBAL NOTYPE     PyTuple_Type
+ 17 0x000079f0 GLOBAL NOTYPE     PyByteArray_FromObject
+ 18 0x00007a00 GLOBAL NOTYPE     PyObject_ClearWeakRefs
+ 19 0x00007a10 GLOBAL NOTYPE     PyMarshal_ReadObjectFromString
+ 20 0x00007a20 GLOBAL NOTYPE     PyModuleDef_Init
+ 21 ---------- GLOBAL NOTYPE     _PyAsyncGenWrappedValue_Type
+ 22 0x00007a30 GLOBAL NOTYPE     _PyErr_NormalizeException
+ 23 0x00007a40 GLOBAL NOTYPE     PyMem_Free
+ 24 0x00007a50 GLOBAL NOTYPE     PyNumber_InPlaceAdd
+ 25 0x00007a60 GLOBAL NOTYPE     PyNumber_Add
+ 26 0x00007a70 GLOBAL NOTYPE     PyObject_GetAttrString
+ 27 0x00007a80 GLOBAL NOTYPE     PyStructSequence_New
+ 28 0x00007a90 GLOBAL NOTYPE     PyObject_CallMethodObjArgs
+ 29 ---------- GLOBAL NOTYPE     _PyRuntime
+ 30 ---------- GLOBAL NOTYPE     PyByteArray_Type
+ 31 0x00007aa0 GLOBAL NOTYPE     PyThread_get_thread_ident
+ 32 0x00007ab0 GLOBAL NOTYPE     _PyLong_New
+ 33 0x00007ac0 GLOBAL NOTYPE     PyUnicode_Join
+ 34 ---------- GLOBAL NOTYPE     PyBytes_Type
+ 35 0x00007ad0 GLOBAL NOTYPE     PyObject_SetAttrString
+ 36 0x00007ae0 GLOBAL NOTYPE     PyEval_GetFuncName
+...[truncated]

@@ -1,0 +1,2240 @@
+{
+  "meta": {
+    "measure_layers": [
+      "detection",
+      "onefile",
+      "constants",
+      "structure",
+      "attribution",
+      "bodies",
+      "py_compile",
+      "behavior"
+    ],
+    "samples": [
+      "sample_app",
+      "edge_cases",
+      "bodies_cases"
+    ],
+    "behavior_env_pinned": {
+      "PYTHONHASHSEED": "0",
+      "TZ": "UTC",
+      "PYTHONIOENCODING": "utf-8",
+      "PYTHONUTF8": "1",
+      "LC_ALL": "C.UTF-8"
+    },
+    "behavior_normalisation": "hex addresses and known output/source/root paths only; stdout, stderr and exit code otherwise exact",
+    "note": "Layers that cannot run declare unavailable/skipped with a reason instead of 0. Re-run after merging attribution/bodies for before/after on identical layers."
+  },
+  "summary": {
+    "detection": {
+      "ok": 9
+    },
+    "onefile": {
+      "n/a": 6,
+      "ok": 3
+    },
+    "constants": {
+      "ok": 9
+    },
+    "structure": {
+      "ok": 9
+    },
+    "attribution": {
+      "ok": 3,
+      "partial": 6
+    },
+    "bodies": {
+      "partial": 9
+    },
+    "py_compile": {
+      "ok": 9
+    },
+    "behavior": {
+      "failed": 9
+    },
+    "bodies_totals": {
+      "recovered": 90,
+      "partial": 60,
+      "not_implemented": 3,
+      "missing": 0,
+      "expected_total": 153
+    }
+  },
+  "samples": [
+    {
+      "name": "sample_app",
+      "mode": "module",
+      "path": "fixtures/build/module/sample_app.cpython-312-x86_64-linux-gnu.so",
+      "exists": true,
+      "bytes": 397112,
+      "layers": {
+        "detection": {
+          "status": "ok",
+          "tool_status": "ok",
+          "returncode": 0,
+          "seconds": 2.5,
+          "recovered_files": 3,
+          "recovered_py": 1,
+          "json_reports": [
+            "report.json"
+          ],
+          "stderr_tail": "py-cdec) ...\n      no bytecode entries or pyc_source unavailable; skipping\n[6/11]  45% Analysing native code ...\n      native functions: 636\n[7/11]  55% Lifting functions ...\n      lifted functions: 490\n[8/11]  64% Attributing native functions ...\n      attributed native functions: 9\n[9/11]  73% Recovering function bodies ...\n      bodies: complete=5 partial=4 total=9\n[10/11]  82% Reconstructing Python modules ...\n      modules reconstructed: 1\n[11/11]  91% Writing reports ...\n[11/11] 100% Done\n"
+        },
+        "onefile": {
+          "status": "n/a",
+          "detail": "mode is module"
+        },
+        "constants": {
+          "status": "ok",
+          "found": 22,
+          "expected": 22,
+          "missing": []
+        },
+        "structure": {
+          "status": "ok",
+          "functions_found": 8,
+          "functions_expected": 8,
+          "classes_found": 1,
+          "classes_expected": 1,
+          "missing": []
+        },
+        "attribution": {
+          "status": "ok",
+          "attributed": 9,
+          "total": 9,
+          "ratio": 1.0,
+          "expected_matched": null,
+          "expected_total": 8,
+          "source_field": "report.json:attribution",
+          "detail": "explicit attributed/total counts in report"
+        },
+        "bodies": {
+          "status": "partial",
+          "recovered": 5,
+          "partial": 3,
+          "not_implemented": 0,
+          "missing": 0,
+          "expected_total": 8,
+          "unparseable_recovered": [],
+          "per_function": [
+            {
+              "qualname": "Calculator.__init__",
+              "category": "recovered",
+              "source_statements": 1,
+              "recovered_statements": 2,
+              "recovered_file": "sample_app.py",
+              "detail": "substantive body, no stub marker"
+            },
+            {
+              "qualname": "Calculator.add",
+              "category": "recovered",
+              "source_statements": 1,
+              "recovered_statements": 1,
+              "recovered_file": "sample_app.py",
+              "detail": "substantive body, no stub marker"
+            },
+            {
+              "qualname": "Calculator.describe",
+              "category": "recovered",
+              "source_statements": 1,
+              "recovered_statements": 2,
+              "recovered_file": "sample_app.py",
+              "detail": "substantive body, no stub marker"
+            },
+            {
+              "qualname": "classify",
+              "category": "recovered",
+              "source_statements": 1,
+              "recovered_statements": 3,
+              "recovered_file": "sample_app.py",
+              "detail": "substantive body, no stub marker"
+            },
+            {
+              "qualname": "total",
+              "category": "partial",
+              "source_statements": 3,
+              "recovered_statements": 2,
+              "recovered_file": "sample_app.py",
+              "detail": "substantive statements plus NotImplementedError/placeholder marker"
+            },
+            {
+              "qualname": "countdown",
+              "category": "partial",
+              "source_statements": 4,
+              "recovered_statements": 5,
+              "recovered_file": "sample_app.py",
+              "detail": "substantive statements plus NotImplementedError/placeholder marker"
+            },
+            {
+              "qualname": "safe_divide",
+              "category": "recovered",
+              "source_statements": 1,
+              "recovered_statements": 1,
+              "recovered_file": "sample_app.py",
+              "detail": "substantive body, no stub marker"
+            },
+            {
+              "qualname": "main",
+              "category": "partial",
+              "source_statements": 9,
+              "recovered_statements": 30,
+              "recovered_file": "sample_app.py",
+              "detail": "substantive statements plus NotImplementedError/placeholder marker"
+            }
+          ],
+          "detail": "body presence by AST; correctness is judged by behavior"
+        },
+        "py_compile": {
+          "status": "ok",
+          "compiled": 1,
+          "total": 1,
+          "failures": []
+        },
+        "behavior": {
+          "status": "failed",
+          "baseline": "source (module mode has no runnable binary)",
+          "recovered_module": "sample_app.py",
+          "candidates_tried": [
+            "sample_app.py"
+          ],
+          "original_status": "ok",
+          "recovered_status": "exit-nonzero",
+          "original_returncode": 0,
+          "recovered_returncode": 2,
+          "stdout_equal": false,
+          "stderr_equal": false,
+          "exit_equal": false,
+          "equal": false,
+          "original_deterministic": true,
+          "nondeterminism_risks": [],
+          "original_stdout_lines": 8,
+          "recovered_stdout_lines": 0,
+          "first_stdout_diff": {
+            "line": 1,
+            "original": "مرحباً بالعالم",
+            "recovered": null
+          },
+          "first_stderr_diff": {
+            "line": 1,
+            "original": null,
+            "recovered": "<path>/.venv-fixtures/bin/python: can't open file '<path>/<path>/<path>/sample_app.py': [Errno 2] No such file or directory"
+          },
+          "recovered_stderr_tail": "/home/hatch/workspace/nuitka-decompiler/.venv-fixtures/bin/python: can't open file '/home/hatch/workspace/nuitka-decompiler/.measure-out/sample_app-module/.measure-out/sample_app-module/sample_app.py': [Errno 2] No such file or directory\n",
+          "detail": "stdout+stderr+exit code compared after declared normalisation (hex addresses, known paths); environment pinned (PYTHONHASHSEED=0, TZ=UTC, UTF-8)"
+        }
+      },
+      "expected": {
+        "constants": 22,
+        "functions": 8,
+        "classes": 1,
+        "function_defs": 8
+      }
+    },
+    {
+      "name": "sample_app",
+      "mode": "standalone",
+      "path": "fixtures/build/standalone/sample_app.dist/sample_app.bin",
+      "exists": true,
+      "bytes": 4619968,
+      "layers": {
+        "detection": {
+          "status": "ok",
+          "tool_status": "ok",
+          "returncode": 0,
+          "seconds": 8.7,
+          "recovered_files": 742,
+          "recovered_py": 1,
+          "json_reports": [
+            "report.json"
+          ],
+          "stderr_tail": " bytecode source: extracted=290 converted=290 compiled_ok=131 failed=159\n[6/11]  45% Analysing native code ...\n      native functions: 1263\n[7/11]  55% Lifting functions ...\n      lifted functions: 1081\n[8/11]  64% Attributing native functions ...\n      attributed native functions: 9\n[9/11]  73% Recovering function bodies ...\n      bodies: complete=5 partial=4 total=9\n[10/11]  82% Reconstructing Python modules ...\n      modules reconstructed: 1\n[11/11]  91% Writing reports ...\n[11/11] 100% Done\n"
+        },
+        "onefile": {
+          "status": "n/a",
+          "detail": "mode is standalone"
+        },
+        "constants": {
+          "status": "ok",
+          "found": 22,
+          "expected": 22,
+          "missing": []
+        },
+        "structure": {
+          "status": "ok",
+          "functions_found": 8,
+          "functions_expected": 8,
+          "classes_found": 1,
+          "classes_expected": 1,
+          "missing": []
+        },
+        "attribution": {
+          "status": "ok",
+          "attributed": 9,
+          "total": 9,
+          "ratio": 1.0,
+          "expected_matched": null,
+          "expected_total": 8,
+          "source_field": "report.json:attribution",
+          "detail": "explicit attributed/total counts in report"
+        },
+        "bodies": {
+          "status": "partial",
+          "recovered": 5,
+          "partial": 3,
+          "not_implemented": 0,
+          "missing": 0,
+          "expected_total": 8,
+          "unparseable_recovered": [],
+          "per_function": [
+            {
+              "qualname": "Calculator.__init__",
+              "category": "recovered",
+              "source_statements": 1,
+              "recovered_statements": 2,
+              "recovered_file": "__main__.py",
+              "detail": "substantive body, no stub marker"
+            },
+            {
+              "qualname": "Calculator.add",
+              "category": "recovered",
+              "source_statements": 1,
+              "recovered_statements": 1,
+              "recovered_file": "__main__.py",
+              "detail": "substantive body, no stub marker"
+            },
+            {
+              "qualname": "Calculator.describe",
+              "category": "recovered",
+              "source_statements": 1,
+              "recovered_statements": 2,
+              "recovered_file": "__main__.py",
+              "detail": "substantive body, no stub marker"
+            },
+            {
+              "qualname": "classify",
+              "category": "recovered",
+              "source_statements": 1,
+              "recovered_statements": 3,
+              "recovered_file": "__main__.py",
+              "detail": "substantive body, no stub marker"
+            },
+            {
+              "qualname": "total",
+              "category": "partial",
+              "source_statements": 3,
+              "recovered_statements": 2,
+              "recovered_file": "__main__.py",
+              "detail": "substantive statements plus NotImplementedError/placeholder marker"
+            },
+            {
+              "qualname": "countdown",
+              "category": "partial",
+              "source_statements": 4,
+              "recovered_statements": 5,
+              "recovered_file": "__main__.py",
+              "detail": "substantive statements plus NotImplementedError/placeholder marker"
+            },
+            {
+              "qualname": "safe_divide",
+              "category": "recovered",
+              "source_statements": 1,
+              "recovered_statements": 1,
+              "recovered_file": "__main__.py",
+              "detail": "substantive body, no stub marker"
+            },
+            {
+              "qualname": "main",
+              "category": "partial",
+              "source_statements": 9,
+              "recovered_statements": 29,
+              "recovered_file": "__main__.py",
+              "detail": "substantive statements plus NotImplementedError/placeholder marker"
+            }
+          ],
+          "detail": "body presence by AST; correctness is judged by behavior"
+        },
+        "py_compile": {
+          "status": "ok",
+          "compiled": 1,
+          "total": 1,
+          "failures": []
+        },
+        "behavior": {
+          "status": "failed",
+          "baseline": "standalone binary",
+          "recovered_module": "__main__.py",
+          "candidates_tried": [
+            "__main__.py"
+          ],
+          "original_status": "ok",
+          "recovered_status": "exit-nonzero",
+          "original_returncode": 0,
+          "recovered_returncode": 2,
+          "stdout_equal": false,
+          "stderr_equal": false,
+          "exit_equal": false,
+          "equal": false,
+          "original_deterministic": true,
+          "nondeterminism_risks": [],
+          "original_stdout_lines": 8,
+          "recovered_stdout_lines": 0,
+          "first_stdout_diff": {
+            "line": 1,
+            "original": "مرحباً بالعالم",
+            "recovered": null
+          },
+          "first_stderr_diff": {
+            "line": 1,
+            "original": null,
+            "recovered": "<path>/.venv-fixtures/bin/python: can't open file '<path>/<path>/<path>/__main__.py': [Errno 2] No such file or directory"
+          },
+          "recovered_stderr_tail": "/home/hatch/workspace/nuitka-decompiler/.venv-fixtures/bin/python: can't open file '/home/hatch/workspace/nuitka-decompiler/.measure-out/sample_app-standalone/.measure-out/sample_app-standalone/__main__.py': [Errno 2] No such file or directory\n",
+          "detail": "stdout+stderr+exit code compared after declared normalisation (hex addresses, known paths); environment pinned (PYTHONHASHSEED=0, TZ=UTC, UTF-8)"
+        }
+      },
+      "expected": {
+        "constants": 22,
+        "functions": 8,
+        "classes": 1,
+        "function_defs": 8
+      }
+    },
+    {
+      "name": "sample_app",
+      "mode": "onefile",
+      "path": "fixtures/build/onefile/sample_app.bin",
+      "exists": true,
+      "bytes": 9398488,
+      "layers": {
+        "detection": {
+          "status": "ok",
+          "tool_status": "ok",
+          "returncode": 0,
+          "seconds": 9.6,
+          "recovered_files": 744,
+          "recovered_py": 1,
+          "json_reports": [
+            "report.json"
+          ],
+          "stderr_tail": " bytecode source: extracted=290 converted=290 compiled_ok=131 failed=159\n[6/11]  45% Analysing native code ...\n      native functions: 1276\n[7/11]  55% Lifting functions ...\n      lifted functions: 1084\n[8/11]  64% Attributing native functions ...\n      attributed native functions: 9\n[9/11]  73% Recovering function bodies ...\n      bodies: complete=5 partial=4 total=9\n[10/11]  82% Reconstructing Python modules ...\n      modules reconstructed: 1\n[11/11]  91% Writing reports ...\n[11/11] 100% Done\n"
+        },
+        "onefile": {
+          "status": "ok",
+          "detail": "1 recovered .py file(s) from onefile payload"
+        },
+        "constants": {
+          "status": "ok",
+          "found": 22,
+          "expected": 22,
+          "missing": []
+        },
+        "structure": {
+          "status": "ok",
+          "functions_found": 8,
+          "functions_expected": 8,
+          "classes_found": 1,
+          "classes_expected": 1,
+          "missing": []
+        },
+        "attribution": {
+          "status": "ok",
+          "attributed": 9,
+          "total": 9,
+          "ratio": 1.0,
+          "expected_matched": null,
+          "expected_total": 8,
+          "source_field": "report.json:attribution",
+          "detail": "explicit attributed/total counts in report"
+        },
+        "bodies": {
+          "status": "partial",
+          "recovered": 5,
+          "partial": 3,
+          "not_implemented": 0,
+          "missing": 0,
+          "expected_total": 8,
+          "unparseable_recovered": [],
+          "per_function": [
+            {
+              "qualname": "Calculator.__init__",
+              "category": "recovered",
+              "source_statements": 1,
+              "recovered_statements": 2,
+              "recovered_file": "__main__.py",
+              "detail": "substantive body, no stub marker"
+            },
+            {
+              "qualname": "Calculator.add",
+              "category": "recovered",
+              "source_statements": 1,
+              "recovered_statements": 1,
+              "recovered_file": "__main__.py",
+              "detail": "substantive body, no stub marker"
+            },
+            {
+              "qualname": "Calculator.describe",
+              "category": "recovered",
+              "source_statements": 1,
+              "recovered_statements": 2,
+              "recovered_file": "__main__.py",
+              "detail": "substantive body, no stub marker"
+            },
+            {
+              "qualname": "classify",
+              "category": "recovered",
+              "source_statements": 1,
+              "recovered_statements": 3,
+              "recovered_file": "__main__.py",
+              "detail": "substantive body, no stub marker"
+            },
+            {
+              "qualname": "total",
+              "category": "partial",
+              "source_statements": 3,
+              "recovered_statements": 2,
+              "recovered_file": "__main__.py",
+              "detail": "substantive statements plus NotImplementedError/placeholder marker"
+            },
+            {
+              "qualname": "countdown",
+              "category": "partial",
+              "source_statements": 4,
+              "recovered_statements": 5,
+              "recovered_file": "__main__.py",
+              "detail": "substantive statements plus NotImplementedError/placeholder marker"
+            },
+            {
+              "qualname": "safe_divide",
+              "category": "recovered",
+              "source_statements": 1,
+              "recovered_statements": 1,
+              "recovered_file": "__main__.py",
+              "detail": "substantive body, no stub marker"
+            },
+            {
+              "qualname": "main",
+              "category": "partial",
+              "source_statements": 9,
+              "recovered_statements": 29,
+              "recovered_file": "__main__.py",
+              "detail": "substantive statements plus NotImplementedError/placeholder marker"
+            }
+          ],
+          "detail": "body presence by AST; correctness is judged by behavior"
+        },
+        "py_compile": {
+          "status": "ok",
+          "compiled": 1,
+          "total": 1,
+          "failures": []
+        },
+        "behavior": {
+          "status": "failed",
+          "baseline": "onefile binary",
+          "recovered_module": "__main__.py",
+          "candidates_tried": [
+            "__main__.py"
+          ],
+          "original_status": "ok",
+          "recovered_status": "exit-nonzero",
+          "original_returncode": 0,
+          "recovered_returncode": 2,
+          "stdout_equal": false,
+          "stderr_equal": false,
+          "exit_equal": false,
+          "equal": false,
+          "original_deterministic": true,
+          "nondeterminism_risks": [],
+          "original_stdout_lines": 8,
+          "recovered_stdout_lines": 0,
+          "first_stdout_diff": {
+            "line": 1,
+            "original": "مرحباً بالعالم",
+            "recovered": null
+          },
+          "first_stderr_diff": {
+            "line": 1,
+            "original": null,
+            "recovered": "<path>/.venv-fixtures/bin/python: can't open file '<path>/<path>/<path>/__main__.py': [Errno 2] No such file or directory"
+          },
+          "recovered_stderr_tail": "/home/hatch/workspace/nuitka-decompiler/.venv-fixtures/bin/python: can't open file '/home/hatch/workspace/nuitka-decompiler/.measure-out/sample_app-onefile/.measure-out/sample_app-onefile/__main__.py': [Errno 2] No such file or directory\n",
+          "detail": "stdout+stderr+exit code compared after declared normalisation (hex addresses, known paths); environment pinned (PYTHONHASHSEED=0, TZ=UTC, UTF-8)"
+        }
+      },
+      "expected": {
+        "constants": 22,
+        "functions": 8,
+        "classes": 1,
+        "function_defs": 8
+      }
+    },
+    {
+      "name": "edge_cases",
+      "mode": "module",
+      "path": "fixtures/build/module/edge_cases.cpython-312-x86_64-linux-gnu.so",
+      "exists": true,
+      "bytes": 475072,
+      "layers": {
+        "detection": {
+          "status": "ok",
+          "tool_status": "ok",
+          "returncode": 0,
+          "seconds": 3.4,
+          "recovered_files": 3,
+          "recovered_py": 1,
+          "json_reports": [
+            "report.json"
+          ],
+          "stderr_tail": "ered:edge_cases>:503: SyntaxWarning: 'NoneType' object is not callable; perhaps you missed a comma?\n<recovered:edge_cases>:504: SyntaxWarning: 'NoneType' object is not callable; perhaps you missed a comma?\n<recovered:edge_cases>:506: SyntaxWarning: 'NoneType' object is not callable; perhaps you missed a comma?\n<recovered:edge_cases>:507: SyntaxWarning: 'NoneType' object is not callable; perhaps you missed a comma?\n      modules reconstructed: 1\n[11/11]  91% Writing reports ...\n[11/11] 100% Done\n"
+        },
+        "onefile": {
+          "status": "n/a",
+          "detail": "mode is module"
+        },
+        "constants": {
+          "status": "ok",
+          "found": 43,
+          "expected": 43,
+          "missing": []
+        },
+        "structure": {
+          "status": "ok",
+          "functions_found": 20,
+          "functions_expected": 20,
+          "classes_found": 2,
+          "classes_expected": 2,
+          "missing": []
+        },
+        "attribution": {
+          "status": "partial",
+          "attributed": 24,
+          "total": 26,
+          "ratio": 0.9231,
+          "expected_matched": null,
+          "expected_total": 22,
+          "source_field": "report.json:attribution",
+          "detail": "explicit attributed/total counts in report"
+        },
+        "bodies": {
+          "status": "partial",
+          "recovered": 12,
+          "partial": 9,
+          "not_implemented": 1,
+          "missing": 0,
+          "expected_total": 22,
+          "unparseable_recovered": [],
+          "per_function": [
+            {
+              "qualname": "traced",
+              "category": "recovered",
+              "source_statements": 2,
+              "recovered_statements": 1,
+              "recovered_file": "edge_cases.py",
+              "detail": "substantive body, no stub marker"
+            },
+            {
+              "qualname": "traced.decorator",
+              "category": "partial",
+              "source_statements": 4,
+              "recovered_statements": 2,
+              "recovered_file": "edge_cases.py",
+              "detail": "substantive statements plus NotImplementedError/placeholder marker"
+            },
+            {
+              "qualname": "traced.decorator.wrapper",
+              "category": "partial",
+              "source_statements": 3,
+              "recovered_statements": 37,
+              "recovered_file": "edge_cases.py",
+              "detail": "substantive statements plus NotImplementedError/placeholder marker"
+            },
+            {
+              "qualname": "make_counter",
+              "category": "recovered",
+              "source_statements": 4,
+              "recovered_statements": 5,
+              "recovered_file": "edge_cases.py",
+              "detail": "substantive body, no stub marker"
+            },
+            {
+              "qualname": "make_counter.advance",
+              "category": "recovered",
+              "source_statements": 3,
+              "recovered_statements": 2,
+              "recovered_file": "edge_cases.py",
+              "detail": "substantive body, no stub marker"
+            },
+            {
+              "qualname": "make_counter.peek",
+              "category": "recovered",
+              "source_statements": 1,
+              "recovered_statements": 1,
+              "recovered_file": "edge_cases.py",
+              "detail": "substantive body, no stub marker"
+            },
+            {
+              "qualname": "fibonacci",
+              "category": "recovered",
+              "source_statements": 2,
+              "recovered_statements": 1,
+              "recovered_file": "edge_cases.py",
+              "detail": "substantive body, no stub marker"
+            },
+            {
+              "qualname": "read_values",
+              "category": "not_implemented",
+              "source_statements": 3,
+              "recovered_statements": 1,
+              "recovered_file": "edge_cases.py",
+              "detail": "stub body (docstring/pass/.../return None/raise NotImplementedError)"
+            },
+            {
+              "qualname": "fetch_value",
+              "category": "partial",
+              "source_statements": 2,
+              "recovered_statements": 3,
+              "recovered_file": "edge_cases.py",
+              "detail": "substantive statements plus NotImplementedError/placeholder marker"
+            },
+            {
+              "qualname": "gather_values",
+              "category": "partial",
+              "source_statements": 2,
+              "recovered_statements": 11,
+              "recovered_file": "edge_cases.py",
+              "detail": "substantive statements plus NotImplementedError/placeholder marker"
+            },
+            {
+              "qualname": "power",
+              "category": "recovered",
+              "source_statements": 1,
+              "recovered_statements": 1,
+              "recovered_file": "edge_cases.py",
+              "detail": "substantive body, no stub marker"
+            },
+            {
+              "qualname": "comprehensions",
+              "category": "partial",
+              "source_statements": 6,
+              "recovered_statements": 7,
+              "recovered_file": "edge_cases.py",
+              "detail": "substantive statements plus NotImplementedError/placeholder marker"
+            },
+            {
+              "qualname": "format_report",
+              "category": "partial",
+              "source_statements": 1,
+              "recovered_statements": 15,
+              "recovered_file": "edge_cases.py",
+              "detail": "substantive statements plus NotImplementedError/placeholder marker"
+            },
+            {
+              "qualname": "nested_exceptions",
+              "category": "recovered",
+              "source_statements": 1,
+              "recovered_statements": 17,
+              "recovered_file": "edge_cases.py",
+              "detail": "substantive body, no stub marker"
+            },
+            {
+              "qualname": "classify_match",
+              "category": "recovered",
+              "source_statements": 1,
+              "recovered_statements": 2,
+              "recovered_file": "edge_cases.py",
+              "detail": "substantive body, no stub marker"
+            },
+            {
+              "qualname": "Shape.__init__",
+              "category": "recovered",
+              "source_statements": 1,
+              "recovered_statements": 2,
+              "recovered_file": "edge_cases.py",
+              "detail": "substantive body, no stub marker"
+            },
+            {
+              "qualname": "Shape.name",
+              "category": "recovered",
+              "source_statements": 1,
+              "recovered_statements": 1,
+              "recovered_file": "edge_cases.py",
+              "detail": "substantive body, no stub marker"
+            },
+            {
+              "qualname": "Shape.area",
+              "category": "partial",
+              "source_statements": 1,
+              "recovered_statements": 2,
+              "recovered_file": "edge_cases.py",
+              "detail": "substantive statements plus NotImplementedError/placeholder marker"
+            },
+            {
+              "qualname": "Shape.__repr__",
+              "category": "recovered",
+              "source_statements": 1,
+              "recovered_statements": 2,
+              "recovered_file": "edge_cases.py",
+              "detail": "substantive body, no stub marker"
+            },
+            {
+              "qualname": "Rectangle.__init__",
+              "category": "partial",
+              "source_statements": 3,
+              "recovered_statements": 8,
+              "recovered_file": "edge_cases.py",
+              "detail": "substantive statements plus NotImplementedError/placeholder marker"
+            },
+            {
+              "qualname": "Rectangle.area",
+              "category": "recovered",
+              "source_statements": 1,
+              "recovered_statements": 1,
+              "recovered_file": "edge_cases.py",
+              "detail": "substantive body, no stub marker"
+            },
+            {
+              "qualname": "main",
+              "category": "partial",
+              "source_statements": 17,
+              "recovered_statements": 20,
+              "recovered_file": "edge_cases.py",
+              "detail": "substantive statements plus NotImplementedError/placeholder marker"
+            }
+          ],
+          "detail": "body presence by AST; correctness is judged by behavior"
+        },
+        "py_compile": {
+          "status": "ok",
+          "compiled": 1,
+          "total": 1,
+          "failures": []
+        },
+        "behavior": {
+          "status": "failed",
+          "baseline": "source (module mode has no runnable binary)",
+          "recovered_module": "edge_cases.py",
+          "candidates_tried": [
+            "edge_cases.py"
+          ],
+          "original_status": "ok",
+          "recovered_status": "exit-nonzero",
+          "original_returncode": 0,
+          "recovered_returncode": 2,
+          "stdout_equal": false,
+          "stderr_equal": false,
+          "exit_equal": false,
+          "equal": false,
+          "original_deterministic": true,
+          "nondeterminism_risks": [
+            "asyncio.sleep (timing)"
+          ],
+          "original_stdout_lines": 14,
+          "recovered_stdout_lines": 0,
+          "first_stdout_diff": {
+            "line": 1,
+            "original": "السلام عليكم ورحمة الله",
+            "recovered": null
+          },
+          "first_stderr_diff": {
+            "line": 1,
+            "original": null,
+            "recovered": "<path>/.venv-fixtures/bin/python: can't open file '<path>/<path>/<path>/edge_cases.py': [Errno 2] No such file or directory"
+          },
+          "recovered_stderr_tail": "/home/hatch/workspace/nuitka-decompiler/.venv-fixtures/bin/python: can't open file '/home/hatch/workspace/nuitka-decompiler/.measure-out/edge_cases-module/.measure-out/edge_cases-module/edge_cases.py': [Errno 2] No such file or directory\n",
+          "detail": "stdout+stderr+exit code compared after declared normalisation (hex addresses, known paths); environment pinned (PYTHONHASHSEED=0, TZ=UTC, UTF-8)"
+        }
+      },
+      "expected": {
+        "constants": 43,
+        "functions": 20,
+        "classes": 2,
+        "function_defs": 22
+      }
+    },
+    {
+      "name": "edge_cases",
+      "mode": "standalone",
+      "path": "fixtures/build/standalone/edge_cases.dist/edge_cases.bin",
+      "exists": true,
+      "bytes": 6701600,
+      "layers": {
+        "detection": {
+          "status": "ok",
+          "tool_status": "ok",
+          "returncode": 0,
+          "seconds": 13.6,
+          "recovered_files": 1030,
+          "recovered_py": 1,
+          "json_reports": [
+            "report.json"
+          ],
+          "stderr_tail": "?\n<recovered:__main__>:542: SyntaxWarning: 'NoneType' object is not callable; perhaps you missed a comma?\n<recovered:__main__>:542: SyntaxWarning: 'NoneType' object is not callable; perhaps you missed a comma?\n<recovered:__main__>:542: SyntaxWarning: 'NoneType' object is not callable; perhaps you missed a comma?\n<recovered:__main__>:542: SyntaxWarning: 'NoneType' object is not callable; perhaps you missed a comma?\n      modules reconstructed: 1\n[11/11]  91% Writing reports ...\n[11/11] 100% Done\n"
+        },
+        "onefile": {
+          "status": "n/a",
+          "detail": "mode is standalone"
+        },
+        "constants": {
+          "status": "ok",
+          "found": 43,
+          "expected": 43,
+          "missing": []
+        },
+        "structure": {
+          "status": "ok",
+          "functions_found": 20,
+          "functions_expected": 20,
+          "classes_found": 2,
+          "classes_expected": 2,
+          "missing": []
+        },
+        "attribution": {
+          "status": "partial",
+          "attributed": 24,
+          "total": 26,
+          "ratio": 0.9231,
+          "expected_matched": null,
+          "expected_total": 22,
+          "source_field": "report.json:attribution",
+          "detail": "explicit attributed/total counts in report"
+        },
+        "bodies": {
+          "status": "partial",
+          "recovered": 16,
+          "partial": 5,
+          "not_implemented": 1,
+          "missing": 0,
+          "expected_total": 22,
+          "unparseable_recovered": [],
+          "per_function": [
+            {
+              "qualname": "traced",
+              "category": "recovered",
+              "source_statements": 2,
+              "recovered_statements": 1,
+              "recovered_file": "__main__.py",
+              "detail": "substantive body, no stub marker"
+            },
+            {
+              "qualname": "traced.decorator",
+              "category": "recovered",
+              "source_statements": 4,
+              "recovered_statements": 4,
+              "recovered_file": "__main__.py",
+              "detail": "substantive body, no stub marker"
+            },
+            {
+              "qualname": "traced.decorator.wrapper",
+              "category": "recovered",
+              "source_statements": 3,
+              "recovered_statements": 26,
+              "recovered_file": "__main__.py",
+              "detail": "substantive body, no stub marker"
+            },
+            {
+              "qualname": "make_counter",
+              "category": "recovered",
+              "source_statements": 4,
+              "recovered_statements": 5,
+              "recovered_file": "__main__.py",
+              "detail": "substantive body, no stub marker"
+            },
+            {
+              "qualname": "make_counter.advance",
+              "category": "recovered",
+              "source_statements": 3,
+              "recovered_statements": 2,
+              "recovered_file": "__main__.py",
+              "detail": "substantive body, no stub marker"
+            },
+            {
+              "qualname": "make_counter.peek",
+              "category": "recovered",
+              "source_statements": 1,
+              "recovered_statements": 1,
+              "recovered_file": "__main__.py",
+              "detail": "substantive body, no stub marker"
+            },
+            {
+              "qualname": "fibonacci",
+              "category": "recovered",
+              "source_statements": 2,
+              "recovered_statements": 1,
+              "recovered_file": "__main__.py",
+              "detail": "substantive body, no stub marker"
+            },
+            {
+              "qualname": "read_values",
+              "category": "not_implemented",
+              "source_statements": 3,
+              "recovered_statements": 1,
+              "recovered_file": "__main__.py",
+              "detail": "stub body (docstring/pass/.../return None/raise NotImplementedError)"
+            },
+            {
+              "qualname": "fetch_value",
+              "category": "partial",
+              "source_statements": 2,
+              "recovered_statements": 3,
+              "recovered_file": "__main__.py",
+              "detail": "substantive statements plus NotImplementedError/placeholder marker"
+            },
+            {
+              "qualname": "gather_values",
+              "category": "partial",
+              "source_statements": 2,
+              "recovered_statements": 11,
+              "recovered_file": "__main__.py",
+              "detail": "substantive statements plus NotImplementedError/placeholder marker"
+            },
+            {
+              "qualname": "power",
+              "category": "recovered",
+              "source_statements": 1,
+              "recovered_statements": 1,
+              "recovered_file": "__main__.py",
+              "detail": "substantive body, no stub marker"
+            },
+            {
+              "qualname": "comprehensions",
+              "category": "partial",
+              "source_statements": 6,
+              "recovered_statements": 10,
+              "recovered_file": "__main__.py",
+              "detail": "substantive statements plus NotImplementedError/placeholder marker"
+            },
+            {
+              "qualname": "format_report",
+              "category": "partial",
+              "source_statements": 1,
+              "recovered_statements": 15,
+              "recovered_file": "__main__.py",
+              "detail": "substantive statements plus NotImplementedError/placeholder marker"
+            },
+            {
+              "qualname": "nested_exceptions",
+              "category": "recovered",
+              "source_statements": 1,
+              "recovered_statements": 3,
+              "recovered_file": "__main__.py",
+              "detail": "substantive body, no stub marker"
+            },
+            {
+              "qualname": "classify_match",
+              "category": "recovered",
+              "source_statements": 1,
+              "recovered_statements": 2,
+              "recovered_file": "__main__.py",
+              "detail": "substantive body, no stub marker"
+            },
+            {
+              "qualname": "Shape.__init__",
+              "category": "recovered",
+              "source_statements": 1,
+              "recovered_statements": 2,
+              "recovered_file": "__main__.py",
+              "detail": "substantive body, no stub marker"
+            },
+            {
+              "qualname": "Shape.name",
+              "category": "recovered",
+              "source_statements": 1,
+              "recovered_statements": 1,
+              "recovered_file": "__main__.py",
+              "detail": "substantive body, no stub marker"
+            },
+            {
+              "qualname": "Shape.area",
+              "category": "partial",
+              "source_statements": 1,
+              "recovered_statements": 2,
+              "recovered_file": "__main__.py",
+              "detail": "substantive statements plus NotImplementedError/placeholder marker"
+            },
+            {
+              "qualname": "Shape.__repr__",
+              "category": "recovered",
+              "source_statements": 1,
+              "recovered_statements": 2,
+              "recovered_file": "__main__.py",
+              "detail": "substantive body, no stub marker"
+            },
+            {
+              "qualname": "Rectangle.__init__",
+              "category": "recovered",
+              "source_statements": 3,
+              "recovered_statements": 7,
+              "recovered_file": "__main__.py",
+              "detail": "substantive body, no stub marker"
+            },
+            {
+              "qualname": "Rectangle.area",
+              "category": "recovered",
+              "source_statements": 1,
+              "recovered_statements": 1,
+              "recovered_file": "__main__.py",
+              "detail": "substantive body, no stub marker"
+            },
+            {
+              "qualname": "main",
+              "category": "recovered",
+              "source_statements": 17,
+              "recovered_statements": 67,
+              "recovered_file": "__main__.py",
+              "detail": "substantive body, no stub marker"
+            }
+          ],
+          "detail": "body presence by AST; correctness is judged by behavior"
+        },
+        "py_compile": {
+          "status": "ok",
+          "compiled": 1,
+          "total": 1,
+          "failures": []
+        },
+        "behavior": {
+          "status": "failed",
+          "baseline": "standalone binary",
+          "recovered_module": "__main__.py",
+          "candidates_tried": [
+            "__main__.py"
+          ],
+          "original_status": "ok",
+          "recovered_status": "exit-nonzero",
+          "original_returncode": 0,
+          "recovered_returncode": 2,
+          "stdout_equal": false,
+          "stderr_equal": false,
+          "exit_equal": false,
+          "equal": false,
+          "original_deterministic": true,
+          "nondeterminism_risks": [
+            "asyncio.sleep (timing)"
+          ],
+          "original_stdout_lines": 14,
+          "recovered_stdout_lines": 0,
+          "first_stdout_diff": {
+            "line": 1,
+            "original": "السلام عليكم ورحمة الله",
+            "recovered": null
+          },
+          "first_stderr_diff": {
+            "line": 1,
+            "original": null,
+            "recovered": "<path>/.venv-fixtures/bin/python: can't open file '<path>/<path>/<path>/__main__.py': [Errno 2] No such file or directory"
+          },
+          "recovered_stderr_tail": "/home/hatch/workspace/nuitka-decompiler/.venv-fixtures/bin/python: can't open file '/home/hatch/workspace/nuitka-decompiler/.measure-out/edge_cases-standalone/.measure-out/edge_cases-standalone/__main__.py': [Errno 2] No such file or directory\n",
+          "detail": "stdout+stderr+exit code compared after declared normalisation (hex addresses, known paths); environment pinned (PYTHONHASHSEED=0, TZ=UTC, UTF-8)"
+        }
+      },
+      "expected": {
+        "constants": 43,
+        "functions": 20,
+        "classes": 2,
+        "function_defs": 22
+      }
+    },
+    {
+      "name": "edge_cases",
+      "mode": "onefile",
+      "path": "fixtures/build/onefile/edge_cases.bin",
+      "exists": true,
+      "bytes": 9992408,
+      "layers": {
+        "detection": {
+          "status": "ok",
+          "tool_status": "ok",
+          "returncode": 0,
+          "seconds": 13.9,
+          "recovered_files": 1032,
+          "recovered_py": 1,
+          "json_reports": [
+            "report.json"
+          ],
+          "stderr_tail": "?\n<recovered:__main__>:542: SyntaxWarning: 'NoneType' object is not callable; perhaps you missed a comma?\n<recovered:__main__>:542: SyntaxWarning: 'NoneType' object is not callable; perhaps you missed a comma?\n<recovered:__main__>:542: SyntaxWarning: 'NoneType' object is not callable; perhaps you missed a comma?\n<recovered:__main__>:542: SyntaxWarning: 'NoneType' object is not callable; perhaps you missed a comma?\n      modules reconstructed: 1\n[11/11]  91% Writing reports ...\n[11/11] 100% Done\n"
+        },
+        "onefile": {
+          "status": "ok",
+          "detail": "1 recovered .py file(s) from onefile payload"
+        },
+        "constants": {
+          "status": "ok",
+          "found": 43,
+          "expected": 43,
+          "missing": []
+        },
+        "structure": {
+          "status": "ok",
+          "functions_found": 20,
+          "functions_expected": 20,
+          "classes_found": 2,
+          "classes_expected": 2,
+          "missing": []
+        },
+        "attribution": {
+          "status": "partial",
+          "attributed": 24,
+          "total": 26,
+          "ratio": 0.9231,
+          "expected_matched": null,
+          "expected_total": 22,
+          "source_field": "report.json:attribution",
+          "detail": "explicit attributed/total counts in report"
+        },
+        "bodies": {
+          "status": "partial",
+          "recovered": 16,
+          "partial": 5,
+          "not_implemented": 1,
+          "missing": 0,
+          "expected_total": 22,
+          "unparseable_recovered": [],
+          "per_function": [
+            {
+              "qualname": "traced",
+              "category": "recovered",
+              "source_statements": 2,
+              "recovered_statements": 1,
+              "recovered_file": "__main__.py",
+              "detail": "substantive body, no stub marker"
+            },
+            {
+              "qualname": "traced.decorator",
+              "category": "recovered",
+              "source_statements": 4,
+              "recovered_statements": 4,
+              "recovered_file": "__main__.py",
+              "detail": "substantive body, no stub marker"
+            },
+            {
+              "qualname": "traced.decorator.wrapper",
+              "category": "recovered",
+              "source_statements": 3,
+              "recovered_statements": 26,
+              "recovered_file": "__main__.py",
+              "detail": "substantive body, no stub marker"
+            },
+            {
+              "qualname": "make_counter",
+              "category": "recovered",
+              "source_statements": 4,
+              "recovered_statements": 5,
+              "recovered_file": "__main__.py",
+              "detail": "substantive body, no stub marker"
+            },
+            {
+              "qualname": "make_counter.advance",
+              "category": "recovered",
+              "source_statements": 3,
+              "recovered_statements": 2,
+              "recovered_file": "__main__.py",
+              "detail": "substantive body, no stub marker"
+            },
+            {
+              "qualname": "make_counter.peek",
+              "category": "recovered",
+              "source_statements": 1,
+              "recovered_statements": 1,
+              "recovered_file": "__main__.py",
+              "detail": "substantive body, no stub marker"
+            },
+            {
+              "qualname": "fibonacci",
+              "category": "recovered",
+              "source_statements": 2,
+              "recovered_statements": 1,
+              "recovered_file": "__main__.py",
+              "detail": "substantive body, no stub marker"
+            },
+            {
+              "qualname": "read_values",
+              "category": "not_implemented",
+              "source_statements": 3,
+              "recovered_statements": 1,
+              "recovered_file": "__main__.py",
+              "detail": "stub body (docstring/pass/.../return None/raise NotImplementedError)"
+            },
+            {
+              "qualname": "fetch_value",
+              "category": "partial",
+              "source_statements": 2,
+              "recovered_statements": 3,
+              "recovered_file": "__main__.py",
+              "detail": "substantive statements plus NotImplementedError/placeholder marker"
+            },
+            {
+              "qualname": "gather_values",
+              "category": "partial",
+              "source_statements": 2,
+              "recovered_statements": 11,
+              "recovered_file": "__main__.py",
+              "detail": "substantive statements plus NotImplementedError/placeholder marker"
+            },
+            {
+              "qualname": "power",
+              "category": "recovered",
+              "source_statements": 1,
+              "recovered_statements": 1,
+              "recovered_file": "__main__.py",
+              "detail": "substantive body, no stub marker"
+            },
+            {
+              "qualname": "comprehensions",
+              "category": "partial",
+              "source_statements": 6,
+              "recovered_statements": 10,
+              "recovered_file": "__main__.py",
+              "detail": "substantive statements plus NotImplementedError/placeholder marker"
+            },
+            {
+              "qualname": "format_report",
+              "category": "partial",
+              "source_statements": 1,
+              "recovered_statements": 15,
+              "recovered_file": "__main__.py",
+              "detail": "substantive statements plus NotImplementedError/placeholder marker"
+            },
+            {
+              "qualname": "nested_exceptions",
+              "category": "recovered",
+              "source_statements": 1,
+              "recovered_statements": 3,
+              "recovered_file": "__main__.py",
+              "detail": "substantive body, no stub marker"
+            },
+            {
+              "qualname": "classify_match",
+              "category": "recovered",
+              "source_statements": 1,
+              "recovered_statements": 2,
+              "recovered_file": "__main__.py",
+              "detail": "substantive body, no stub marker"
+            },
+            {
+              "qualname": "Shape.__init__",
+              "category": "recovered",
+              "source_statements": 1,
+              "recovered_statements": 2,
+              "recovered_file": "__main__.py",
+              "detail": "substantive body, no stub marker"
+            },
+            {
+              "qualname": "Shape.name",
+              "category": "recovered",
+              "source_statements": 1,
+              "recovered_statements": 1,
+              "recovered_file": "__main__.py",
+              "detail": "substantive body, no stub marker"
+            },
+            {
+              "qualname": "Shape.area",
+              "category": "partial",
+              "source_statements": 1,
+              "recovered_statements": 2,
+              "recovered_file": "__main__.py",
+              "detail": "substantive statements plus NotImplementedError/placeholder marker"
+            },
+            {
+              "qualname": "Shape.__repr__",
+              "category": "recovered",
+              "source_statements": 1,
+              "recovered_statements": 2,
+              "recovered_file": "__main__.py",
+              "detail": "substantive body, no stub marker"
+            },
+            {
+              "qualname": "Rectangle.__init__",
+              "category": "recovered",
+              "source_statements": 3,
+              "recovered_statements": 7,
+              "recovered_file": "__main__.py",
+              "detail": "substantive body, no stub marker"
+            },
+            {
+              "qualname": "Rectangle.area",
+              "category": "recovered",
+              "source_statements": 1,
+              "recovered_statements": 1,
+              "recovered_file": "__main__.py",
+              "detail": "substantive body, no stub marker"
+            },
+            {
+              "qualname": "main",
+              "category": "recovered",
+              "source_statements": 17,
+              "recovered_statements": 67,
+              "recovered_file": "__main__.py",
+              "detail": "substantive body, no stub marker"
+            }
+          ],
+          "detail": "body presence by AST; correctness is judged by behavior"
+        },
+        "py_compile": {
+          "status": "ok",
+          "compiled": 1,
+          "total": 1,
+          "failures": []
+        },
+        "behavior": {
+          "status": "failed",
+          "baseline": "onefile binary",
+          "recovered_module": "__main__.py",
+          "candidates_tried": [
+            "__main__.py"
+          ],
+          "original_status": "ok",
+          "recovered_status": "exit-nonzero",
+          "original_returncode": 0,
+          "recovered_returncode": 2,
+          "stdout_equal": false,
+          "stderr_equal": false,
+          "exit_equal": false,
+          "equal": false,
+          "original_deterministic": true,
+          "nondeterminism_risks": [
+            "asyncio.sleep (timing)"
+          ],
+          "original_stdout_lines": 14,
+          "recovered_stdout_lines": 0,
+          "first_stdout_diff": {
+            "line": 1,
+            "original": "السلام عليكم ورحمة الله",
+            "recovered": null
+          },
+          "first_stderr_diff": {
+            "line": 1,
+            "original": null,
+            "recovered": "<path>/.venv-fixtures/bin/python: can't open file '<path>/<path>/<path>/__main__.py': [Errno 2] No such file or directory"
+          },
+          "recovered_stderr_tail": "/home/hatch/workspace/nuitka-decompiler/.venv-fixtures/bin/python: can't open file '/home/hatch/workspace/nuitka-decompiler/.measure-out/edge_cases-onefile/.measure-out/edge_cases-onefile/__main__.py': [Errno 2] No such file or directory\n",
+          "detail": "stdout+stderr+exit code compared after declared normalisation (hex addresses, known paths); environment pinned (PYTHONHASHSEED=0, TZ=UTC, UTF-8)"
+        }
+      },
+      "expected": {
+        "constants": 43,
+        "functions": 20,
+        "classes": 2,
+        "function_defs": 22
+      }
+    },
+    {
+      "name": "bodies_cases",
+      "mode": "module",
+      "path": "fixtures/build/module/bodies_cases.cpython-312-x86_64-linux-gnu.so",
+      "exists": true,
+      "bytes": 491416,
+      "layers": {
+        "detection": {
+          "status": "ok",
+          "tool_status": "ok",
+          "returncode": 0,
+          "seconds": 3.7,
+          "recovered_files": 3,
+          "recovered_py": 1,
+          "json_reports": [
+            "report.json"
+          ],
+          "stderr_tail": "fted functions: 571\n[8/11]  64% Attributing native functions ...\n      attributed native functions: 22\n[9/11]  73% Recovering function bodies ...\n<structured>:13: SyntaxWarning: 'str' object is not callable; perhaps you missed a comma?\n<structured>:14: SyntaxWarning: 'str' object is not callable; perhaps you missed a comma?\n      bodies: complete=5 partial=17 total=22\n[10/11]  82% Reconstructing Python modules ...\n      modules reconstructed: 1\n[11/11]  91% Writing reports ...\n[11/11] 100% Done\n"
+        },
+        "onefile": {
+          "status": "n/a",
+          "detail": "mode is module"
+        },
+        "constants": {
+          "status": "ok",
+          "found": 77,
+          "expected": 77,
+          "missing": []
+        },
+        "structure": {
+          "status": "ok",
+          "functions_found": 20,
+          "functions_expected": 20,
+          "classes_found": 2,
+          "classes_expected": 2,
+          "missing": []
+        },
+        "attribution": {
+          "status": "partial",
+          "attributed": 22,
+          "total": 23,
+          "ratio": 0.9565,
+          "expected_matched": null,
+          "expected_total": 21,
+          "source_field": "report.json:attribution",
+          "detail": "explicit attributed/total counts in report"
+        },
+        "bodies": {
+          "status": "partial",
+          "recovered": 11,
+          "partial": 10,
+          "not_implemented": 0,
+          "missing": 0,
+          "expected_total": 21,
+          "unparseable_recovered": [],
+          "per_function": [
+            {
+              "qualname": "arithmetic",
+              "category": "recovered",
+              "source_statements": 7,
+              "recovered_statements": 32,
+              "recovered_file": "bodies_cases.py",
+              "detail": "substantive body, no stub marker"
+            },
+            {
+              "qualname": "compare_all",
+              "category": "recovered",
+              "source_statements": 9,
+              "recovered_statements": 9,
+              "recovered_file": "bodies_cases.py",
+              "detail": "substantive body, no stub marker"
+            },
+            {
+              "qualname": "grade",
+              "category": "recovered",
+              "source_statements": 1,
+              "recovered_statements": 2,
+              "recovered_file": "bodies_cases.py",
+              "detail": "substantive body, no stub marker"
+            },
+            {
+              "qualname": "sign_label",
+              "category": "recovered",
+              "source_statements": 1,
+              "recovered_statements": 2,
+              "recovered_file": "bodies_cases.py",
+              "detail": "substantive body, no stub marker"
+            },
+            {
+              "qualname": "sum_evens",
+              "category": "recovered",
+              "source_statements": 4,
+              "recovered_statements": 1,
+              "recovered_file": "bodies_cases.py",
+              "detail": "substantive body, no stub marker"
+            },
+            {
+              "qualname": "countdown_sum",
+              "category": "partial",
+              "source_statements": 5,
+              "recovered_statements": 18,
+              "recovered_file": "bodies_cases.py",
+              "detail": "substantive statements plus NotImplementedError/placeholder marker"
+            },
+            {
+              "qualname": "nested_loops",
+              "category": "recovered",
+              "source_statements": 3,
+              "recovered_statements": 9,
+              "recovered_file": "bodies_cases.py",
+              "detail": "substantive body, no stub marker"
+            },
+            {
+              "qualname": "safe_parse",
+              "category": "partial",
+              "source_statements": 1,
+              "recovered_statements": 2,
+              "recovered_file": "bodies_cases.py",
+              "detail": "substantive statements plus NotImplementedError/placeholder marker"
+            },
+            {
+              "qualname": "divide_or_default",
+              "category": "partial",
+              "source_statements": 2,
+              "recovered_statements": 2,
+              "recovered_file": "bodies_cases.py",
+              "detail": "substantive statements plus NotImplementedError/placeholder marker"
+            },
+            {
+              "qualname": "word_stats",
+              "category": "partial",
+              "source_statements": 4,
+              "recovered_statements": 8,
+              "recovered_file": "bodies_cases.py",
+              "detail": "substantive statements plus NotImplementedError/placeholder marker"
+            },
+            {
+              "qualname": "transform_numbers",
+              "category": "partial",
+              "source_statements": 5,
+              "recovered_statements": 3,
+              "recovered_file": "bodies_cases.py",
+              "detail": "substantive statements plus NotImplementedError/placeholder marker"
+            },
+            {
+              "qualname": "describe_value",
+              "category": "recovered",
+              "source_statements": 8,
+              "recovered_statements": 2,
+              "recovered_file": "bodies_cases.py",
+              "detail": "substantive body, no stub marker"
+            },
+            {
+              "qualname": "make_greeting",
+              "category": "recovered",
+              "source_statements": 1,
+              "recovered_statements": 2,
+              "recovered_file": "bodies_cases.py",
+              "detail": "substantive body, no stub marker"
+            },
+            {
+              "qualname": "mixed_returns",
+              "category": "partial",
+              "source_statements": 6,
+              "recovered_statements": 5,
+              "recovered_file": "bodies_cases.py",
+              "detail": "substantive statements plus NotImplementedError/placeholder marker"
+            },
+            {
+              "qualname": "BankAccount.__init__",
+              "category": "recovered",
+              "source_statements": 3,
+              "recovered_statements": 4,
+              "recovered_file": "bodies_cases.py",
+              "detail": "substantive body, no stub marker"
+            },
+            {
+              "qualname": "BankAccount.deposit",
+              "category": "partial",
+              "source_statements": 4,
+              "recovered_statements": 4,
+              "recovered_file": "bodies_cases.py",
+              "detail": "substantive statements plus NotImplementedError/placeholder marker"
+            },
+            {
+              "qualname": "BankAccount.withdraw",
+              "category": "partial",
+              "source_statements": 4,
+              "recovered_statements": 4,
+              "recovered_file": "bodies_cases.py",
+              "detail": "substantive statements plus NotImplementedError/placeholder marker"
+            },
+            {
+              "qualname": "BankAccount.summary",
+              "category": "recovered",
+              "source_statements": 1,
+              "recovered_statements": 2,
+              "recovered_file": "bodies_cases.py",
+              "detail": "substantive body, no stub marker"
+            },
+            {
+              "qualname": "SavingsAccount.__init__",
+              "category": "partial",
+              "source_statements": 2,
+              "recovered_statements": 11,
+              "recovered_file": "bodies_cases.py",
+              "detail": "substantive statements plus NotImplementedError/placeholder marker"
+            },
+            {
+              "qualname": "SavingsAccount.apply_interest",
+              "category": "recovered",
+              "source_statements": 3,
+              "recovered_statements": 6,
+              "recovered_file": "bodies_cases.py",
+              "detail": "substantive body, no stub marker"
+            },
+            {
+              "qualname": "main",
+              "category": "partial",
+              "source_statements": 30,
+              "recovered_statements": 16,
+              "recovered_file": "bodies_cases.py",
+              "detail": "substantive statements plus NotImplementedError/placeholder marker"
+            }
+          ],
+          "detail": "body presence by AST; correctness is judged by behavior"
+        },
+        "py_compile": {
+          "status": "ok",
+          "compiled": 1,
+          "total": 1,
+          "failures": []
+        },
+        "behavior": {
+          "status": "failed",
+          "baseline": "source (module mode has no runnable binary)",
+          "recovered_module": "bodies_cases.py",
+          "candidates_tried": [
+            "bodies_cases.py"
+          ],
+          "original_status": "ok",
+          "recovered_status": "exit-nonzero",
+          "original_returncode": 0,
+          "recovered_returncode": 2,
+          "stdout_equal": false,
+          "stderr_equal": false,
+          "exit_equal": false,
+          "equal": false,
+          "original_deterministic": true,
+          "nondeterminism_risks": [],
+          "original_stdout_lines": 42,
+          "recovered_stdout_lines": 0,
+          "first_stdout_diff": {
+            "line": 1,
+            "original": "أهلاً وسهلاً بكم في اختبار الأجسام",
+            "recovered": null
+          },
+          "first_stderr_diff": {
+            "line": 1,
+            "original": null,
+            "recovered": "<path>/.venv-fixtures/bin/python: can't open file '<path>/<path>/<path>/bodies_cases.py': [Errno 2] No such file or directory"
+          },
+          "recovered_stderr_tail": "/home/hatch/workspace/nuitka-decompiler/.venv-fixtures/bin/python: can't open file '/home/hatch/workspace/nuitka-decompiler/.measure-out/bodies_cases-module/.measure-out/bodies_cases-module/bodies_cases.py': [Errno 2] No such file or directory\n",
+          "detail": "stdout+stderr+exit code compared after declared normalisation (hex addresses, known paths); environment pinned (PYTHONHASHSEED=0, TZ=UTC, UTF-8)"
+        }
+      },
+      "expected": {
+        "constants": 77,
+        "functions": 20,
+        "classes": 2,
+        "function_defs": 21
+      }
+    },
+    {
+      "name": "bodies_cases",
+      "mode": "standalone",
+      "path": "fixtures/build/standalone/bodies_cases.dist/bodies_cases.bin",
+      "exists": true,
+      "bytes": 4716544,
+      "layers": {
+        "detection": {
+          "status": "ok",
+          "tool_status": "ok",
+          "returncode": 0,
+          "seconds": 9.7,
+          "recovered_files": 742,
+          "recovered_py": 1,
+          "json_reports": [
+            "report.json"
+          ],
+          "stderr_tail": "tecode source: extracted=290 converted=290 compiled_ok=131 failed=159\n[6/11]  45% Analysing native code ...\n      native functions: 1339\n[7/11]  55% Lifting functions ...\n      lifted functions: 1154\n[8/11]  64% Attributing native functions ...\n      attributed native functions: 22\n[9/11]  73% Recovering function bodies ...\n      bodies: complete=6 partial=16 total=22\n[10/11]  82% Reconstructing Python modules ...\n      modules reconstructed: 1\n[11/11]  91% Writing reports ...\n[11/11] 100% Done\n"
+        },
+        "onefile": {
+          "status": "n/a",
+          "detail": "mode is standalone"
+        },
+        "constants": {
+          "status": "ok",
+          "found": 77,
+          "expected": 77,
+          "missing": []
+        },
+        "structure": {
+          "status": "ok",
+          "functions_found": 20,
+          "functions_expected": 20,
+          "classes_found": 2,
+          "classes_expected": 2,
+          "missing": []
+        },
+        "attribution": {
+          "status": "partial",
+          "attributed": 22,
+          "total": 23,
+          "ratio": 0.9565,
+          "expected_matched": null,
+          "expected_total": 21,
+          "source_field": "report.json:attribution",
+          "detail": "explicit attributed/total counts in report"
+        },
+        "bodies": {
+          "status": "partial",
+          "recovered": 10,
+          "partial": 11,
+          "not_implemented": 0,
+          "missing": 0,
+          "expected_total": 21,
+          "unparseable_recovered": [],
+          "per_function": [
+            {
+              "qualname": "arithmetic",
+              "category": "partial",
+              "source_statements": 7,
+              "recovered_statements": 12,
+              "recovered_file": "__main__.py",
+              "detail": "substantive statements plus NotImplementedError/placeholder marker"
+            },
+            {
+              "qualname": "compare_all",
+              "category": "recovered",
+              "source_statements": 9,
+              "recovered_statements": 9,
+              "recovered_file": "__main__.py",
+              "detail": "substantive body, no stub marker"
+            },
+            {
+              "qualname": "grade",
+              "category": "recovered",
+              "source_statements": 1,
+              "recovered_statements": 2,
+              "recovered_file": "__main__.py",
+              "detail": "substantive body, no stub marker"
+            },
+            {
+              "qualname": "sign_label",
+              "category": "recovered",
+              "source_statements": 1,
+              "recovered_statements": 2,
+              "recovered_file": "__main__.py",
+              "detail": "substantive body, no stub marker"
+            },
+            {
+              "qualname": "sum_evens",
+              "category": "recovered",
+              "source_statements": 4,
+              "recovered_statements": 1,
+              "recovered_file": "__main__.py",
+              "detail": "substantive body, no stub marker"
+            },
+            {
+              "qualname": "countdown_sum",
+              "category": "partial",
+              "source_statements": 5,
+              "recovered_statements": 17,
+              "recovered_file": "__main__.py",
+              "detail": "substantive statements plus NotImplementedError/placeholder marker"
+            },
+            {
+              "qualname": "nested_loops",
+              "category": "recovered",
+              "source_statements": 3,
+              "recovered_statements": 9,
+              "recovered_file": "__main__.py",
+              "detail": "substantive body, no stub marker"
+            },
+            {
+              "qualname": "safe_parse",
+              "category": "partial",
+              "source_statements": 1,
+              "recovered_statements": 1,
+              "recovered_file": "__main__.py",
+              "detail": "substantive statements plus NotImplementedError/placeholder marker"
+            },
+            {
+              "qualname": "divide_or_default",
+              "category": "partial",
+              "source_statements": 2,
+              "recovered_statements": 2,
+              "recovered_file": "__main__.py",
+              "detail": "substantive statements plus NotImplementedError/placeholder marker"
+            },
+            {
+              "qualname": "word_stats",
+              "category": "partial",
+              "source_statements": 4,
+              "recovered_statements": 9,
+              "recovered_file": "__main__.py",
+              "detail": "substantive statements plus NotImplementedError/placeholder marker"
+            },
+            {
+              "qualname": "transform_numbers",
+              "category": "partial",
+              "source_statements": 5,
+              "recovered_statements": 3,
+              "recovered_file": "__main__.py",
+              "detail": "substantive statements plus NotImplementedError/placeholder marker"
+            },
+            {
+              "qualname": "describe_value",
+              "category": "recovered",
+              "source_statements": 8,
+              "recovered_statements": 2,
+              "recovered_file": "__main__.py",
+              "detail": "substantive body, no stub marker"
+            },
+            {
+              "qualname": "make_greeting",
+              "category": "recovered",
+              "source_statements": 1,
+              "recovered_statements": 2,
+              "recovered_file": "__main__.py",
+              "detail": "substantive body, no stub marker"
+            },
+            {
+              "qualname": "mixed_returns",
+              "category": "partial",
+              "source_statements": 6,
+              "recovered_statements": 5,
+              "recovered_file": "__main__.py",
+              "detail": "substantive statements plus NotImplementedError/placeholder marker"
+            },
+            {
+              "qualname": "BankAccount.__init__",
+              "category": "recovered",
+              "source_statements": 3,
+              "recovered_statements": 4,
+              "recovered_file": "__main__.py",
+              "detail": "substantive body, no stub marker"
+            },
+            {
+              "qualname": "BankAccount.deposit",
+              "category": "partial",
+              "source_statements": 4,
+              "recovered_statements": 4,
+              "recovered_file": "__main__.py",
+              "detail": "substantive statements plus NotImplementedError/placeholder marker"
+            },
+            {
+              "qualname": "BankAccount.withdraw",
+              "category": "partial",
+              "source_statements": 4,
+              "recovered_statements": 4,
+              "recovered_file": "__main__.py",
+              "detail": "substantive statements plus NotImplementedError/placeholder marker"
+            },
+            {
+              "qualname": "BankAccount.summary",
+              "category": "recovered",
+              "source_statements": 1,
+              "recovered_statements": 2,
+              "recovered_file": "__main__.py",
+              "detail": "substantive body, no stub marker"
+            },
+            {
+              "qualname": "SavingsAccount.__init__",
+              "category": "partial",
+              "source_statements": 2,
+              "recovered_statements": 10,
+              "recovered_file": "__main__.py",
+              "detail": "substantive statements plus NotImplementedError/placeholder marker"
+            },
+            {
+              "qualname": "SavingsAccount.apply_interest",
+              "category": "recovered",
+              "source_statements": 3,
+              "recovered_statements": 6,
+              "recovered_file": "__main__.py",
+              "detail": "substantive body, no stub marker"
+            },
+            {
+              "qualname": "main",
+              "category": "partial",
+              "source_statements": 30,
+              "recovered_statements": 25,
+              "recovered_file": "__main__.py",
+              "detail": "substantive statements plus NotImplementedError/placeholder marker"
+            }
+          ],
+          "detail": "body presence by AST; correctness is judged by behavior"
+        },
+        "py_compile": {
+          "status": "ok",
+          "compiled": 1,
+          "total": 1,
+          "failures": []
+        },
+        "behavior": {
+          "status": "failed",
+          "baseline": "standalone binary",
+          "recovered_module": "__main__.py",
+          "candidates_tried": [
+            "__main__.py"
+          ],
+          "original_status": "ok",
+          "recovered_status": "exit-nonzero",
+          "original_returncode": 0,
+          "recovered_returncode": 2,
+          "stdout_equal": false,
+          "stderr_equal": false,
+          "exit_equal": false,
+          "equal": false,
+          "original_deterministic": true,
+          "nondeterminism_risks": [],
+          "original_stdout_lines": 42,
+          "recovered_stdout_lines": 0,
+          "first_stdout_diff": {
+            "line": 1,
+            "original": "أهلاً وسهلاً بكم في اختبار الأجسام",
+            "recovered": null
+          },
+          "first_stderr_diff": {
+            "line": 1,
+            "original": null,
+            "recovered": "<path>/.venv-fixtures/bin/python: can't open file '<path>/<path>/<path>/__main__.py': [Errno 2] No such file or directory"
+          },
+          "recovered_stderr_tail": "/home/hatch/workspace/nuitka-decompiler/.venv-fixtures/bin/python: can't open file '/home/hatch/workspace/nuitka-decompiler/.measure-out/bodies_cases-standalone/.measure-out/bodies_cases-standalone/__main__.py': [Errno 2] No such file or directory\n",
+          "detail": "stdout+stderr+exit code compared after declared normalisation (hex addresses, known paths); environment pinned (PYTHONHASHSEED=0, TZ=UTC, UTF-8)"
+        }
+      },
+      "expected": {
+        "constants": 77,
+        "functions": 20,
+        "classes": 2,
+        "function_defs": 21
+      }
+    },
+    {
+      "name": "bodies_cases",
+      "mode": "onefile",
+      "path": "fixtures/build/onefile/bodies_cases.bin",
+      "exists": true,
+      "bytes": 9418968,
+      "layers": {
+        "detection": {
+          "status": "ok",
+          "tool_status": "ok",
+          "returncode": 0,
+          "seconds": 10.5,
+          "recovered_files": 744,
+          "recovered_py": 1,
+          "json_reports": [
+            "report.json"
+          ],
+          "stderr_tail": "tecode source: extracted=290 converted=290 compiled_ok=131 failed=159\n[6/11]  45% Analysing native code ...\n      native functions: 1352\n[7/11]  55% Lifting functions ...\n      lifted functions: 1157\n[8/11]  64% Attributing native functions ...\n      attributed native functions: 22\n[9/11]  73% Recovering function bodies ...\n      bodies: complete=6 partial=16 total=22\n[10/11]  82% Reconstructing Python modules ...\n      modules reconstructed: 1\n[11/11]  91% Writing reports ...\n[11/11] 100% Done\n"
+        },
+        "onefile": {
+          "status": "ok",
+          "detail": "1 recovered .py file(s) from onefile payload"
+        },
+        "constants": {
+          "status": "ok",
+          "found": 77,
+          "expected": 77,
+          "missing": []
+        },
+        "structure": {
+          "status": "ok",
+          "functions_found": 20,
+          "functions_expected": 20,
+          "classes_found": 2,
+          "classes_expected": 2,
+          "missing": []
+        },
+        "attribution": {
+          "status": "partial",
+          "attributed": 22,
+          "total": 23,
+          "ratio": 0.9565,
+          "expected_matched": null,
+          "expected_total": 21,
+          "source_field": "report.json:attribution",
+          "detail": "explicit attributed/total counts in report"
+        },
+        "bodies": {
+          "status": "partial",
+          "recovered": 10,
+          "partial": 11,
+          "not_implemented": 0,
+          "missing": 0,
+          "expected_total": 21,
+          "unparseable_recovered": [],
+          "per_function": [
+            {
+              "qualname": "arithmetic",
+              "category": "partial",
+              "source_statements": 7,
+              "recovered_statements": 12,
+              "recovered_file": "__main__.py",
+              "detail": "substantive statements plus NotImplementedError/placeholder marker"
+            },
+            {
+              "qualname": "compare_all",
+              "category": "recovered",
+              "source_statements": 9,
+              "recovered_statements": 9,
+              "recovered_file": "__main__.py",
+              "detail": "substantive body, no stub marker"
+            },
+            {
+              "qualname": "grade",
+              "category": "recovered",
+              "source_statements": 1,
+              "recovered_statements": 2,
+              "recovered_file": "__main__.py",
+              "detail": "substantive body, no stub marker"
+            },
+            {
+              "qualname": "sign_label",
+              "category": "recovered",
+              "source_statements": 1,
+              "recovered_statements": 2,
+              "recovered_file": "__main__.py",
+              "detail": "substantive body, no stub marker"
+            },
+            {
+              "qualname": "sum_evens",
+              "category": "recovered",
+              "source_statements": 4,
+              "recovered_statements": 1,
+              "recovered_file": "__main__.py",
+              "detail": "substantive body, no stub marker"
+            },
+            {
+              "qualname": "countdown_sum",
+              "category": "partial",
+              "source_statements": 5,
+              "recovered_statements": 17,
+              "recovered_file": "__main__.py",
+              "detail": "substantive statements plus NotImplementedError/placeholder marker"
+            },
+            {
+              "qualname": "nested_loops",
+              "category": "recovered",
+              "source_statements": 3,
+              "recovered_statements": 9,
+              "recovered_file": "__main__.py",
+              "detail": "substantive body, no stub marker"
+            },
+            {
+              "qualname": "safe_parse",
+              "category": "partial",
+              "source_statements": 1,
+              "recovered_statements": 1,
+              "recovered_file": "__main__.py",
+              "detail": "substantive statements plus NotImplementedError/placeholder marker"
+            },
+            {
+              "qualname": "divide_or_default",
+              "category": "partial",
+              "source_statements": 2,
+              "recovered_statements": 2,
+              "recovered_file": "__main__.py",
+              "detail": "substantive statements plus NotImplementedError/placeholder marker"
+            },
+            {
+              "qualname": "word_stats",
+              "category": "partial",
+              "source_statements": 4,
+              "recovered_statements": 9,
+              "recovered_file": "__main__.py",
+              "detail": "substantive statements plus NotImplementedError/placeholder marker"
+            },
+            {
+              "qualname": "transform_numbers",
+              "category": "partial",
+              "source_statements": 5,
+              "recovered_statements": 3,
+              "recovered_file": "__main__.py",
+              "detail": "substantive statements plus NotImplementedError/placeholder marker"
+            },
+            {
+              "qualname": "describe_value",
+              "category": "recovered",
+              "source_statements": 8,
+              "recovered_statements": 2,
+              "recovered_file": "__main__.py",
+              "detail": "substantive body, no stub marker"
+            },
+            {
+              "qualname": "make_greeting",
+              "category": "recovered",
+              "source_statements": 1,
+              "recovered_statements": 2,
+              "recovered_file": "__main__.py",
+              "detail": "substantive body, no stub marker"
+            },
+            {
+              "qualname": "mixed_returns",
+              "category": "partial",
+              "source_statements": 6,
+              "recovered_statements": 5,
+              "recovered_file": "__main__.py",
+              "detail": "substantive statements plus NotImplementedError/placeholder marker"
+            },
+            {
+              "qualname": "BankAccount.__init__",
+              "category": "recovered",
+              "source_statements": 3,
+              "recovered_statements": 4,
+              "recovered_file": "__main__.py",
+              "detail": "substantive body, no stub marker"
+            },
+            {
+              "qualname": "BankAccount.deposit",
+              "category": "partial",
+              "source_statements": 4,
+              "recovered_statements": 4,
+              "recovered_file": "__main__.py",
+              "detail": "substantive statements plus NotImplementedError/placeholder marker"
+            },
+            {
+              "qualname": "BankAccount.withdraw",
+              "category": "partial",
+              "source_statements": 4,
+              "recovered_statements": 4,
+              "recovered_file": "__main__.py",
+              "detail": "substantive statements plus NotImplementedError/placeholder marker"
+            },
+            {
+              "qualname": "BankAccount.summary",
+              "category": "recovered",
+              "source_statements": 1,
+              "recovered_statements": 2,
+              "recovered_file": "__main__.py",
+              "detail": "substantive body, no stub marker"
+            },
+            {
+              "qualname": "SavingsAccount.__init__",
+              "category": "partial",
+              "source_statements": 2,
+              "recovered_statements": 10,
+              "recovered_file": "__main__.py",
+              "detail": "substantive statements plus NotImplementedError/placeholder marker"
+            },
+            {
+              "qualname": "SavingsAccount.apply_interest",
+              "category": "recovered",
+              "source_statements": 3,
+              "recovered_statements": 6,
+              "recovered_file": "__main__.py",
+              "detail": "substantive body, no stub marker"
+            },
+            {
+              "qualname": "main",
+              "category": "partial",
+              "source_statements": 30,
+              "recovered_statements": 25,
+              "recovered_file": "__main__.py",
+              "detail": "substantive statements plus NotImplementedError/placeholder marker"
+            }
+          ],
+          "detail": "body presence by AST; correctness is judged by behavior"
+        },
+        "py_compile": {
+          "status": "ok",
+          "compiled": 1,
+          "total": 1,
+          "failures": []
+        },
+        "behavior": {
+          "status": "failed",
+          "baseline": "onefile binary",
+          "recovered_module": "__main__.py",
+          "candidates_tried": [
+            "__main__.py"
+          ],
+          "original_status": "ok",
+          "recovered_status": "exit-nonzero",
+          "original_returncode": 0,
+          "recovered_returncode": 2,
+          "stdout_equal": false,
+          "stderr_equal": false,
+          "exit_equal": false,
+          "equal": false,
+          "original_deterministic": true,
+          "nondeterminism_risks": [],
+          "original_stdout_lines": 42,
+          "recovered_stdout_lines": 0,
+          "first_stdout_diff": {
+            "line": 1,
+            "original": "أهلاً وسهلاً بكم في اختبار الأجسام",
+            "recovered": null
+          },
+          "first_stderr_diff": {
+            "line": 1,
+            "original": null,
+            "recovered": "<path>/.venv-fixtures/bin/python: can't open file '<path>/<path>/<path>/__main__.py': [Errno 2] No such file or directory"
+          },
+          "recovered_stderr_tail": "/home/hatch/workspace/nuitka-decompiler/.venv-fixtures/bin/python: can't open file '/home/hatch/workspace/nuitka-decompiler/.measure-out/bodies_cases-onefile/.measure-out/bodies_cases-onefile/__main__.py': [Errno 2] No such file or directory\n",
+          "detail": "stdout+stderr+exit code compared after declared normalisation (hex addresses, known paths); environment pinned (PYTHONHASHSEED=0, TZ=UTC, UTF-8)"
+        }
+      },
+      "expected": {
+        "constants": 77,
+        "functions": 20,
+        "classes": 2,
+        "function_defs": 21
+      }
+    }
+  ]
+}

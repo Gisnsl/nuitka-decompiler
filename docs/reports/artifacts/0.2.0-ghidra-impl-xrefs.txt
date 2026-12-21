@@ -1,0 +1,270 @@
+// ExportImplXrefs program=sample_app.cpython-312-x86_64-linux-gnu.so image_base=00100000 non-external functions=504
+CANDIDATE 1 lea_site=00111609 impl=0010ac50 impl_function=NONE site_function=FUN_00110e80@00110e80 body_bytes=11653
+  xref from=001548e8 type=INDIRECTION
+  xref from=00155a90 type=DATA
+  xref from=00111609 type=DATA
+  xref_count=3
+CANDIDATE 2 lea_site=0011168e impl=00109210 impl_function=NONE site_function=FUN_00110e80@00110e80 body_bytes=11653
+  xref from=001548b0 type=INDIRECTION
+  xref from=001558f0 type=DATA
+  xref from=0011168e type=DATA
+  xref_count=3
+CANDIDATE 3 lea_site=00111713 impl=00109c40 impl_function=NONE site_function=FUN_00110e80@00110e80 body_bytes=11653
+  xref from=001548b8 type=INDIRECTION
+  xref from=0015593c type=DATA
+  xref from=00111713 type=DATA
+  xref_count=3
+CANDIDATE 4 lea_site=00111944 impl=001103b0 impl_function=NONE site_function=FUN_00110e80@00110e80 body_bytes=11653
+  xref from=00154918 type=INDIRECTION
+  xref from=00155c20 type=DATA
+  xref from=00111944 type=DATA
+  xref_count=3
+CANDIDATE 5 lea_site=001119b1 impl=0010b510 impl_function=NONE site_function=FUN_00110e80@00110e80 body_bytes=11653
+  xref from=001548f0 type=INDIRECTION
+  xref from=00155af8 type=DATA
+  xref from=001119b1 type=DATA
+  xref_count=3
+CANDIDATE 6 lea_site=00111a1e impl=00113e80 impl_function=NONE site_function=FUN_00110e80@00110e80 body_bytes=11653
+  xref from=00154930 type=INDIRECTION
+  xref from=00155df4 type=DATA
+  xref from=00111a1e type=DATA
+  xref_count=3
+CANDIDATE 7 lea_site=00111a8b impl=0010f430 impl_function=NONE site_function=FUN_00110e80@00110e80 body_bytes=11653
+  xref from=00154908 type=INDIRECTION
+  xref from=00155bac type=DATA
+  xref from=00111a8b type=DATA
+  xref_count=3
+CANDIDATE 8 lea_site=00111af8 impl=0010c9d0 impl_function=NONE site_function=FUN_00110e80@00110e80 body_bytes=11653
+  xref from=00154900 type=INDIRECTION
+  xref from=00155b7c type=DATA
+  xref from=00111af8 type=DATA
+  xref_count=3
+
+// ===== DECOMPILE FUN_00110e80 @ 00110e80 body_bytes=11653 =====
+
+/* WARNING: Globals starting with '_' overlap smaller symbols at the same address */
+
+long * FUN_00110e80(long param_1,long *param_2)
+
+{
+  byte bVar1;
+  byte bVar2;
+  int *piVar3;
+  undefined8 *puVar4;
+  long *plVar5;
+  long *plVar6;
+  undefined *puVar7;
+  int *piVar8;
+  char cVar9;
+  int iVar10;
+  long lVar11;
+  long *plVar12;
+  undefined8 *puVar13;
+  char *pcVar14;
+  char *pcVar15;
+  long lVar16;
+  undefined8 uVar17;
+  int *piVar18;
+  long *plVar19;
+  long *plVar20;
+  long *plVar21;
+  undefined8 uVar22;
+  code *pcVar23;
+  undefined *puVar24;
+  long lVar25;
+  long lVar26;
+  ulong uVar27;
+  long lVar28;
+  byte bVar29;
+  void *__s2;
+  void *__s1;
+  char **__s;
+  undefined *puVar30;
+  long in_FS_OFFSET;
+  bool bVar31;
+  undefined *local_c0;
+  undefined *local_a8;
+  char *local_98;
+  undefined1 *local_90;
+  undefined1 *local_88;
+  code *local_80;
+  undefined1 *local_78;
+  undefined8 local_68;
+  undefined *puStack_60;
+  undefined *local_58;
+  int *piStack_50;
+  undefined8 local_48;
+  long local_40;
+  
+  plVar6 = DAT_00160c50;
+  local_40 = *(long *)(in_FS_OFFSET + 0x28);
+  if ((((DAT_00160c50 != (long *)0x0) && (DAT_00160c50 != param_2)) && (-1 < (int)*DAT_00160c50)) &&
+     (lVar11 = *DAT_00160c50 + -1, *DAT_00160c50 = lVar11, lVar11 == 0)) {
+    _Py_Dealloc(plVar6);
+  }
+  DAT_001611a0 = (undefined *)param_2[2];
+  DAT_00160c50 = param_2;
+  if (DAT_00160eba == '\0') {
+    __s = &local_98;
+    PyMem_GetAllocator(2,__s);
+    DAT_00160c60 = &LAB_00125530;
+    if (local_98 == (char *)0x0) {
+      DAT_00160c60 = local_90;
+    }
+    PyMem_GetAllocator(1,__s);
+    if (local_98 == (char *)0x0) {
+      DAT_00160750 = local_90;
+      DAT_00160828 = local_88;
+      DAT_00160830 = local_80;
+    }
+    else {
+      DAT_00160750 = &LAB_00125540;
+      DAT_00160828 = &LAB_00125550;
+      DAT_00160830 = FUN_00125560;
+      local_78 = &LAB_00125570;
+    }
+    DAT_00160748 = local_78;
+    FUN_00127620(param_1);
+    plVar12 = (long *)PyObject_GetAttrString(param_2,"__name__");
+    pcVar14 = (char *)PyUnicode_AsUTF8(plVar12);
+    PTR_s_sample_app_0015fdf8 = strdup(pcVar14);
+    if (DAT_00160ea0 == 0) {
+      DAT_00160ea0 = PyCapsule_New(0x1b,"sentinel",0);
+      FUN_0010a9e0(DAT_00160ea0);
+      DAT_00160770 = PySys_GetObject("version_info");
+      FUN_0013cc60(param_1,&DAT_00160840,"");
+      PyStructSequence_InitType(&DAT_00160d00,&PTR_s___nuitka_version___0015e7a0);
+      lVar11 = PyStructSequence_New(&DAT_00160d00);
+      puVar30 = PTR__PyRuntime_0015ce30;
+      iVar10 = *(int *)(PTR__PyRuntime_0015ce30 + 0xd48);
+      local_a8 = PTR__PyRuntime_0015ce30;
+      DAT_00160818 = lVar11;
+      if (iVar10 + 1 == 0) {
+        puVar24 = PTR__PyRuntime_0015ce30 + 0xd48;
+        *(undefined **)(lVar11 + 0x18) = puVar24;
+        *(undefined **)(lVar11 + 0x20) = puVar24;
+      }
+      else {
+        *(int *)(PTR__PyRuntime_0015ce30 + 0xd48) = iVar10 + 1;
+        puVar24 = puVar30 + 0xd48;
+        *(undefined **)(lVar11 + 0x18) = puVar24;
+        if (iVar10 + 2 == 0) {
+          *(undefined **)(lVar11 + 0x20) = puVar24;
+        }
+        else {
+          *(int *)(puVar30 + 0xd48) = iVar10 + 2;
+          *(undefined **)(lVar11 + 0x20) = puVar24;
+          if (iVar10 + 3 != 0) {
+            *(int *)(puVar30 + 0xd48) = iVar10 + 3;
+          }
+        }
+      }
+      *(undefined **)(lVar11 + 0x28) = puVar30 + 0xd48;
+      uVar17 = PyUnicode_FromString("release");
+      lVar11 = DAT_00160818;
+      *(undefined8 *)(DAT_00160818 + 0x30) = uVar17;
+      if (DAT_00160760 != (int *)0x0) goto LAB_001132ea;
+      if (DAT_00160758 == (char *)0x0) goto LAB_00113cf2;
+      goto LAB_00113c4f;
+    }
+    local_a8 = PTR__PyRuntime_0015ce30;
+    local_c0 = PTR__Py_NoneStruct_0015cf08;
+    puVar30 = PTR__Py_TrueStruct_0015cf18;
+    do {
+      puVar7 = PTR_PyBaseObject_Type_0015cf40;
+      _DAT_0015e868 = _DAT_0015e868 | 0x100;
+      _DAT_0015e8c0 = 0;
+      _DAT_0015e850 = *(undefined8 *)(PTR_PyBaseObject_Type_0015cf40 + 0x90);
+      DAT_00160790 = _DAT_0015e850;
+      PyType_Ready(&DAT_0015e7c0);
+      puVar24 = PTR_PyObject_SelfIter_0015ce60;
+      _DAT_0015f550 = *(undefined8 *)(puVar7 + 0x90);
+      _DAT_0015f568 = _DAT_0015f568 | 0x100;
+      _DAT_0015f5c0 = PTR_PyGen_Type_0015ce88;
+      _DAT_0015f598 = PTR_PyObject_SelfIter_0015ce60;
+      DAT_00160790 = _DAT_0015f550;
+      PyType_Ready(&DAT_0015f4c0);
+      if (*(long *)PTR_PTR_0015f510 != 0) {
+        FUN_0014c1e0(param_1,DAT_0015f5c8,DAT_00160bb8);
+      }
+      _DAT_0015ed30 = *(undefined8 *)(puVar7 + 0x90);
+      _DAT_0015ed48 = _DAT_0015ed48 | 0x100;
+      _DAT_0015eda0 = PTR_PyCoro_Type_0015cf60;
+      DAT_00160790 = _DAT_0015ed30;
+      PyType_Ready(&DAT_0015eca0);
+      _DAT_0015eb90 = *(undefined8 *)(puVar7 + 0x90);
+      _DAT_0015eba8 = _DAT_0015eba8 | 0x100;
+      _DAT_0015ec00 = 0;
+      _DAT_0015ebd8 = puVar24;
+      DAT_00160790 = _DAT_0015eb90;
+      PyType_Ready(&DAT_0015eb00);
+      _DAT_0015e9f0 = *(undefined8 *)(puVar7 + 0x90);
+      _DAT_0015ea60 = 0;
+      _DAT_0015ea38 = puVar24;
+      DAT_00160790 = _DAT_0015e9f0;
+      *(undefined **)PTR_DAT_0015e9b0 = puVar24;
+      _DAT_0015ea08 = _DAT_0015ea08 | 0x100;
+      PyType_Ready(&DAT_0015e960);
+      _DAT_0015f3b0 = *(undefined8 *)(puVar7 + 0x90);
+      _DAT_0015f420 = PTR_PyAsyncGen_Type_0015cec8;
+      DAT_00160790 = _DAT_0015f3b0;
+      *(undefined **)(PTR_DAT_0015f370 + 8) = puVar24;
+      _DAT_0015f3c8 = _DAT_0015f3c8 | 0x100;
+      PyType_Ready(&DAT_0015f320);
+      _DAT_0015f210 = *(undefined8 *)(puVar7 + 0x90);
+      _DAT_0015f280 = 0;
+      _DAT_0015f258 = puVar24;
+      DAT_00160790 = _DAT_0015f210;
+      *(undefined **)PTR_DAT_0015f1d0 = puVar24;
+      _DAT_0015f228 = _DAT_0015f228 | 0x100;
+      PyType_Ready(&DAT_0015f180);
+      _DAT_0015f070 = *(undefined8 *)(puVar7 + 0x90);
+      _DAT_0015f0e0 = 0;
+      _DAT_0015f0b8 = puVar24;
+      DAT_00160790 = _DAT_0015f070;
+      *(undefined **)PTR_DAT_0015f030 = puVar24;
+      _DAT_0015f088 = _DAT_0015f088 | 0x100;
+      PyType_Ready(&DAT_0015efe0);
+      DAT_00160790 = *(undefined8 *)(puVar7 + 0x90);
+      _DAT_0015eee8 = _DAT_0015eee8 | 0x100;
+      _DAT_0015ef40 = 0;
+      PyType_Ready(&DAT_0015ee40);
+      _DAT_0015fe90 = *(undefined8 *)(puVar7 + 0x90);
+      _DAT_0015fea8 = _DAT_0015fea8 | 0x100;
+      _DAT_0015ff00 = PTR_PyFunction_Type_0015cf20;
+      DAT_00160790 = _DAT_0015fe90;
+      PyType_Ready(&DAT_0015fe00);
+      DAT_00160790 = *(undefined8 *)(puVar7 + 0x90);
+      _DAT_0015f708 = _DAT_0015f708 | 0x100;
+      _DAT_0015f6f8 = *(undefined8 *)(puVar7 + 0x98);
+      _DAT_0015f760 = PTR_PyMethod_Type_0015ce08;
+      PyType_Ready(&DAT_0015f660);
+      DAT_00160790 = *(undefined8 *)(puVar7 + 0x90);
+      _DAT_0015f890 = *(undefined8 *)(puVar7 + 0x90);
+      uRam000000000015f898 = *(undefined8 *)(puVar7 + 0x98);
+      _DAT_0015f8a8 = _DAT_0015f8a8 | 0x100;
+      _DAT_0015f900 = PTR_PyFrame_Type_0015cf50;
+      PyType_Ready(&DAT_0015f800);
+      lVar11 = *(long *)(*(long *)(*(long *)(local_a8 + 0x30) + 0x180) + 8);
+      plVar12 = (long *)FUN_00148540(*(undefined8 *)(lVar11 + 0x10));
+      puVar24 = PTR_PyLong_Type_0015cf48;
+      if (*(int *)PTR_PyLong_Type_0015cf48 + 1 != 0) {
+        *(int *)PTR_PyLong_Type_0015cf48 = *(int *)PTR_PyLong_Type_0015cf48 + 1;
+      }
+      plVar12[3] = (long)puVar24;
+      plVar19 = (long *)PyDict_New();
+      FUN_00126a10(lVar11,plVar19,DAT_00160938,*(undefined8 *)(local_c0 + 8));
+      puVar24 = PTR_PyType_Type_0015cef0;
+      plVar20 = (long *)PyObject_CallFunctionObjArgs
+                                  (PTR_PyType_Type_0015cef0,DAT_00160940,plVar12,plVar19,0);
+      if ((-1 < (int)*plVar12) && (lVar11 = *plVar12 + -1, *plVar12 = lVar11, lVar11 == 0)) {
+        _Py_Dealloc(plVar12);
+      }
+      if ((-1 < (int)*plVar19) && (lVar11 = *plVar19 + -1, *plVar19 = lVar11, lVar11 == 0)) {
+        _Py_Dealloc(plVar19);
+      }
+      DAT_00160778 = plVar20[0x25];
+      if ((-1 < (int)*plVar20) && (lVar11 = *plVar20 + -1, *plVar20 = lVar11, lVar11 == 0)) {
+        _Py_Dealloc(plVar20)
+// ...[truncated at 8000 chars]
+

@@ -1,0 +1,55 @@
+$ rizin -v
+rizin 0.9.1 @ linux-x86-64
+commit: c3a90e9226d977f58f4e9c75f78fa6b07afe13c7
+$ rz-bin -I standalone
+[Info]
+arch           x86
+cpu            N/A
+features       N/A
+baddr          0x00000000
+binsz          0x0046777b
+bintype        elf
+bits           64
+class          ELF64
+compiler       GCC: (Ubuntu 13.3.0-6ubuntu2~24.04.1) 13.3.0
+dbg_file       N/A
+endian         LE
+hdr.csum       N/A
+guid           N/A
+intrp          /lib64/ld-linux-x86-64.so.2
+laddr          0x00000000
+lang           c
+machine        AMD x86-64 architecture
+maxopsz        16
+minopsz        1
+os             linux
+cc             N/A
+pcalign        1
+relro          full
+rpath          $ORIGIN
+subsys         linux
+stripped       true
+havecode       true
+va             true
+static         false
+linenum        false
+lsyms          false
+canary         true
+pie            true
+relrocs        false
+nx             true
+fortify_source true
+
+$ rz-bin -i standalone | grep -i import
+[Imports]
+  1 ---------- GLOBAL OBJ        PyExc_ImportError
+ 42 0x000141f0 GLOBAL FUNC       PyImport_ExecCodeModuleObject
+141 0x000145d0 GLOBAL FUNC       PyImport_ImportFrozenModule
+153 0x00014670 GLOBAL FUNC       _PyImport_FixupExtensionObject
+211 0x00014940 GLOBAL FUNC       PyImport_ImportModule
+221 0x000149c0 GLOBAL FUNC       PyImport_GetModuleDict
+239 0x00014aa0 GLOBAL FUNC       PyImport_ExecCodeModule
+251 ---------- GLOBAL OBJ        PyImport_FrozenModules
+$ rz-bin -s standalone | grep -iE main|json|math|Calculator|GREETING
+260 0x0005f950 0x0005f950 GLOBAL FUNC      7     Py_Main
+243 ---------- ---------- GLOBAL FUNC      0     imp.__libc_start_main

@@ -1,0 +1,43 @@
+$ rz-bin -s fixtures/build/module/sample_app.cpython-312-x86_64-linux-gnu.so | head -n 40
+ERROR: Cannot determine entrypoint, using 0x00008260.
+[Symbols]
+nth      paddr      vaddr bind   type   size lib name                                   
+----------------------------------------------------------------------------------------
+208 0x00014ee0 0x00014ee0 GLOBAL FUNC     44     PyInit_sample_app
+  1 0x00007950 0x00007950 GLOBAL NOTYPE   16     imp.PyUnicode_FromFormat
+  2 0x00007960 0x00007960 GLOBAL NOTYPE   16     imp.PyNumber_Negative
+  3 ---------- ---------- GLOBAL NOTYPE    0     imp.PyExc_SystemError
+  4 0x00007970 0x00007970 GLOBAL FUNC     16     imp.__snprintf_chk
+  5 0x00007980 0x00007980 GLOBAL FUNC     16     imp.dlerror
+  6 0x00007990 0x00007990 GLOBAL FUNC     16     imp.free
+  7 0x000079a0 0x000079a0 GLOBAL NOTYPE   16     imp.PySet_New
+  8 ---------- ---------- GLOBAL NOTYPE    0     imp.PyModule_Type
+  9 0x000079b0 0x000079b0 GLOBAL NOTYPE   16     imp.PyArg_ParseTupleAndKeywords
+ 10 0x000079c0 0x000079c0 GLOBAL FUNC     16     imp.abort
+ 11 ---------- ---------- GLOBAL NOTYPE    0     imp.PyMethod_Type
+ 12 0x000079d0 0x000079d0 GLOBAL FUNC     16     imp.strncpy
+ 13 0x000079e0 0x000079e0 GLOBAL FUNC     16     imp.strncmp
+ 14 ---------- ---------- WEAK   NOTYPE    0     imp._ITM_deregisterTMCloneTable
+ 15 ---------- ---------- GLOBAL NOTYPE    0     imp.PyFloat_Type
+ 16 ---------- ---------- GLOBAL NOTYPE    0     imp.PyTuple_Type
+ 17 0x000079f0 0x000079f0 GLOBAL NOTYPE   16     imp.PyByteArray_FromObject
+ 18 0x00007a00 0x00007a00 GLOBAL NOTYPE   16     imp.PyObject_ClearWeakRefs
+ 19 0x00007a10 0x00007a10 GLOBAL NOTYPE   16     imp.PyMarshal_ReadObjectFromString
+ 20 0x00007a20 0x00007a20 GLOBAL NOTYPE   16     imp.PyModuleDef_Init
+ 21 ---------- ---------- GLOBAL NOTYPE    0     imp._PyAsyncGenWrappedValue_Type
+ 22 0x00007a30 0x00007a30 GLOBAL NOTYPE   16     imp._PyErr_NormalizeException
+ 23 0x00007a40 0x00007a40 GLOBAL NOTYPE   16     imp.PyMem_Free
+ 24 0x00007a50 0x00007a50 GLOBAL NOTYPE   16     imp.PyNumber_InPlaceAdd
+ 25 0x00007a60 0x00007a60 GLOBAL NOTYPE   16     imp.PyNumber_Add
+ 26 0x00007a70 0x00007a70 GLOBAL NOTYPE   16     imp.PyObject_GetAttrString
+ 27 0x00007a80 0x00007a80 GLOBAL NOTYPE   16     imp.PyStructSequence_New
+ 28 0x00007a90 0x00007a90 GLOBAL NOTYPE   16     imp.PyObject_CallMethodObjArgs
+ 29 ---------- ---------- GLOBAL NOTYPE    0     imp._PyRuntime
+ 30 ---------- ---------- GLOBAL NOTYPE    0     imp.PyByteArray_Type
+ 31 0x00007aa0 0x00007aa0 GLOBAL NOTYPE   16     imp.PyThread_get_thread_ident
+ 32 0x00007ab0 0x00007ab0 GLOBAL NOTYPE   16     imp._PyLong_New
+ 33 0x00007ac0 0x00007ac0 GLOBAL NOTYPE   16     imp.PyUnicode_Join
+ 34 ---------- ---------- GLOBAL NOTYPE    0     imp.PyBytes_Type
+ 35 0x00007ad0 0x00007ad0 GLOBAL NOTYPE   16     imp.PyObject_SetAttrString
+...[truncated]
+212

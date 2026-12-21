@@ -1,0 +1,103 @@
+pwntools version: 4.15.0
+
+=== fixtures/build/standalone/sample_app.dist/sample_app.bin ===
+arch=amd64 bits=64 endian=little type=DYN entry=0x17b00 pie=True
+section .text: 0x14b90..0x69174 size=345572
+section .rodata: 0x6a000..0x6f9d3 size=22995
+section .data: 0x7d000..0x468640 size=4109888
+section .bss: 0x468640..0x474a18 size=50136
+section .data.rel.ro: 0x7c5c0..0x7c5c8 size=8
+section .got: 0x7c7d8..0x7d000 size=2088
+symbols merged view: 707  plt: 182  got: 258
+symbols containing 'main': {'Py_Main': '0x5f950', '__libc_start_main': '0x7cfe0', 'got.__libc_start_main': '0x7cfe0'}
+symbols containing 'module': {'PyModule_NewObject': '0x14050', 'plt.PyModule_NewObject': '0x14050', 'PyModule_ExecDef': '0x140a0', 'plt.PyModule_ExecDef': '0x140a0', 'PyImport_ExecCodeModuleObject': '0x141f0', 'plt.PyImport_ExecCodeModuleObject': '0x141f0', 'PyModule_GetState': '0x14450', 'plt.PyModule_GetState': '0x14450', 'PyModule_FromDefAndSpec2': '0x144f0', 'plt.PyModule_FromDefAndSpec2': '0x144f0', 'PyModule_GetDict': '0x14570', 'plt.PyModule_GetDict': '0x14570', 'PyImport_ImportFrozenModule': '0x145d0', 'plt.PyImport_ImportFrozenModule': '0x145d0', 'PyModule_GetName': '0x14740', 'plt.PyModule_GetName': '0x14740', 'PyModule_GetFilenameObject': '0x14750', 'plt.PyModule_GetFilenameObject': '0x14750', 'PyModule_GetDef': '0x148d0', 'plt.PyModule_GetDef': '0x148d0', 'PyImport_ImportModule': '0x14940', 'plt.PyImport_ImportModule': '0x14940', 'PyImport_GetModuleDict': '0x149c0', 'plt.PyImport_GetModuleDict': '0x149c0', 'PyImport_ExecCodeModule': '0x14aa0', 'plt.PyImport_ExecCodeModule': '0x14aa0', 'PyModule_Type': '0x7ce60', 'got.PyModule_Type': '0x7ce60', 'PyModuleDef_Type': '0x7cf18', 'got.PyModuleDef_Type': '0x7cf18', 'PyImport_FrozenModules': '0x7cff0', 'got.PyImport_FrozenModules': '0x7cff0', 'got.PyModule_NewObject': '0x7c800', 'got.PyModule_ExecDef': '0x7c828', 'got.PyImport_ExecCodeModuleObject': '0x7c8d0', 'got.PyModule_GetState': '0x7ca00', 'got.PyModule_FromDefAndSpec2': '0x7ca50', 'got.PyModule_GetDict': '0x7ca90', 'got.PyImport_ImportFrozenModule': '0x7cac0', 'got.PyModule_GetName': '0x7cb78', 'got.PyModule_GetFilenameObject': '0x7cb80', 'got.PyModule_GetDef': '0x7cc40', 'got.PyImport_ImportModule': '0x7cc78', 'got.PyImport_GetModuleDict': '0x7ccb8', 'got.PyImport_ExecCodeModule': '0x7cd28'}
+symbols containing 'json': NONE
+symbols containing 'math': NONE
+symbols containing 'PyInit': NONE
+symbols containing 'Calculator': NONE
+symbols containing 'GREETING': NONE
+plt import-ish: {'PyImport_ExecCodeModuleObject': '0x141f0', 'PyImport_ImportFrozenModule': '0x145d0', '_PyImport_FixupExtensionObject': '0x14670', 'PyImport_ImportModule': '0x14940', 'PyImport_GetModuleDict': '0x149c0', 'PyImport_ExecCodeModule': '0x14aa0'}
+lea-rdi groups by next-call callee (top 4):
+  callee=0x24e90 count=8
+    lea@0x2aba6 -> impl 0x1ea90
+    lea@0x2ac05 -> impl 0x1f2d0
+    lea@0x2ac64 -> impl 0x1fd90
+    lea@0x2af64 -> impl 0x211e0
+    lea@0x2afd2 -> impl 0x2e500
+    lea@0x2b040 -> impl 0x25ca0
+    lea@0x2b0ae -> impl 0x26c90
+    lea@0x2b11c -> impl 0x27c00
+  callee=0x14480 count=6
+    lea@0x15844 -> impl 0x438b0
+    lea@0x15883 -> impl 0x45b00
+    lea@0x158ad -> impl 0x45cb0
+    lea@0x158db -> impl 0x45e80
+    lea@0x15909 -> impl 0x23ad0
+    lea@0x15937 -> impl 0x45e90
+  callee=0x140f0 count=1
+    lea@0x5c06a -> impl 0x5c9b0
+rip-relative refs into .data/.bss: 2114 refs, 1225 distinct slots
+  top slots: [('0x46aa70', 40), ('0x468ca8', 36), ('0x46fc28', 35), ('0x4686a8', 32), ('0x468660', 31), ('0x46aa78', 27), ('0x468ab0', 26), ('0x45ce40', 23), ('0x46fc50', 21), ('0x468980', 20), ('0x468758', 19), ('0x46fb90', 17), ('0x45b7c0', 17), ('0x468ab8', 17), ('0x4688c8', 17)]
+search b'json\x00': ['0x6b12e', '0x45af0e']
+search b'math\x00': ['0x45af14']
+search b'__main__\x00': ['0x6a0c9', '0x45ac65', '0x45ad2c']
+search b'GREETING': ['0x45af37']
+search b'Calculator': ['0x45ad59', '0x45ad84', '0x45ada7', '0x45adb3', '0x45afc7', '0x45afdc', '0x45aff6', '0x45b00b']
+search b'main\x00': ['0x1d63', '0x6be72', '0x45ae62', '0x45b068']
+search b'dumps': ['0x2b2933', '0x2ff5e6', '0x30faec', '0x31ec8c', '0x31f045', '0x31f418', '0x31f4f9', '0x31f81d']
+search b'sqrt': ['0x425dc1', '0x45aeb2']
+search b'__name__': ['0x6a174', '0x6c040', '0x7d5cd', '0x7db2e', '0x7de8f', '0x7dfdb', '0x7fddf', '0x859ab']
+
+=== fixtures/build/module/sample_app.cpython-312-x86_64-linux-gnu.so ===
+arch=amd64 bits=64 endian=little type=DYN entry=0x0 pie=True
+section .text: 0x8260..0x4fb48 size=293096
+section .rodata: 0x50000..0x54721 size=18209
+section .data: 0x5d4a0..0x60708 size=12904
+section .bss: 0x60720..0x61598 size=3704
+section .data.rel.ro: absent
+section .got: 0x5cdf8..0x5cfe8 size=496
+symbols merged view: 561  plt: 146  got: 207
+symbols containing 'main': NONE
+symbols containing 'module': {'PyModuleDef_Init': '0x7a24', 'plt.PyModuleDef_Init': '0x7a24', 'PyModule_NewObject': '0x7b04', 'plt.PyModule_NewObject': '0x7b04', 'PyImport_ExecCodeModuleObject': '0x7b74', 'plt.PyImport_ExecCodeModuleObject': '0x7b74', 'PyImport_GetModuleDict': '0x7b94', 'plt.PyImport_GetModuleDict': '0x7b94', 'PyModule_GetFilenameObject': '0x7bc4', 'plt.PyModule_GetFilenameObject': '0x7bc4', 'PyModule_GetState': '0x7c14', 'plt.PyModule_GetState': '0x7c14', 'PyModule_GetDef': '0x7d54', 'plt.PyModule_GetDef': '0x7d54', 'PyModule_GetName': '0x7d64', 'plt.PyModule_GetName': '0x7d64', 'PyImport_ExecCodeModule': '0x7d94', 'plt.PyImport_ExecCodeModule': '0x7d94', 'PyImport_ImportModule': '0x7ea4', 'plt.PyImport_ImportModule': '0x7ea4', 'PyImport_ImportFrozenModule': '0x7ed4', 'plt.PyImport_ImportFrozenModule': '0x7ed4', 'PyModule_ExecDef': '0x80a4', 'plt.PyModule_ExecDef': '0x80a4', 'PyModule_GetDict': '0x8164', 'plt.PyModule_GetDict': '0x8164', 'PyModule_FromDefAndSpec2': '0x81e4', 'plt.PyModule_FromDefAndSpec2': '0x81e4', 'PyModule_Type': '0x5ce00', 'got.PyModule_Type': '0x5ce00', 'PyImport_FrozenModules': '0x5ce58', 'got.PyImport_FrozenModules': '0x5ce58', 'PyModuleDef_Type': '0x5ced0', 'got.PyModuleDef_Type': '0x5ced0', 'got.PyModuleDef_Init': '0x5d068', 'got.PyModule_NewObject': '0x5d0d8', 'got.PyImport_ExecCodeModuleObject': '0x5d110', 'got.PyImport_GetModuleDict': '0x5d120', 'got.PyModule_GetFilenameObject': '0x5d138', 'got.PyModule_GetState': '0x5d160', 'got.PyModule_GetDef': '0x5d200', 'got.PyModule_GetName': '0x5d208', 'got.PyImport_ExecCodeModule': '0x5d220', 'got.PyImport_ImportModule': '0x5d2a8', 'got.PyImport_ImportFrozenModule': '0x5d2c0', 'got.PyModule_ExecDef': '0x5d3a8', 'got.PyModule_GetDict': '0x5d408', 'got.PyModule_FromDefAndSpec2': '0x5d448'}
+symbols containing 'json': NONE
+symbols containing 'math': NONE
+symbols containing 'PyInit': {'PyInit_sample_app': '0x14ee0'}
+symbols containing 'Calculator': NONE
+symbols containing 'GREETING': NONE
+plt import-ish: {'PyImport_ExecCodeModuleObject': '0x7b74', 'PyImport_GetModuleDict': '0x7b94', '_PyImport_FixupExtensionObject': '0x7cb4', 'PyImport_ExecCodeModule': '0x7d94', 'PyImport_ImportModule': '0x7ea4', 'PyImport_ImportFrozenModule': '0x7ed4'}
+lea-rdi groups by next-call callee (top 4):
+  callee=0x18d80 count=8
+    lea@0x11609 -> impl 0xac50
+    lea@0x1168e -> impl 0x9210
+    lea@0x11713 -> impl 0x9c40
+    lea@0x11944 -> impl 0x103b0
+    lea@0x119b1 -> impl 0xb510
+    lea@0x11a1e -> impl 0x13e80
+    lea@0x11a8b -> impl 0xf430
+    lea@0x11af8 -> impl 0xc9d0
+  callee=0x80b0 count=6
+    lea@0x27cf8 -> impl 0x2d120
+    lea@0x27d33 -> impl 0x2fa50
+    lea@0x27d59 -> impl 0x2fc00
+    lea@0x27d83 -> impl 0x2fdd0
+    lea@0x27dad -> impl 0x155e0
+    lea@0x27dd7 -> impl 0x2fde0
+  callee=0x7be0 count=5
+    lea@0x13c0e -> impl 0x25580
+    lea@0x13cb1 -> impl 0x25580
+    lea@0x13cf5 -> impl 0x25580
+    lea@0x255c3 -> impl 0x25580
+    lea@0x30852 -> impl 0x25580
+  callee=0x7d30 count=1
+    lea@0x43dea -> impl 0x44730
+rip-relative refs into .data/.bss: 1196 refs, 321 distinct slots
+  top slots: [('0x611a0', 42), ('0x61238', 38), ('0x61240', 36), ('0x60888', 31), ('0x60840', 29), ('0x60b60', 28), ('0x61250', 28), ('0x60f80', 26), ('0x607a8', 25), ('0x5fe00', 20), ('0x60aa8', 18), ('0x60c58', 17), ('0x60938', 17), ('0x60790', 17), ('0x5f4c0', 17)]
+search b'json\x00': ['0x54568']
+search b'math\x00': ['0x5456e']
+search b'__main__\x00': ['0x546c8']
+search b'GREETING': ['0x54591']
+search b'Calculator': ['0x5439d', '0x543c8', '0x543eb', '0x543f7', '0x5463b', '0x54655', '0x5466a', '0x54684']
+search b'main\x00': ['0x52a6d', '0x544a6', '0x546c2']
+search b'dumps': ['0x544df']
+search b'sqrt': ['0x544f6']
+search b'__name__': ['0x50e28', '0x528be', '0x53f47']

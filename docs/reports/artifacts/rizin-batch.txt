@@ -1,0 +1,68 @@
+$ rizin -q -c 'aaa; afl~?; afl | head -n 30; izz~?; izz | head -n 30' fixtures/build/module/sample_app.cpython-312-x86_64-linux-gnu.so
+ERROR: Cannot determine entrypoint, using 0x00008260.
+ERROR: Cannot peek memory without specifying an address (esil address: 0x00047dd0)
+ERROR: Cannot peek memory without specifying an address (esil address: 0x00047e88)
+ERROR: Cannot peek memory without specifying an address (esil address: 0x00047f80)
+ERROR: Cannot peek memory without specifying an address (esil address: 0x000480b0)
+327
+0x00007940    1 10           fcn.00007940
+0x00007950    1 10           loc.imp.PyUnicode_FromFormat
+0x00007960    1 10           loc.imp.PyNumber_Negative
+0x00007970    1 10           sym.imp.__snprintf_chk
+0x00007980    1 10           sym.imp.dlerror
+0x00007990    1 10           sym.imp.free
+0x000079a0    1 10           loc.imp.PySet_New
+0x000079b0    1 10           loc.imp.PyArg_ParseTupleAndKeywords
+0x000079c0    1 10           sym.imp.abort
+0x000079d0    1 10           sym.imp.strncpy
+0x000079e0    1 10           sym.imp.strncmp
+0x00007a00    1 10           loc.imp.PyObject_ClearWeakRefs
+0x00007a10    1 10           loc.imp.PyMarshal_ReadObjectFromString
+0x00007a40    1 10           loc.imp.PyMem_Free
+0x00007a50    1 10           loc.imp.PyNumber_InPlaceAdd
+0x00007a60    1 10           loc.imp.PyNumber_Add
+0x00007a70    1 10           loc.imp.PyObject_GetAttrString
+0x00007a80    1 10           loc.imp.PyStructSequence_New
+0x00007a90    1 10           loc.imp.PyObject_CallMethodObjArgs
+0x00007aa0    1 10           loc.imp.PyThread_get_thread_ident
+0x00007ab0    1 10           loc.imp._PyLong_New
+0x00007ac0    1 10           loc.imp.PyUnicode_Join
+0x00007ad0    1 10           loc.imp.PyObject_SetAttrString
+0x00007af0    1 10           loc.imp._Py_Dealloc
+0x00007b00    1 10           loc.imp.PyModule_NewObject
+0x00007b10    1 10           main
+0x00007b20    1 10           loc.imp.PyObject_GenericGetDict
+0x00007b40    1 10           loc.imp.PyIter_Next
+0x00007b50    1 10           loc.imp.PyObject_Str
+0x00007b60    1 10           loc.imp.PyObject_RichCompare
+4081
+     paddr      vaddr  len size section   type    string                                                                                                        
+----------------------------------------------------------------------------------------------------------------------------------------------------------------
+0x00000034 0x00000034    4    8           utf16le @8\v@
+0x000016b1 0x000016b1   14   15 .dynstr   ascii   __gmon_start__
+0x000016c0 0x000016c0   27   28 .dynstr   ascii   _ITM_deregisterTMCloneTable
+0x000016dc 0x000016dc   25   26 .dynstr   ascii   _ITM_registerTMCloneTable
+0x000016f6 0x000016f6   14   15 .dynstr   ascii   __cxa_finalize
+0x00001705 0x00001705   15   16 .dynstr   ascii   PyExc_TypeError
+0x00001715 0x00001715   20   21 .dynstr   ascii   PyUnicode_FromString
+0x0000172a 0x0000172a   14   15 .dynstr   ascii   _Py_NoneStruct
+0x00001739 0x00001739   11   12 .dynstr   ascii   _Py_Dealloc
+0x00001745 0x00001745   16   17 .dynstr   ascii   __stack_chk_fail
+0x00001756 0x00001756   14   15 .dynstr   ascii   PyUnicode_Type
+0x00001765 0x00001765   24   25 .dynstr   ascii   _Py_NotImplementedStruct
+0x0000177e 0x0000177e   12   13 .dynstr   ascii   PyErr_Format
+0x0000178b 0x0000178b   25   26 .dynstr   ascii   _PyThreadState_GetCurrent
+0x000017a5 0x000017a5   17   18 .dynstr   ascii   PyBaseObject_Type
+0x000017b7 0x000017b7   14   15 .dynstr   ascii   PyUnicode_Join
+0x000017c6 0x000017c6   12   13 .dynstr   ascii   PyTuple_Type
+0x000017d3 0x000017d3   16   17 .dynstr   ascii   PyUnicode_AsUTF8
+0x000017e4 0x000017e4   10   11 .dynstr   ascii   _PyRuntime
+0x000017ef 0x000017ef   13   14 .dynstr   ascii   PyModule_Type
+0x000017fd 0x000017fd   17   18 .dynstr   ascii   PyUnicode_Compare
+0x0000180f 0x0000180f   16   17 .dynstr   ascii   PyTraceBack_Type
+0x00001820 0x00001820   19   20 .dynstr   ascii   Py_MakePendingCalls
+0x00001834 0x00001834   17   18 .dynstr   ascii   PyEval_SaveThread
+0x00001846 0x00001846   20   21 .dynstr   ascii   PyEval_AcquireThread
+0x0000185b 0x0000185b   12   13 .dynstr   ascii   PyFloat_Type
+0x00001868 0x00001868   11   12 .dynstr   ascii   PyLong_Type
+0x00001874 0x00001874   25   26 .dynstr   ascii   PyThread_get_thread_ident

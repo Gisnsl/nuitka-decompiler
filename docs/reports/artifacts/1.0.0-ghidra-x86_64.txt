@@ -1,0 +1,290 @@
+program=sample_app.bin
+language=x86:LE:64:default
+image_base=0x100000
+executable_format=Executable and Linking Format (ELF)
+functions_total=588
+functions_non_external=588
+named_function FUN_0012a5b0 @ 0012a5b0 offset=0x2a5b0 body_bytes=6012
+named_function Py_Main @ 0015f950 offset=0x5f950 body_bytes=7
+xref_target offset=0x27c00 function_at=NONE xref_count=3
+  xref from=00170f68 type=INDIRECTION in_function=NONE
+  xref from=0017575c type=DATA in_function=NONE
+  xref from=0012b11c type=DATA in_function=FUN_0012a5b0
+xref_target offset=0x1ea90 function_at=NONE xref_count=3
+  xref from=00170d78 type=INDIRECTION in_function=NONE
+  xref from=001749d0 type=DATA in_function=NONE
+  xref from=0012aba6 type=DATA in_function=FUN_0012a5b0
+defined_strings_matching_markers:
+  string @ 0016a0c9 offset=0x6a0c9 value=__main__
+  string @ 0016e288 offset=0x6e288 value=from multiprocessing.forkserver import main; main(%i, %i, ['__main__'],
+  string @ 0020d48f offset=0x10d48f value=__main__rv
+  string @ 00236a52 offset=0x136a52 value=__main__r"
+  string @ 0033b0d5 offset=0x23b0d5 value=__main__r@
+  string @ 003d164f offset=0x2d164f value=__main__ry
+  string @ 00432fc3 offset=0x332fc3 value=__main__r'
+  string @ 004438bd offset=0x3438bd value=__main__c
+  string @ 004b070a offset=0x3b070a value=__main__r%
+  string @ 004dbd9d offset=0x3dbd9d value=__main__rQ
+  string @ 0053c707 offset=0x43c707 value=__main__rD
+  string @ 0055ac64 offset=0x45ac64 value=a__main__
+defined_strings_matching_count=21
+===== decompile FUN_0012a5b0 @ 0012a5b0 =====
+decompile_chars=26428
+lab_ref LAB_0011ea90 offset=0x1ea90 count=1
+lab_ref LAB_0011f2d0 offset=0x1f2d0 count=1
+lab_ref LAB_0011fd90 offset=0x1fd90 count=1
+lab_ref LAB_001211e0 offset=0x211e0 count=1
+lab_ref LAB_0012e500 offset=0x2e500 count=1
+lab_ref LAB_00125ca0 offset=0x25ca0 count=1
+lab_ref LAB_00126c90 offset=0x26c90 count=1
+lab_ref LAB_00127c00 offset=0x27c00 count=1
+
+int * FUN_0012a5b0(long param_1,int *param_2)
+
+{
+  undefined8 *puVar1;
+  int *piVar2;
+  code *pcVar3;
+  long *plVar4;
+  undefined *puVar5;
+  int *piVar6;
+  int iVar7;
+  long *plVar8;
+  long lVar9;
+  undefined8 uVar10;
+  long lVar11;
+  int *piVar12;
+  long lVar13;
+  long lVar14;
+  long *plVar15;
+  long *plVar16;
+  long *plVar17;
+  long *plVar18;
+  long *plVar19;
+  undefined8 *puVar20;
+  long *plVar21;
+  undefined8 uVar22;
+  long in_FS_OFFSET;
+  undefined8 local_68;
+  undefined8 uStack_60;
+  undefined *local_58;
+  undefined *puStack_50;
+  undefined8 local_48;
+  long local_40;
+  
+  puVar5 = PTR__Py_NoneStruct_0017cf78;
+  local_40 = *(long *)(in_FS_OFFSET + 0x28);
+  DAT_00568ca8 = *(undefined8 *)(param_2 + 4);
+  DAT_00568ab8 = param_2;
+  if (DAT_0056a8e4 == '\0') {
+    if (DAT_0056a8b0 == '\0') {
+      FUN_001575b0(param_1,&DAT_00568ae0,"__main__");
+      DAT_0056a8b0 = '\x01';
+    }
+    DAT_0056a8e4 = '\x01';
+  }
+  FUN_00121d10(param_1,DAT_00568ca8,DAT_005686e0,PTR__Py_NoneStruct_0017cf78);
+  plVar8 = (long *)FUN_00121c40(DAT_00568ca8,DAT_00568748);
+  if ((plVar8 == (long *)0x0) || (*plVar8 == 0)) {
+    FUN_00121d10(param_1,DAT_00568ca8,DAT_00568748,DAT_0056a8a8);
+    puVar20 = DAT_0056a878;
+    if (DAT_0056a878 != (undefined8 *)0x0) goto LAB_0012a660;
+LAB_0012b27d:
+    puVar20 = (undefined8 *)FUN_0011e8d0(&DAT_0055b960);
+  }
+  else {
+    puVar20 = DAT_0056a878;
+    if (DAT_0056a878 == (undefined8 *)0x0) goto LAB_0012b27d;
+LAB_0012a660:
+    DAT_0056a878 = (undefined8 *)*puVar20;
+    DAT_0056a870 = DAT_0056a870 + -1;
+    *puVar20 = 1;
+  }
+  lVar9 = _PyThreadState_GetCurrent();
+  lVar9 = *(long *)(*(long *)(lVar9 + 0x10) + 0xd0);
+  uVar10 = puVar20[-1];
+  puVar1 = *(undefined8 **)(lVar9 + 8);
+  *puVar1 = puVar20 + -2;
+  uVar22 = DAT_00568ca8;
+  puVar20[-2] = lVar9;
+  puVar20[-1] = (ulong)((uint)uVar10 & 3) | (ulong)puVar1;
+  *(undefined8 **)(lVar9 + 8) = puVar20 + -2;
+  uVar10 = DAT_00568780;
+  puVar20[2] = &PTR_s___main___0055bb00;
+  FUN_00121d10(param_1,uVar22,uVar10,puVar20);
+  FUN_00121d10(param_1,DAT_00568ca8,DAT_005689d8,PTR__Py_NoneStruct_0017cf78);
+  uVar10 = DAT_00568bc8;
+  if (DAT_0056a890 == (int *)0x0) {
+    if (DAT_0056a888 == (int *)0x0) {
+      uVar22 = FUN_0013f090(1);
+      DAT_0056a888 = (int *)PyUnicode_DecodeFSDefault(uVar22);
+      if (DAT_0056a888 == (int *)0x0) goto LAB_0012bbf5;
+    }
+    DAT_0056a890 = DAT_0056a888;
+    if (*DAT_0056a888 + 1 != 0) {
+      *DAT_0056a888 = *DAT_0056a888 + 1;
+    }
+  }
+  DAT_00568ab0 = (int *)FUN_0013ef30(DAT_0056a890,uVar10);
+  FUN_00121d10(param_1,DAT_00568ca8,DAT_00568720,DAT_00568bc0);
+  uVar10 = DAT_00568bc8;
+  if (DAT_0056a890 == (int *)0x0) {
+    if (DAT_0056a888 == (int *)0x0) {
+      uVar22 = FUN_0013f090(1);
+      DAT_0056a888 = (int *)PyUnicode_DecodeFSDefault(uVar22);
+      if (DAT_0056a888 == (int *)0x0) {
+LAB_0012bbf5:
+        PyErr_Print();
+                    /* WARNING: Subroutine does not return */
+        abort();
+      }
+      iVar7 = *DAT_0056a888;
+      DAT_0056a890 = DAT_0056a888;
+    }
+    else {
+      iVar7 = *DAT_0056a888;
+      DAT_0056a890 = DAT_0056a888;
+    }
+    DAT_0056a888 = DAT_0056a890;
+    if (iVar7 + 1 != 0) {
+      *DAT_0056a890 = iVar7 + 1;
+    }
+  }
+  uVar10 = FUN_0013ef30(DAT_0056a890,uVar10);
+  FUN_00121ea0(param_1,DAT_00568ca8,DAT_00568728,uVar10);
+  FUN_00121d10(param_1,DAT_00568ca8,DAT_00568938,PTR__Py_NoneStruct_0017cf78);
+  FUN_00121d10(param_1,DAT_00568ca8,DAT_00568788,DAT_0056a8a0);
+  lVar11 = DAT_00568668;
+  lVar9 = *(long *)(param_1 + 
+...[middle truncated by script]...
+ lVar11 = *plVar18;
+          iVar7 = (int)lVar11;
+joined_r0x0012bd2f:
+          if (iVar7 < 0) goto LAB_0012bb82;
+          goto LAB_0012ae47;
+        }
+        lVar11 = *plVar18;
+        if (-1 < (int)lVar11) goto LAB_0012ae47;
+        if ((-1 < (int)*plVar21) && (lVar11 = *plVar21 + -1, *plVar21 = lVar11, lVar11 == 0))
+        goto LAB_0012ba41;
+      }
+      *(undefined8 *)(param_1 + 0x60) = 0;
+      if ((-1 < (int)*plVar15) && (lVar11 = *plVar15 + -1, *plVar15 = lVar11, lVar11 == 0)) {
+        _Py_Dealloc(plVar15);
+      }
+      if ((-1 < (int)*plVar16) && (lVar11 = *plVar16 + -1, *plVar16 = lVar11, lVar11 == 0)) {
+        _Py_Dealloc(plVar16);
+      }
+      if ((-1 < (int)*plVar17) && (lVar11 = *plVar17 + -1, *plVar17 = lVar11, lVar11 == 0)) {
+        _Py_Dealloc(plVar17);
+      }
+      if ((-1 < (int)*plVar8) && (lVar11 = *plVar8 + -1, *plVar8 = lVar11, lVar11 == 0)) {
+        _Py_Dealloc(plVar8);
+      }
+      uVar10 = 0xe;
+    }
+  }
+LAB_0012b781:
+  piVar2 = *(int **)(lVar9 + 0x28);
+  if (piVar2 == (int *)0x0) {
+    plVar15 = (long *)FUN_00164c50(piVar12,uVar10);
+    plVar8 = *(long **)(lVar9 + 0x28);
+    if (plVar15 == (long *)PTR__Py_NoneStruct_0017cf78) {
+      *(undefined8 *)(lVar9 + 0x28) = 0;
+    }
+    else {
+      if (plVar15 == (long *)0x0) {
+        *(undefined8 *)(lVar9 + 0x28) = 0;
+        if (((plVar8 != (long *)0x0) && (-1 < (int)*plVar8)) &&
+           (lVar11 = *plVar8 + -1, *plVar8 = lVar11, lVar11 == 0)) {
+          _Py_Dealloc();
+        }
+        goto LAB_0012b809;
+      }
+      iVar7 = (int)*plVar15 + 1;
+      if (iVar7 != 0) {
+        *(int *)plVar15 = iVar7;
+      }
+      *(long **)(lVar9 + 0x28) = plVar15;
+    }
+joined_r0x0012bb2e:
+    if (((plVar8 != (long *)0x0) && (-1 < (int)*plVar8)) &&
+       (lVar11 = *plVar8 + -1, *plVar8 = lVar11, lVar11 == 0)) {
+      _Py_Dealloc();
+    }
+    if ((-1 < (int)*plVar15) && (lVar11 = *plVar15 + -1, *plVar15 = lVar11, lVar11 == 0)) {
+      _Py_Dealloc(plVar15);
+    }
+  }
+  else if (*(int **)(piVar2 + 6) != piVar12) {
+    plVar15 = (long *)FUN_00164c50(piVar12,uVar10);
+    plVar15[2] = (long)piVar2;
+    if (*piVar2 + 1 != 0) {
+      *piVar2 = *piVar2 + 1;
+    }
+    plVar8 = *(long **)(lVar9 + 0x28);
+    plVar16 = (long *)0x0;
+    if (plVar15 != (long *)PTR__Py_NoneStruct_0017cf78) {
+      iVar7 = (int)*plVar15 + 1;
+      if (iVar7 != 0) {
+        *(int *)plVar15 = iVar7;
+      }
+      plVar16 = plVar15;
+    }
+    *(long **)(lVar9 + 0x28) = plVar16;
+    goto joined_r0x0012bb2e;
+  }
+LAB_0012b809:
+  lVar11 = **(long **)(param_1 + 0x38);
+  plVar8 = *(long **)(lVar11 + 0x30);
+  plVar15 = (long *)plVar8[2];
+  **(long **)(param_1 + 0x38) = *(long *)(lVar11 + 8);
+  *(undefined4 *)(plVar8 + 8) = 0xffffffff;
+  if (plVar15 != (long *)0x0) {
+    lVar11 = *plVar15;
+    plVar8[2] = 0;
+    if ((-1 < (int)lVar11) && (lVar11 = lVar11 + -1, *plVar15 = lVar11, lVar11 == 0)) {
+      _Py_Dealloc();
+    }
+  }
+  plVar8[0xf] = 0;
+  if ((-1 < (int)*plVar8) && (lVar11 = *plVar8 + -1, *plVar8 = lVar11, lVar11 == 0)) {
+    _Py_Dealloc(plVar8);
+  }
+  plVar8 = *(long **)(param_1 + 0x60);
+  *(long *)(param_1 + 0x60) = lVar9;
+  if (((plVar8 == (long *)0x0) || ((int)*plVar8 < 0)) ||
+     (lVar9 = *plVar8 + -1, *plVar8 = lVar9, lVar9 != 0)) {
+    piVar12 = (int *)0x0;
+  }
+  else {
+    _Py_Dealloc();
+    piVar12 = (int *)0x0;
+  }
+LAB_0012b20e:
+  if (local_40 != *(long *)(in_FS_OFFSET + 0x28)) {
+                    /* WARNING: Subroutine does not return */
+    __stack_chk_fail();
+  }
+  return piVar12;
+}
+
+
+===== decompile Py_Main @ 0015f950 =====
+decompile_chars=44
+lab_ref LAB_0011ea90 offset=0x1ea90 count=0
+lab_ref LAB_0011f2d0 offset=0x1f2d0 count=0
+lab_ref LAB_0011fd90 offset=0x1fd90 count=0
+lab_ref LAB_001211e0 offset=0x211e0 count=0
+lab_ref LAB_0012e500 offset=0x2e500 count=0
+lab_ref LAB_00125ca0 offset=0x25ca0 count=0
+lab_ref LAB_00126c90 offset=0x26c90 count=0
+lab_ref LAB_00127c00 offset=0x27c00 count=0
+
+undefined8 Py_Main(void)
+
+{
+  return 0;
+}
+
+

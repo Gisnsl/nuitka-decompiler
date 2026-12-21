@@ -1,0 +1,68 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="512" height="512" viewBox="0 0 512 512" role="img" aria-labelledby="title desc">
+  <title id="title">nuitka-decompiler icon</title>
+  <desc id="desc">A native binary block opening into recovered Python code.</desc>
+  <defs>
+    <linearGradient id="bg" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#0b1026"/>
+      <stop offset="0.55" stop-color="#10233f"/>
+      <stop offset="1" stop-color="#0d3b4c"/>
+    </linearGradient>
+    <linearGradient id="pyBlue" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#4cc9f0"/>
+      <stop offset="1" stop-color="#2f6fed"/>
+    </linearGradient>
+    <linearGradient id="pyGold" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#ffd166"/>
+      <stop offset="1" stop-color="#f59e0b"/>
+    </linearGradient>
+  </defs>
+
+  <!-- App tile -->
+  <rect x="16" y="16" width="480" height="480" rx="104" fill="url(#bg)"/>
+  <rect x="16" y="16" width="480" height="480" rx="104" fill="none" stroke="#2dd4bf" stroke-opacity="0.55" stroke-width="4"/>
+
+  <!-- Faint binary field -->
+  <g font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="30" font-weight="700" fill="#7dd3fc" opacity="0.20">
+    <text x="52" y="92">01</text>
+    <text x="404" y="92">10</text>
+    <text x="52" y="456">10</text>
+    <text x="404" y="456">01</text>
+  </g>
+
+  <!-- Native binary block (left, behind) -->
+  <g>
+    <rect x="92" y="150" width="190" height="212" rx="26" fill="#111c33" stroke="#38bdf8" stroke-opacity="0.75" stroke-width="5"/>
+    <g font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="34" font-weight="700">
+      <text x="122" y="212" fill="#7dd3fc">1010</text>
+      <text x="122" y="262" fill="#e2e8f0">0110</text>
+      <text x="122" y="312" fill="#7dd3fc">1101</text>
+    </g>
+    <!-- chip pins -->
+    <g stroke="#38bdf8" stroke-width="7" stroke-linecap="round" opacity="0.8">
+      <path d="M130 150v-28M187 150v-28M244 150v-28"/>
+      <path d="M130 362v28M187 362v28M244 362v28"/>
+    </g>
+  </g>
+
+  <!-- Recovery arrow -->
+  <path d="M252 256h74" fill="none" stroke="#2dd4bf" stroke-width="16" stroke-linecap="round"/>
+  <path d="M306 222l44 34-44 34z" fill="#2dd4bf"/>
+
+  <!-- Recovered Python module (right, in front) -->
+  <g>
+    <rect x="318" y="118" width="150" height="276" rx="24" fill="#f8fafc"/>
+    <path d="M318 142a24 24 0 0 1 24-24h78l48 48v204a24 24 0 0 1-24 24H342a24 24 0 0 1-24-24z" fill="#f8fafc"/>
+    <path d="M420 118v48h48z" fill="#cbd5e1"/>
+    <!-- code lines -->
+    <g stroke-linecap="round" stroke-width="13">
+      <path d="M346 216h62" stroke="url(#pyBlue)"/>
+      <path d="M364 252h76" stroke="url(#pyGold)"/>
+      <path d="M364 288h52" stroke="#94a3b8"/>
+      <path d="M346 324h70" stroke="url(#pyBlue)"/>
+    </g>
+    <text x="393" y="378" text-anchor="middle" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="34" font-weight="800" fill="#0f2a4a">.py</text>
+  </g>
+
+  <!-- Snake-like recovery curve accent -->
+  <path d="M118 430c58-34 92 18 150-12s92-22 126 4" fill="none" stroke="url(#pyGold)" stroke-width="10" stroke-linecap="round" opacity="0.9"/>
+</svg>

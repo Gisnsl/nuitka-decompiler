@@ -1,0 +1,80 @@
+$ timeout 300 rizin -q -e scr.color=0 -c <batch> fixtures/build/standalone/sample_app.dist/sample_app.bin
+[2KERROR: Cannot peek memory without specifying an address (esil address: 0x000611b0)
+ERROR: Cannot peek memory without specifying an address (esil address: 0x00061268)
+ERROR: Cannot peek memory without specifying an address (esil address: 0x00061360)
+ERROR: Cannot peek memory without specifying an address (esil address: 0x00061490)
+AFL_COUNT
+381
+IZZ_COUNT
+64115
+AXT_MAIN_IMPL_27c00
+(nofunc) 0x2b11c [DATA] lea rdi, qword [0x00027c00]
+AFL_MAIN_IMPL
+PD_MAIN_LEA
+            0x0002b110      xor   ecx, ecx
+            0x0002b112      xor   r8d, r8d
+            0x0002b115      push  0x00
+            0x0002b117      xor   edx, edx
+            0x0002b119      mov   rcx, r12
+            0x0002b11c      lea   rdi, qword [0x00027c00]
+IZZ_CALCULATOR_HEAD
+0x00459d58 0x0045ad58   11   12 .data     ascii   aCalculator
+0x00459d83 0x0045ad83   11   12 .data     ascii   aCalculator
+0x00459da6 0x0045ada6   11   12 .data     ascii   aCalculator
+0x00459db2 0x0045adb2   17   18 .data     ascii   uCalculator(base=
+0x00459fc6 0x0045afc6   20   21 .data     ascii   uCalculator.__init__
+exit=0
+======================================================================
+$ timeout 120 rizin -q -e scr.color=0 -c <batch> docs/reports/artifacts/1.0.0-arch-aarch64.elf
+WARNING: Neither hash nor gnu_hash exist. Falling back to heuristics for deducing the number of dynamic symbols...
+WARNING: Neither hash nor gnu_hash exist. Falling back to heuristics for deducing the number of dynamic symbols...
+WARNING: Neither hash nor gnu_hash exist. Falling back to heuristics for deducing the number of dynamic symbols...
+[2KAFL_COUNT
+22
+AFL_NAMED
+0x000008e0    1 12           sym.greet_arabic
+0x000008f0    1 12           sym.greet_english
+0x00000900    1 40           sym.classify_value
+0x00000670    1 16           sym.imp.__libc_start_main
+0x00000700    4 144          main
+IZZ_COUNT
+99
+IZZ_ENGLISH
+0x000009c8 0x000009c8  34   35 .rodata   ascii   hello from the architecture sample
+PD_GREET_ARABIC
+            ; CALL XREF from main @ 0x714
+/ sym.greet_arabic();
+|           0x000008e0      adrp  x0, 0
+|           0x000008e4      add   x0, x0, str.ReQ__Q__QyQxR            ; 0x980
+\           0x000008e8      ret
+            0x000008ec      nop
+AXT_GREET_ARABIC
+main 0x714 [CALL] bl sym.greet_arabic
+exit=0
+======================================================================
+$ timeout 120 rizin -q -e scr.color=0 -c <batch> docs/reports/artifacts/1.0.0-arch-arm32.elf
+[2KAFL_COUNT
+16
+AFL_NAMED
+0x00001580    1 12           sym.greet_arabic
+0x00001590    1 12           sym.greet_english
+0x000015a0    1 44           sym.classify_value
+0x000014a4    1 108          sym._start_main
+0x00001608    4 136          main
+IZZ_COUNT
+105
+IZZ_ENGLISH
+0x0000045c 0x0000045c  34   35 .rodata             ascii   hello from the architecture sample
+PD_GREET_ARABIC
+            ; CALL XREF from main @ 0x1618
+/ sym.greet_arabic();
+|           0x00001580      ldr   r0, [data.0000158c]                  ; [0x158c:4]=0xffffee7c ; "|\xee\xff\xff\U00000004"
+|           0x00001584      add   r0, pc, r0                           ; 0x408
+|                                                                      ; str.ReQ__Q__QyQx
+\           0x00001588      bx    lr
+            ; DATA XREF from sym.greet_arabic @ 0x1580
+            ;-- data.0000158c:
+            0x0000158c      .dword 0xffffee7c
+AXT_GREET_ARABIC
+main 0x1618 [CALL] bl sym.greet_arabic
+exit=0

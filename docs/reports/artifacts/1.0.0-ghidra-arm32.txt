@@ -1,0 +1,67 @@
+program=1.0.0-arch-arm32.elf
+language=ARM:LE:32:v8
+image_base=0x10000
+executable_format=Executable and Linking Format (ELF)
+functions_total=19
+functions_non_external=19
+named_function main @ 00011608 offset=0x1608 body_bytes=136
+named_function greet_arabic @ 00011580 offset=0x1580 body_bytes=12
+named_function classify_value @ 000115a0 offset=0x15a0 body_bytes=44
+defined_strings_matching_markers:
+  string @ 0001045c offset=0x45c value=hello from the architecture sample
+defined_strings_matching_count=1
+===== decompile greet_arabic @ 00011580 =====
+decompile_chars=74
+
+int greet_arabic(void)
+
+{
+  return (int)&DAT_0001158c + DAT_0001158c;
+}
+
+
+===== decompile classify_value @ 000115a0 =====
+decompile_chars=228
+
+int classify_value(int param_1)
+
+{
+  int iVar1;
+  
+  iVar1 = DAT_000115d0 + 0x115bc;
+  if (param_1 != 0) {
+    iVar1 = DAT_000115cc + 0x115b8;
+  }
+  if (param_1 < 0) {
+    iVar1 = DAT_000115d4 + 0x115c0;
+  }
+  return iVar1;
+}
+
+
+===== decompile main @ 00011608 =====
+decompile_chars=530
+
+undefined4 main(int param_1,int param_2)
+
+{
+  char *pcVar1;
+  long param2;
+  int iVar2;
+  
+  pcVar1 = (char *)greet_arabic();
+  puts(pcVar1);
+  pcVar1 = (char *)greet_english();
+  puts(pcVar1);
+  pcVar1 = (char *)classify_value(param_1 + -1);
+  param2 = total_upto(10);
+  printf((char *)(DAT_00011690 + 0x11654),pcVar1,param2,param_1);
+  if ((param_1 < 2) ||
+     (iVar2 = strcmp(*(char **)(param_2 + 4),(char *)(DAT_00011694 + 0x1166c)), iVar2 != 0)) {
+    return 0;
+  }
+  puts((char *)(DAT_00011698 + 0x11688));
+  return 0;
+}
+
+

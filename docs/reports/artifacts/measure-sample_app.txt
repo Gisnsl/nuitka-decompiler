@@ -1,0 +1,43 @@
+$ python3 tools/measure.py --sample sample_app --sample edge_cases --timeout 240 --out /tmp/nuitka-measure-test2 --json /tmp/measure-test2.json
+sample_app module exists= True
+  detection {"status": "ok", "tool_status": "ok", "returncode": 0, "seconds": 1.3, "recovered_files": 5, "recovered_py": 3, "json_reports": ["report.json"]}
+  onefile {"status": "n/a", "detail": "mode is module"}
+  constants {"status": "ok", "found": 22, "expected": 22, "missing": []}
+  structure {"status": "ok", "functions_found": 8, "functions_expected": 8, "classes_found": 1, "classes_expected": 1, "missing": []}
+  py_compile {"status": "ok", "compiled": 3, "total": 3, "failures": []}
+  behavior {"status": "failed", "recovered_module": "sample_app.py", "candidates_tried": ["sample_app.py", "__main__.py"], "recovered_status": "ok", "stdout_equal": false, "original_stdout_lines": 8, "recovered_stdout_lines": 0}
+sample_app standalone exists= True
+  detection {"status": "ok", "tool_status": "ok", "returncode": 0, "seconds": 2.1, "recovered_files": 295, "recovered_py": 3, "json_reports": ["report.json"]}
+  onefile {"status": "n/a", "detail": "mode is standalone"}
+  constants {"status": "ok", "found": 22, "expected": 22, "missing": []}
+  structure {"status": "ok", "functions_found": 8, "functions_expected": 8, "classes_found": 1, "classes_expected": 1, "missing": []}
+  py_compile {"status": "ok", "compiled": 3, "total": 3, "failures": []}
+  behavior {"status": "failed", "recovered_module": "__main__.py", "candidates_tried": ["__main__.py"], "recovered_status": "ok", "stdout_equal": false, "original_stdout_lines": 8, "recovered_stdout_lines": 0}
+sample_app onefile exists= True
+  detection {"status": "ok", "tool_status": "ok", "returncode": 0, "seconds": 2.7, "recovered_files": 297, "recovered_py": 3, "json_reports": ["report.json"]}
+  onefile {"status": "ok", "detail": "3 recovered .py file(s) from onefile payload"}
+  constants {"status": "ok", "found": 22, "expected": 22, "missing": []}
+  structure {"status": "ok", "functions_found": 8, "functions_expected": 8, "classes_found": 1, "classes_expected": 1, "missing": []}
+  py_compile {"status": "ok", "compiled": 3, "total": 3, "failures": []}
+  behavior {"status": "failed", "recovered_module": "__main__.py", "candidates_tried": ["__main__.py"], "recovered_status": "ok", "stdout_equal": false, "original_stdout_lines": 8, "recovered_stdout_lines": 0}
+edge_cases module exists= False
+  detection {"status": "skipped", "detail": "sample not built"}
+  onefile {"status": "skipped", "detail": "sample not built"}
+  constants {"status": "skipped", "detail": "sample not built"}
+  structure {"status": "skipped", "detail": "sample not built"}
+  py_compile {"status": "skipped", "detail": "sample not built"}
+  behavior {"status": "skipped", "detail": "sample not built"}
+edge_cases standalone exists= False
+  detection {"status": "skipped", "detail": "sample not built"}
+  onefile {"status": "skipped", "detail": "sample not built"}
+  constants {"status": "skipped", "detail": "sample not built"}
+  structure {"status": "skipped", "detail": "sample not built"}
+  py_compile {"status": "skipped", "detail": "sample not built"}
+  behavior {"status": "skipped", "detail": "sample not built"}
+edge_cases onefile exists= False
+  detection {"status": "skipped", "detail": "sample not built"}
+  onefile {"status": "skipped", "detail": "sample not built"}
+  constants {"status": "skipped", "detail": "sample not built"}
+  structure {"status": "skipped", "detail": "sample not built"}
+  py_compile {"status": "skipped", "detail": "sample not built"}
+  behavior {"status": "skipped", "detail": "sample not built"}

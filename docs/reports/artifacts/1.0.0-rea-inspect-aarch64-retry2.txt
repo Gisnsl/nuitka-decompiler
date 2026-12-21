@@ -1,0 +1,26 @@
+$ env -u REA_GHIDRA_NATIVEAOT_JAR TMPDIR=$PWD/docs/reports/artifacts/.tmp-rea-1.0.0 timeout 600 rea inspect --provider ghidra docs/reports/artifacts/1.0.0-arch-aarch64.elf
+error: Analysis failed
+code: execution_failure
+category: execution_failure
+message: "The ghidra provider could not complete read_binary_inventory_summary, and REA did not classify the failure. Any reason the provider reported is in details.diagnostics."
+retryable: false
+remediation:
+  action: "Review the reported details. If the ghidra installation or configuration may be at fault, run `rea doctor --provider ghidra` and apply its fixes. Repeating the unchanged request is not expected to succeed."
+details:
+  provider_id: ghidra
+  operation: read_binary_inventory_summary
+  diagnostics:
+    target_path: /home/hatch/workspace/nuitka-decompiler/docs/reports/artifacts/1.0.0-arch-aarch64.elf
+    target_sha256: 180ebc39e9c26a8d0dccb816127a14c28947bd97878e69f352ee7d82c53f2cc7
+    transport: unix-socket
+    provider_version: "12.2"
+    profile_digest: e08be776e4570f0e089700f9d21a9da7a567a7110f6d404acf95410d076b1d3c
+    runtime_root: /tmp/rea-ghidra-zma9Y6
+    endpoint_path: /tmp/rea-ghidra-zma9Y6/bridge.sock
+    failure_cause:
+      name: Error
+      message: "ENOSPC: no space left on device, write"
+      code: ENOSPC
+    failure_kind: start
+    failure_message: Ghidra target snapshot failed admission
+exit=1

@@ -1,0 +1,19 @@
+qemu user-mode (installed: qemu-aarch64, qemu-arm, qemu-i386, qemu-x86_64)
+probe-aarch64  qemu-aarch64: Arabic+English output, exit 42
+probe-arm32    qemu-arm:     Arabic+English output, exit 42
+probe-x86      qemu-i386:    Arabic+English output, exit 42
+probe-x86_64   qemu-x86_64:  exit 42
+Nuitka cross ELF modules (aarch64/armv7/i686 .so): analysed/decompiled,
+not executed - no target Python/libpython for those architectures.
+
+wine: apt sources checked (Ubuntu 24.04 noble); azure/cogentco mirrors
+failed signature verification, replaced for this install with
+archive.ubuntu.com + security.ubuntu.com (noble) via a workspace apt
+source list because /etc/apt is read-only in this VM; /tmp was full,
+so TMPDIR was redirected. wine + wine64 9.0~repack-4build3 installed
+(wine-9.0). Some unrelated dpkg postinst steps failed because
+/etc/timezone is not writable; wine itself runs.
+probe-x86_64.exe (real PE32+ console, clang+lld-link, kernel32 imports):
+  wine: Arabic+English output, exit 42
+sample_app.cp312-win_amd64.pyd under wine rundll32:
+  err:module:import_dll Library python312.dll not found (named failure)

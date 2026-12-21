@@ -1,0 +1,49 @@
+$ ls/file/sha256sum/run standalone+onefile (2026-12-20, after coordinator builds finished)
+-rwxrwx--- 1 root nogroup 9398488 Dec 20 08:35 fixtures/build/onefile/sample_app.bin
+-rwxrwx--- 1 root nogroup 4619968 Dec 20 08:34 fixtures/build/standalone/sample_app.dist/sample_app.bin
+fixtures/build/standalone/sample_app.dist/sample_app.bin: ELF 64-bit LSB pie executable, x86-64, version 1 (SYSV), dynamically linked, interpreter /lib64/ld-linux-x86-64.so.2, BuildID[sha1]=1c01d02dc853d1857a69c68826cb460a928a9349, for GNU/Linux 3.2.0, stripped
+fixtures/build/onefile/sample_app.bin:                    ELF 64-bit LSB pie executable, x86-64, version 1 (SYSV), dynamically linked, interpreter /lib64/ld-linux-x86-64.so.2, BuildID[sha1]=3eab1e2e02b437e88ecfc65879bf81a912a39ed3, for GNU/Linux 3.2.0, stripped
+3dd4c986004126803b64c178b5695487089296b9062b9dd24d7fb681b54fc2e8  fixtures/build/standalone/sample_app.dist/sample_app.bin
+b6c5341a7fef149c1129ddec55774ad0e600fdf4790fa3af2b075f2002929cd7  fixtures/build/onefile/sample_app.bin
+$ timeout 30 ./fixtures/build/standalone/sample_app.dist/sample_app.bin
+مرحباً بالعالم
+42
+negative zero positive
+19
+[3, 2, 1]
+5.0 None
+{"enabled": true, "name": "sample", "ratio": 1.5, "retries": 3}
+4.0
+exit=0
+$ timeout 60 ./fixtures/build/onefile/sample_app.bin
+مرحباً بالعالم
+42
+negative zero positive
+19
+[3, 2, 1]
+5.0 None
+{"enabled": true, "name": "sample", "ratio": 1.5, "retries": 3}
+4.0
+exit=0
+$ python3 marker-count probe (module/standalone/onefile)
+fixtures/build/module/sample_app.cpython-312-x86_64-linux-gnu.so 397112
+   b'NUITKA_ONEFILE' count= 0 first= -
+   b'__nuitka' count= 3 first= 0x52c9a
+   b'sample_app' count= 4 first= 0x1b80
+   b'\xd9\x85\xd8\xb1\xd8\xad\xd8\xa8\xd8\xa7\xd9\x8b \xd8\xa8\xd8\xa7\xd9\x84\xd8\xb9\xd8\xa7\xd9\x84\xd9\x85' count= 1 first= 0x54574
+   b'Calculator' count= 8 first= 0x5439d
+   b'(\xb5/\xfd' count= 0 first= -
+fixtures/build/standalone/sample_app.dist/sample_app.bin 4619968
+   b'NUITKA_ONEFILE' count= 0 first= -
+   b'__nuitka' count= 5 first= 0x6a219
+   b'sample_app' count= 1 first= 0x459efd
+   b'\xd9\x85\xd8\xb1\xd8\xad\xd8\xa8\xd8\xa7\xd9\x8b \xd8\xa8\xd8\xa7\xd9\x84\xd8\xb9\xd8\xa7\xd9\x84\xd9\x85' count= 1 first= 0x459f1a
+   b'Calculator' count= 8 first= 0x459d59
+   b'(\xb5/\xfd' count= 0 first= -
+fixtures/build/onefile/sample_app.bin 9398488
+   b'NUITKA_ONEFILE' count= 5 first= 0x1e5ca
+   b'__nuitka' count= 0 first= -
+   b'sample_app' count= 1 first= 0x211ac
+   b'\xd9\x85\xd8\xb1\xd8\xad\xd8\xa8\xd8\xa7\xd9\x8b \xd8\xa8\xd8\xa7\xd9\x84\xd8\xb9\xd8\xa7\xd9\x84\xd9\x85' count= 0 first= -
+   b'Calculator' count= 0 first= -
+   b'(\xb5/\xfd' count= 16 first= 0xc381

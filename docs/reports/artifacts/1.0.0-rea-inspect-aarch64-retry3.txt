@@ -1,0 +1,106 @@
+$ env -u REA_GHIDRA_NATIVEAOT_JAR TMPDIR=$PWD/docs/reports/artifacts/.tmp-rea-1.0.0 timeout 600 rea inspect --provider ghidra docs/reports/artifacts/1.0.0-arch-aarch64.elf
+evidence_id: ev_0f43296cbfdb192d839c0cca9f4d50d74b772ae396d6f2b68f4b435c89efc354
+evidence_format: 2
+subject:
+  identity:
+    kind: file
+    sha256: 180ebc39e9c26a8d0dccb816127a14c28947bd97878e69f352ee7d82c53f2cc7
+    selection: null
+    format: elf
+    architecture: arm64
+  name: 1.0.0-arch-aarch64.elf
+  local_path: /home/hatch/workspace/nuitka-decompiler/docs/reports/artifacts/1.0.0-arch-aarch64.elf
+provider:
+  id: rea-workflow
+  name: REA composed investigation workflow
+  version: "1"
+analysis_profile:
+  provider:
+    id: rea-workflow
+    name: REA composed investigation workflow
+    version: "1"
+  parameters:
+    upstream_analysis_profile:
+      provider:
+        id: ghidra
+        name: Ghidra
+        version: "12.2"
+      parameters:
+        target_kind: executable
+        target_format: elf
+        architecture: arm64
+        available_architectures[1]: arm64
+        import_mode: ephemeral-source-immutable
+        producer:
+          rea_version: 6.10.1
+          sources_sha256: 8b451ef55e5f17d5542f85109427b24ccca6c0bfc8afa11a49db664755cd7779
+        annotation_policy: atomic-function-entry-metadata
+        loader_relocation_semantics: volatile-unapplied-relocation-destinations
+        no_return_repair: returning-imports-decoded-return
+        process_launch: inspected-jvm-launch-support
+        decompiler_jump_loads: true
+        loader: auto-from-header
+        language_id: auto-from-header
+        compiler_spec_id: auto-default
+        analyzer_preset: ghidra-default
+        function_coordinate_context:
+          kind: native-function-coordinate-context-v1
+          selected_image: null
+          mapping_sha256: 55a7964dc0bcdf067484a281c658e6ca8457a49405e0ea9dbd080366ee4c3198
+      digest: e08be776e4570f0e089700f9d21a9da7a567a7110f6d404acf95410d076b1d3c
+    source_limitations: provider-operation-caveats-v1
+    workflow_revision: 5
+  digest: 8dcad3c7c60b8f3cc3daa6c7066918acc007a570a2654c1b96f4a8b14aef45ff
+predicate_type: rea.analysis
+operation: binary_overview
+parameters:
+caller_input_path: docs/reports/artifacts/1.0.0-arch-aarch64.elf
+raw_result: null
+normalized_result:
+  document: target-180ebc39e9c2.elf
+  image_base: 0x100000
+  segments[30]{name,start,end,length,image_base,address_space}:
+    segment_2.1,0x100000,0x100238,568,0x100000,ram
+    .interp,0x100238,0x100253,27,0x100000,ram
+    .note.gnu.build-id,0x100254,0x100278,36,0x100000,ram
+    .note.ABI-tag,0x100278,0x100298,32,0x100000,ram
+    .gnu.hash,0x100298,0x1002b4,28,0x100000,ram
+    .dynsym,0x1002b8,0x1003d8,288,0x100000,ram
+    .dynstr,0x1003d8,0x10047e,166,0x100000,ram
+    .gnu.version,0x10047e,0x100496,24,0x100000,ram
+    .gnu.version_r,0x100498,0x1004c8,48,0x100000,ram
+    .rela.dyn,0x1004c8,0x100588,192,0x100000,ram
+    .rela.plt,0x100588,0x100630,168,0x100000,ram
+    .init,0x100630,0x100648,24,0x100000,ram
+    .plt,0x100650,0x1006e0,144,0x100000,ram
+    .text,0x100700,0x100964,612,0x100000,ram
+    .fini,0x100964,0x100978,20,0x100000,ram
+    .rodata,0x100978,0x100a65,237,0x100000,ram
+    .eh_frame_hdr,0x100a68,0x100ac4,92,0x100000,ram
+    .eh_frame,0x100ac8,0x100bd4,268,0x100000,ram
+    .init_array,0x11fd80,0x11fd88,8,0x100000,ram
+    .fini_array,0x11fd88,0x11fd90,8,0x100000,ram
+    .dynamic,0x11fd90,0x11ff80,496,0x100000,ram
+    .got,0x11ff80,0x120000,128,0x100000,ram
+    .data,0x120000,0x120010,16,0x100000,ram
+    .bss,0x120010,0x120018,8,0x100000,ram
+    EXTERNAL,0x121000,0x121048,72,0x100000,ram
+    .comment,".comment:0x0",".comment:0x2d",45,0x100000,.comment
+    .shstrtab,".shstrtab:0x0",".shstrtab:0xfa",250,0x100000,.shstrtab
+    .strtab,".strtab:0x0",".strtab:0x298",664,0x100000,.strtab
+    .symtab,".symtab:0x0",".symtab:0x8e8",2280,0x100000,.symtab
+    _elfSectionHeaders,"_elfSectionHeaders:0x0","_elfSectionHeaders:0x700",1792,0x100000,_elfSectionHeaders
+  segment_count: 30
+  procedure_count: 39
+  string_count: 92
+  inventory_coverage:
+    scope: provider_inventory
+    discovery_coverage: unknown
+confidence: derived
+authority: shipped-artifact
+environment: null
+limitations[9]: Derived by an REA composed workflow.,"Ghidra (ghidra 12.2) read_binary_inventory_summary: Cancelling an active Ghidra request terminates its ephemeral database and discards session annotations. The selected target remains open; the next provider query imports the original artifact again.","Ghidra (ghidra 12.2) read_binary_inventory_summary: Counts use the complete defined-string inventory and the same local/external function inventory as list_strings and list_procedures. They do not establish discovery of undefined strings or unidentified functions.","Ghidra (ghidra 12.2) read_binary_inventory_summary: Default-space addresses use lowercase 0x-prefixed hexadecimal; other address spaces use <percent-encoded-space>:0x<hex>.","Ghidra (ghidra 12.2) read_binary_inventory_summary: Ghidra Program checkpoint mode is disabled: closing discards metadata edits; original executable bytes are unchanged. For stock ELF/PE/Mach-O on Linux/macOS, set REA_GHIDRA_CHECKPOINT_DIR to a private absolute directory before starting REA (restart MCP after changing its startup environment).","Ghidra (ghidra 12.2) read_binary_inventory_summary: Known provider defect ghidra-10154 (jump-table-unrecovered-function-truncated): Ghidra 12.2 leaves an aarch64 switch unrecovered when it is a byte-offset bounded by and-0xff. The function body stops at the indirect branch. Upstream issue https://github.com/NationalSecurityAgency/ghidra/issues/10154 is open and names a Swift -O swift-enum switch; it has no fix commit and no milestone. REA reproduced the unrecovered jump table on the exact 12.2 build with an AArch64 ELF object of that instruction shape. A compare-bounded byte table still recovers. This record stays on every admitted build until a release is known to clear it.","Ghidra (ghidra 12.2) read_binary_inventory_summary: Memory-block end addresses are exclusive; segment lengths use those observed address coordinates.","Ghidra (ghidra 12.2) read_binary_inventory_summary: Only Ghidra-defined string Data is observed; packed or undefined string bytes may be absent. Completeness applies to that inventory, and an empty search does not establish that text is absent from the artifact. If an address is known, use read_bytes and xrefs to inspect bytes and references.","Ghidra (ghidra 12.2) read_binary_inventory_summary: The session serves operations only after Ghidra reports default auto-analysis complete; incomplete analysis does not expose partial results."
+relationship_coverage: null
+locations: []
+evidence_links[1]: ev_9b97dae6c3d8f803aa01c6d176dc110fcd30097b7283e3b2f63f6a6c2ed5b362
+exit=0

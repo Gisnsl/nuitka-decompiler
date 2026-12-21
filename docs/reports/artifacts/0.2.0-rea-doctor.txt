@@ -1,0 +1,200 @@
+healthy: true
+environment_healthy: true
+scope:
+  mode: audit-wide
+  clients: []
+  providers: []
+  skill: false
+  target: null
+informational_checks: []
+staticProviderSettings:
+  REA_ILSPY_CMD_PATH:
+    value: /home/hatch/workspace/tools/dotnet-tools/ilspycmd
+    source: env
+providerInspections[4]:
+  - id: ghidra
+    configured: true
+    available: true
+    providerVersion: "12.2"
+    registrationEnvironment:
+      GHIDRA_INSTALL_DIR: /home/hatch/workspace/tools/ghidra/ghidra_12.2_PUBLIC
+      JAVA_HOME: /home/hatch/workspace/tools/jdk25
+    checks[8]{name,detail,ok,code,remediation,classification}:
+      configuration,/home/hatch/workspace/tools/ghidra/ghidra_12.2_PUBLIC,true,null,null,healthy
+      platform,linux,true,null,null,healthy
+      architecture,x64,true,null,null,healthy
+      installation,/home/hatch/workspace/tools/ghidra/ghidra_12.2_PUBLIC/Ghidra/application.properties,true,null,null,healthy
+      version,"12.2",true,null,null,healthy
+      headless,/home/hatch/workspace/tools/ghidra/ghidra_12.2_PUBLIC/support/analyzeHeadless,true,null,null,healthy
+      native_decompiler,"/home/hatch/workspace/tools/ghidra/ghidra_12.2_PUBLIC/Ghidra/Features/Decompiler/os/linux_x86_64/decompile reports elf x86_64, which matches linux/x64",true,null,null,healthy
+      java,25.0.5.1; 64-bit; JDK; /home/hatch/workspace/tools/jdk25; accepted a 64-bit full JDK 25 or newer,true,null,null,healthy
+    providerSettings[2:]{value,source}:
+      GHIDRA_INSTALL_DIR: /home/hatch/workspace/tools/ghidra/ghidra_12.2_PUBLIC,env
+      JAVA_HOME: /home/hatch/workspace/tools/jdk25,env
+  - id: ida
+    configured: false
+    available: false
+    providerVersion: null
+    registrationEnvironment:
+    checks[1]{name,ok,code,detail,remediation,classification}:
+      registration,false,not_configured,IDA MCP registration is not configured.,Set REA_IDA_MCP_CONFIG to your upstream IDA MCP registration JSON; see docs/providers/ida-provider.md.,missing_analysis_engine
+  - id: jadx
+    configured: true
+    available: true
+    providerVersion: null
+    registrationEnvironment:
+      REA_JADX_MCP_JAR: /home/hatch/workspace/tools/jadx-headless-mcp/jadx-headless-mcp-0.8.0-all.jar
+      JAVA_HOME: /home/hatch/workspace/tools/jdk25
+    checks[1]{name,ok,code,detail,remediation,classification,details{operation_timeout_ms}}:
+      configuration,true,null,"JADX MCP bridge JAR validated at /home/hatch/workspace/tools/jadx-headless-mcp/jadx-headless-mcp-0.8.0-all.jar; its path is recorded for agent registrations. This checks configuration, not whether a selected APK fits in the worker's memory.",null,healthy,120000
+    providerSettings[2:]{value,source}:
+      JAVA_HOME: /home/hatch/workspace/tools/jdk25,env
+      REA_JADX_MCP_JAR: /home/hatch/workspace/tools/jadx-headless-mcp/jadx-headless-mcp-0.8.0-all.jar,env
+  - id: kuna
+    configured: true
+    available: true
+    providerVersion: "1.1000"
+    registrationEnvironment:
+      REA_KUNA_COMMAND: /home/hatch/workspace/tools/kuna/kuna-v1.1000-linux-x86_64/kuna
+    checks[3]:
+      - name: installation
+        ok: true
+        code: null
+        detail: REA_KUNA_COMMAND /home/hatch/workspace/tools/kuna/kuna-v1.1000-linux-x86_64/kuna is an executable regular file.
+        remediation: null
+        classification: healthy
+        details:
+          command: /home/hatch/workspace/tools/kuna/kuna-v1.1000-linux-x86_64/kuna
+      - name: version
+        ok: true
+        code: null
+        detail: /home/hatch/workspace/tools/kuna/kuna-v1.1000-linux-x86_64/kuna reports Kuna 1.1000 (sha256 be2664ed0a727fdef33300706aec1a1bd73b1f1cd58de094bcb8e29bf6576530).
+        remediation: null
+        classification: healthy
+        details:
+          executable: /home/hatch/workspace/tools/kuna/kuna-v1.1000-linux-x86_64/kuna
+          version: "1.1000"
+          verified_version: "1.1000"
+          sha256: be2664ed0a727fdef33300706aec1a1bd73b1f1cd58de094bcb8e29bf6576530
+      - name: cache
+        ok: true
+        code: null
+        detail: Kuna project exports are cached in /home/hatch/.cache/rea/kuna (at most 4294967296 bytes).
+        remediation: null
+        classification: healthy
+        details:
+          cache_root: /home/hatch/.cache/rea/kuna
+          cache_max_bytes: 4294967296
+checks[17]:
+  - name: node
+    ok: true
+    classification: healthy
+    detail: 24.22.1
+    details:
+      runtime: node
+      version: 24.22.1
+  - name: host
+    ok: true
+    classification: healthy
+    detail: ubuntu 24.04
+  - name: hopper
+    ok: false
+    classification: missing_analysis_engine
+    remediation: "Run rea setup to install Hopper, or set HOPPER_LAUNCHER_PATH."
+  - name: ghidra
+    ok: true
+    classification: healthy
+    detail: /home/hatch/workspace/tools/ghidra/ghidra_12.2_PUBLIC
+  - name: ghidra-platform
+    ok: true
+    classification: healthy
+    detail: linux
+  - name: ghidra-architecture
+    ok: true
+    classification: healthy
+    detail: x64
+  - name: ghidra-installation
+    ok: true
+    classification: healthy
+    detail: /home/hatch/workspace/tools/ghidra/ghidra_12.2_PUBLIC/Ghidra/application.properties
+  - name: ghidra-version
+    ok: true
+    classification: healthy
+    detail: "12.2"
+  - name: ghidra-headless
+    ok: true
+    classification: healthy
+    detail: /home/hatch/workspace/tools/ghidra/ghidra_12.2_PUBLIC/support/analyzeHeadless
+  - name: ghidra-native_decompiler
+    ok: true
+    classification: healthy
+    detail: "/home/hatch/workspace/tools/ghidra/ghidra_12.2_PUBLIC/Ghidra/Features/Decompiler/os/linux_x86_64/decompile reports elf x86_64, which matches linux/x64"
+  - name: ghidra-java
+    ok: true
+    classification: healthy
+    detail: 25.0.5.1; 64-bit; JDK; /home/hatch/workspace/tools/jdk25; accepted a 64-bit full JDK 25 or newer
+  - name: ida-registration
+    ok: false
+    classification: missing_analysis_engine
+    detail: IDA MCP registration is not configured.
+    remediation: Set REA_IDA_MCP_CONFIG to your upstream IDA MCP registration JSON; see docs/providers/ida-provider.md.
+  - name: jadx
+    ok: true
+    classification: healthy
+    detail: "JADX MCP bridge JAR validated at /home/hatch/workspace/tools/jadx-headless-mcp/jadx-headless-mcp-0.8.0-all.jar; its path is recorded for agent registrations. This checks configuration, not whether a selected APK fits in the worker's memory."
+    details:
+      operation_timeout_ms: 120000
+  - name: kuna-installation
+    ok: true
+    classification: healthy
+    detail: REA_KUNA_COMMAND /home/hatch/workspace/tools/kuna/kuna-v1.1000-linux-x86_64/kuna is an executable regular file.
+    details:
+      command: /home/hatch/workspace/tools/kuna/kuna-v1.1000-linux-x86_64/kuna
+  - name: kuna-version
+    ok: true
+    classification: healthy
+    detail: /home/hatch/workspace/tools/kuna/kuna-v1.1000-linux-x86_64/kuna reports Kuna 1.1000 (sha256 be2664ed0a727fdef33300706aec1a1bd73b1f1cd58de094bcb8e29bf6576530).
+    details:
+      executable: /home/hatch/workspace/tools/kuna/kuna-v1.1000-linux-x86_64/kuna
+      version: "1.1000"
+      verified_version: "1.1000"
+      sha256: be2664ed0a727fdef33300706aec1a1bd73b1f1cd58de094bcb8e29bf6576530
+  - name: kuna-cache
+    ok: true
+    classification: healthy
+    detail: Kuna project exports are cached in /home/hatch/.cache/rea/kuna (at most 4294967296 bytes).
+    details:
+      cache_root: /home/hatch/.cache/rea/kuna
+      cache_max_bytes: 4294967296
+  - name: ilspycmd
+    ok: true
+    classification: healthy
+    detail: "/home/hatch/workspace/tools/dotnet-tools/ilspycmd (ilspycmd: 9.0.0.7889)"
+identity:
+  cli_package_version: 6.10.1
+  expected_skill_version: "63"
+  sdk:
+    server: 2.4.0
+    client_test: 2.4.0
+    core: 2.4.0
+  catalog:
+    counts:
+      cli_commands: 207
+      mcp_tools: 264
+      mcp_prompts: 6
+    digests:
+      tools_sha256: 2bf9c190350c863a1579f6e29b1e5ea2f74921452e91ed73e311f9816a95a8b9
+      prompts_sha256: 60078bd8ef8bd152b51440e7579fba2059beec18fec5148dd0ec10ef013213fe
+      combined_sha256: 6b5fcd86b0b846aec1d049586d4a62c7a8a18a798bdb73a3764a3d9d2dd1b2d3
+  live_server:
+    state: unknown
+    remediation: "Call binary_session in the active client to inspect the running server identity; a registration whose saved scope omits the session family cannot report it, so include session through rea setup --tool-families and restart first."
+  installations:
+    paths[1]: /home/hatch/workspace/tools/bin/rea
+    state: single
+  skill:
+    installed_version: "63"
+    installed_tool_count: 264
+    state: aligned
+    remediation: null
+  registrations: []

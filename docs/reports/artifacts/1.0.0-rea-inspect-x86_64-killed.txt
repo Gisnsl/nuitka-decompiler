@@ -1,0 +1,2 @@
+$ TMPDIR=$PWD/docs/reports/artifacts/.tmp-rea-1.0.0 REA_GHIDRA_STARTUP_TIMEOUT_MS=900000 timeout 1200 rea inspect --provider ghidra fixtures/build/standalone/sample_app.dist/sample_app.bin
+NOTE: shell chain received SIGTERM (exitSignal 15) during this command; no REA output produced. Rerun separately.

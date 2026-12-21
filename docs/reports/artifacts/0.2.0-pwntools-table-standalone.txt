@@ -1,0 +1,112 @@
+pwntools version: 4.15.0
+file: fixtures/build/standalone/sample_app.dist/sample_app.bin
+arch: amd64 bits: 64 type: DYN
+.text addr=0x14b90 size=0x545e4 end=0x69174
+.rela.dyn: 2584 relocations
+.rela.plt: 181 relocations
+total relocations indexed: 2765
+
+.data.rel.ro addr=0x7c5c0 size=0x8
+runs of >=3 consecutive .text pointers: 0
+
+.rodata addr=0x6a000 size=0x59d3
+runs of >=3 consecutive .text pointers: 0
+
+.data addr=0x7d000 size=0x3eb640
+runs of >=3 consecutive .text pointers: 11
+RUN table_addr=0x915d8 len=3 null_terminated=False
+  slot 0x915d8 -> 0x1ab00 reloc=None
+  slot 0x915e0 -> 0x1ab00 reloc=None
+  slot 0x915e8 -> 0x1ab00 reloc=None
+RUN table_addr=0x92260 len=3 null_terminated=False
+  slot 0x92260 -> 0x1ab07 reloc=None
+  slot 0x92268 -> 0x1ab00 reloc=None
+  slot 0x92270 -> 0x1ab00 reloc=None
+RUN table_addr=0x164980 len=3 null_terminated=False
+  slot 0x164980 -> 0x2ab00 reloc=None
+  slot 0x164988 -> 0x1ab00 reloc=None
+  slot 0x164990 -> 0x1ab00 reloc=None
+RUN table_addr=0x211880 len=3 null_terminated=False
+  slot 0x211880 -> 0x2ab01 reloc=None
+  slot 0x211888 -> 0x2ab00 reloc=None
+  slot 0x211890 -> 0x1ab00 reloc=None
+RUN table_addr=0x2118f0 len=3 null_terminated=False
+  slot 0x2118f0 -> 0x2ab01 reloc=None
+  slot 0x2118f8 -> 0x2ab00 reloc=None
+  slot 0x211900 -> 0x1ab00 reloc=None
+RUN table_addr=0x211960 len=3 null_terminated=False
+  slot 0x211960 -> 0x2ab02 reloc=None
+  slot 0x211968 -> 0x2ab00 reloc=None
+  slot 0x211970 -> 0x1ab00 reloc=None
+RUN table_addr=0x2a0278 len=3 null_terminated=False
+  slot 0x2a0278 -> 0x1ab00 reloc=None
+  slot 0x2a0280 -> 0x1ab00 reloc=None
+  slot 0x2a0288 -> 0x1ab00 reloc=None
+RUN table_addr=0x2a59b8 len=3 null_terminated=False
+  slot 0x2a59b8 -> 0x1ab00 reloc=None
+  slot 0x2a59c0 -> 0x1ab00 reloc=None
+  slot 0x2a59c8 -> 0x1ab00 reloc=None
+RUN table_addr=0x32b9e8 len=3 null_terminated=False
+  slot 0x32b9e8 -> 0x1ab00 reloc=None
+  slot 0x32b9f0 -> 0x2ab00 reloc=None
+  slot 0x32b9f8 -> 0x1ab00 reloc=None
+RUN table_addr=0x42ff50 len=3 null_terminated=False
+  slot 0x42ff50 -> 0x1ab01 reloc=None
+  slot 0x42ff58 -> 0x1ab00 reloc=None
+  slot 0x42ff60 -> 0x1ab00 reloc=None
+RUN table_addr=0x45d0f8 len=3 null_terminated=True
+  slot 0x45d0f8 -> 0x3bab0 reloc=(8, 244400, '')
+  slot 0x45d100 -> 0x3c3b0 reloc=(8, 246704, '')
+  slot 0x45d108 -> 0x3c660 reloc=(8, 247392, '')
+
+sections:
+  .interp              addr=0x318 size=0x1c
+  .note.gnu.property   addr=0x338 size=0x20
+  .note.gnu.build-id   addr=0x358 size=0x24
+  .note.ABI-tag        addr=0x37c size=0x20
+  .gnu.hash            addr=0x3a0 size=0x4c
+  .dynsym              addr=0x3f0 size=0x1920
+  .dynstr              addr=0x1d10 size=0x1210
+  .gnu.version         addr=0x2f20 size=0x218
+  .gnu.version_r       addr=0x3138 size=0x80
+  .rela.dyn            addr=0x31b8 size=0xf240
+  .rela.plt            addr=0x123f8 size=0x10f8
+  .init                addr=0x14000 size=0x1b
+  .plt                 addr=0x14020 size=0xb60
+  .plt.got             addr=0x14b80 size=0x8
+  .text                addr=0x14b90 size=0x545e4
+  .fini                addr=0x69174 size=0xd
+  .rodata              addr=0x6a000 size=0x59d3
+  .eh_frame_hdr        addr=0x6f9d4 size=0x21e4
+  .eh_frame            addr=0x71bb8 size=0x9798
+  .init_array          addr=0x7c5b0 size=0x8
+  .fini_array          addr=0x7c5b8 size=0x8
+  .data.rel.ro         addr=0x7c5c0 size=0x8
+  .dynamic             addr=0x7c5c8 size=0x210
+  .got                 addr=0x7c7d8 size=0x828
+  .data                addr=0x7d000 size=0x3eb640
+  .bss                 addr=0x468640 size=0xc3d8
+  .comment             addr=0x0 size=0x2d
+  .shstrtab            addr=0x0 size=0x10e
+
+relocations with addend in .text: 801
+
+lea rdi,[rip+impl] groups by following call target (top 6):
+GROUP callee=0x24e90 count=8
+  lea_site 0x2aba6 -> impl_candidate 0x1ea90
+  lea_site 0x2ac05 -> impl_candidate 0x1f2d0
+  lea_site 0x2ac64 -> impl_candidate 0x1fd90
+  lea_site 0x2af64 -> impl_candidate 0x211e0
+  lea_site 0x2afd2 -> impl_candidate 0x2e500
+  lea_site 0x2b040 -> impl_candidate 0x25ca0
+  lea_site 0x2b0ae -> impl_candidate 0x26c90
+  lea_site 0x2b11c -> impl_candidate 0x27c00
+GROUP callee=0x14480 count=6
+  lea_site 0x15844 -> impl_candidate 0x438b0
+  lea_site 0x15883 -> impl_candidate 0x45b00
+  lea_site 0x158ad -> impl_candidate 0x45cb0
+  lea_site 0x158db -> impl_candidate 0x45e80
+  lea_site 0x15909 -> impl_candidate 0x23ad0
+  lea_site 0x15937 -> impl_candidate 0x45e90
+GROUP callee=0x140f0 count=1
+  lea_site 0x5c06a -> impl_candidate 0x5c9b0

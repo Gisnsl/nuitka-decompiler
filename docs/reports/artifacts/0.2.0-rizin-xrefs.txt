@@ -1,0 +1,41 @@
+ERROR: Cannot determine entrypoint, using 0x00008260.
+[2KERROR: Cannot peek memory without specifying an address (esil address: 0x00047dd0)
+ERROR: Cannot peek memory without specifying an address (esil address: 0x00047e88)
+ERROR: Cannot peek memory without specifying an address (esil address: 0x00047f80)
+ERROR: Cannot peek memory without specifying an address (esil address: 0x000480b0)
+AFL_COUNT
+327
+XREFS_IMPL
+fcn.00010e80 0x11609 [DATA] lea rdi, qword data.0000ac50
+fcn.00010e80 0x1168e [DATA] lea rdi, qword data.00009210
+fcn.00010e80 0x11713 [DATA] lea rdi, qword data.00009c40
+fcn.00010e80 0x11944 [DATA] lea rdi, qword data.000103b0
+fcn.00010e80 0x119b1 [DATA] lea rdi, qword data.0000b510
+fcn.00010e80 0x11a1e [DATA] lea rdi, qword data.00013e80
+fcn.00010e80 0x11a8b [DATA] lea rdi, qword data.0000f430
+fcn.00010e80 0x11af8 [DATA] lea rdi, qword data.0000c9d0
+AFL_IMPL_STARTS
+PD_MAKE_FUNCTION_1
+|           0x00011600      mov   esi, dword [data.00060938]           ; [0x60938:4]=0
+|           0x00011606      xor   r8d, r8d                             ; int64_t arg5
+|           0x00011609      lea   rdi, qword data.0000ac50             ; 0xac50 ; int64_t arg1
+|           0x00011610      push  0x00
+|           0x00011612      push  0x00
+|           0x00011614      push  r14
+|           0x00011616      push  0x00
+|           0x00011618      call  fcn.00018d80
+|           0x0001161d      add   rsp, 0x30
+|           0x00011621      mov   rsi, r13                             ; int64_t arg2
+|           0x00011624      mov   rdi, rbx                             ; int64_t arg1
+|           0x00011627      mov   rdx, qword [data.00060938]           ; [0x60938:8]=0 ; char *arg3
+PD_IMPL_CLASSIFY_HEAD
+            ; DATA XREF from fcn.00010e80 @ 0x11944
+            ;-- data.000103b0:
+            0x000103b0      endbr64
+            0x000103b4      push  r15
+            0x000103b6      push  r14
+            0x000103b8      push  r13
+            0x000103ba      push  r12
+            0x000103bc      mov   r12, rdi
+            0x000103bf      push  rbp
+            0x000103c0      push  rbx

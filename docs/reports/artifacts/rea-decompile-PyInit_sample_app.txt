@@ -1,0 +1,59 @@
+evidence_id: ev_5349271e5b039a913884c3f00012cf7787f7f498b01fd44a8bddc23e118a94ca
+evidence_format: 2
+subject:
+  identity:
+    kind: file
+    sha256: 94af9c1ee43157859ee2feb353bd443720bf499b6a5f564c7163be3f7a603f36
+    selection: null
+    format: elf
+    architecture: x86_64
+  name: sample_app.cpython-312-x86_64-linux-gnu.so
+  local_path: /home/hatch/workspace/nuitka-decompiler/fixtures/build/module/sample_app.cpython-312-x86_64-linux-gnu.so
+provider:
+  id: ghidra
+  name: Ghidra
+  version: "12.2"
+analysis_profile:
+  provider:
+    id: ghidra
+    name: Ghidra
+    version: "12.2"
+  parameters:
+    target_kind: executable
+    target_format: elf
+    architecture: x86_64
+    available_architectures[1]: x86_64
+    import_mode: ephemeral-source-immutable
+    producer:
+      rea_version: 6.10.1
+      sources_sha256: 8b451ef55e5f17d5542f85109427b24ccca6c0bfc8afa11a49db664755cd7779
+    annotation_policy: atomic-function-entry-metadata
+    loader_relocation_semantics: volatile-unapplied-relocation-destinations
+    no_return_repair: returning-imports-decoded-return
+    process_launch: inspected-jvm-launch-support
+    decompiler_jump_loads: true
+    loader: auto-from-header
+    language_id: auto-from-header
+    compiler_spec_id: auto-default
+    analyzer_preset: ghidra-default
+    function_coordinate_context:
+      kind: native-function-coordinate-context-v1
+      selected_image: null
+      mapping_sha256: 55a7964dc0bcdf067484a281c658e6ca8457a49405e0ea9dbd080366ee4c3198
+    analysis_extensions[1]{id,path,configured_path,sha256,entry_class,integration_api}:
+      nativeaot,/home/hatch/workspace/tools/ghidra-nativeaot/rea-ghidra-nativeaot.jar,/home/hatch/workspace/tools/ghidra-nativeaot/rea-ghidra-nativeaot.jar,e5bf5a195bf773ce030748a50d6b342fba3f205f458b2399690e80846f35247d,rea.extensions.nativeaot.NativeAotExtension,1
+  digest: df071f9cc125582c8aa1d9564b5f609c8fde12e8380d2727d35adb838d64d882
+predicate_type: rea.analysis
+operation: procedure_pseudo_code
+parameters:
+  procedure: PyInit_sample_app
+caller_input_path: fixtures/build/module/sample_app.cpython-312-x86_64-linux-gnu.so
+raw_result: null
+normalized_result: "\n/* WARNING: Globals starting with '_' overlap smaller symbols at the same address */\n\nvoid PyInit_sample_app(void)\n\n{\n  _DAT_0015d4e8 = PTR_s_sample_app_0015fdf8;\n  _DAT_0015d508 = &DAT_0015e780;\n  PyModuleDef_Init(&DAT_0015d4c0);\n  return;\n}\n\n"
+confidence: observed
+authority: shipped-artifact
+environment: null
+limitations[12]: The session serves operations only after Ghidra reports default auto-analysis complete; incomplete analysis does not expose partial results.,"Ghidra Program checkpoint mode is disabled: closing discards metadata edits; original executable bytes are unchanged. For stock ELF/PE/Mach-O on Linux/macOS, set REA_GHIDRA_CHECKPOINT_DIR to a private absolute directory before starting REA (restart MCP after changing its startup environment).",Cancelling an active Ghidra request terminates its ephemeral database and discards session annotations. The selected target remains open; the next provider query imports the original artifact again.,"Default-space addresses use lowercase 0x-prefixed hexadecimal; other address spaces use <percent-encoded-space>:0x<hex>.","Pseudocode is Ghidra decompiler output, not original source and not text-equivalent to Hopper output.",External functions and functions without an analyzable body return null; other decompiler failures remain explicit.,"Ghidra Listing reports a terminal call at 0x114f07 to 0x107a20 <EXTERNAL>::PyModuleDef_Init (external=false, thunk=true, hasNoReturn=false); fallthrough is excluded by Ghidra's flow model. The reason for the terminal flow is not established by this observation.","Optional NativeAOT recovery is verified for .NET 8.0.22 RTR 9.1 Linux x64 ELF and Windows x64 PE targets on a Linux host. Other runtime layouts, target architectures and hosts are unsupported.","Type names and relationships use recovery heuristics; original C# source and custom field layouts are not recovered. Rehydrated analysis-memory bytes are derived, without original file offsets or runtime observations.","Method prototypes are Ghidra inferences, not original signatures. Pre-recovery conventions are retained; new functions use the loaded compiler default. Verify parameter roles against instructions and call sites.",The configured extension retains its actual JAR digest. Its reported source revision is not an attestation of caller-supplied build bytes.,"Known provider defect ghidra-9996 (jump-table-flow-references-omitted): Ghidra 12.2 can omit jump-table flow references and emit incorrect decompiler output for clang -O0 x86-64 switches whose case labels start above zero. Upstream issue https://github.com/NationalSecurityAgency/ghidra/issues/9996 is closed by c93917a622211349998f641de54cfdbe0e0e5bee, milestone 12.2.1, which is not yet released. This limitation is recorded for parsed 12.2 releases whose patch is below 12.2.1, including a zero patch and a suffix, and clears on 12.2.1. REA's verified switch lane compiles with -O2 and does not cover this shape."
+relationship_coverage: null
+locations: []
+evidence_links: []

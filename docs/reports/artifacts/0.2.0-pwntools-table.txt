@@ -1,0 +1,75 @@
+pwntools version: 4.15.0
+file: fixtures/build/module/sample_app.cpython-312-x86_64-linux-gnu.so
+arch: amd64 bits: 64 type: DYN
+.text addr=0x8260 size=0x478e8 end=0x4fb48
+.rela.dyn: 520 relocations
+.rela.plt: 145 relocations
+total relocations indexed: 665
+.data.rel.ro: absent
+
+.rodata addr=0x50000 size=0x4721
+runs of >=3 consecutive .text pointers: 0
+
+.data addr=0x5d4a0 size=0x3268
+runs of >=3 consecutive .text pointers: 1
+RUN table_addr=0x5e878 len=3 null_terminated=True
+  slot 0x5e878 -> 0x22b70 reloc=(8, 142192, '')
+  slot 0x5e880 -> 0x22f00 reloc=(8, 143104, '')
+  slot 0x5e888 -> 0x24cf0 reloc=(8, 150768, '')
+
+sections:
+  .note.gnu.property   addr=0x2a8 size=0x20
+  .note.gnu.build-id   addr=0x2c8 size=0x24
+  .gnu.hash            addr=0x2f0 size=0x24
+  .dynsym              addr=0x318 size=0x1398
+  .dynstr              addr=0x16b0 size=0xe1b
+  .gnu.version         addr=0x24cc size=0x1a2
+  .gnu.version_r       addr=0x2670 size=0x60
+  .rela.dyn            addr=0x26d0 size=0x30c0
+  .rela.plt            addr=0x5790 size=0xd98
+  .init                addr=0x7000 size=0x1b
+  .plt                 addr=0x7020 size=0x920
+  .plt.got             addr=0x7940 size=0x10
+  .plt.sec             addr=0x7950 size=0x910
+  .text                addr=0x8260 size=0x478e8
+  .fini                addr=0x4fb48 size=0xd
+  .rodata              addr=0x50000 size=0x4721
+  .eh_frame_hdr        addr=0x54724 size=0xf74
+  .eh_frame            addr=0x55698 size=0x66f8
+  .init_array          addr=0x5cc28 size=0x8
+  .fini_array          addr=0x5cc30 size=0x8
+  .dynamic             addr=0x5cc38 size=0x1c0
+  .got                 addr=0x5cdf8 size=0x1f0
+  .got.plt             addr=0x5cfe8 size=0x4a0
+  .data                addr=0x5d4a0 size=0x3268
+  .bss                 addr=0x60720 size=0xe78
+  .comment             addr=0x0 size=0x2d
+  .shstrtab            addr=0x0 size=0xfd
+
+relocations with addend in .text: 223
+
+lea rdi,[rip+impl] groups by following call target (top 6):
+GROUP callee=0x18d80 count=8
+  lea_site 0x11609 -> impl_candidate 0xac50
+  lea_site 0x1168e -> impl_candidate 0x9210
+  lea_site 0x11713 -> impl_candidate 0x9c40
+  lea_site 0x11944 -> impl_candidate 0x103b0
+  lea_site 0x119b1 -> impl_candidate 0xb510
+  lea_site 0x11a1e -> impl_candidate 0x13e80
+  lea_site 0x11a8b -> impl_candidate 0xf430
+  lea_site 0x11af8 -> impl_candidate 0xc9d0
+GROUP callee=0x80b0 count=6
+  lea_site 0x27cf8 -> impl_candidate 0x2d120
+  lea_site 0x27d33 -> impl_candidate 0x2fa50
+  lea_site 0x27d59 -> impl_candidate 0x2fc00
+  lea_site 0x27d83 -> impl_candidate 0x2fdd0
+  lea_site 0x27dad -> impl_candidate 0x155e0
+  lea_site 0x27dd7 -> impl_candidate 0x2fde0
+GROUP callee=0x7be0 count=5
+  lea_site 0x13c0e -> impl_candidate 0x25580
+  lea_site 0x13cb1 -> impl_candidate 0x25580
+  lea_site 0x13cf5 -> impl_candidate 0x25580
+  lea_site 0x255c3 -> impl_candidate 0x25580
+  lea_site 0x30852 -> impl_candidate 0x25580
+GROUP callee=0x7d30 count=1
+  lea_site 0x43dea -> impl_candidate 0x44730

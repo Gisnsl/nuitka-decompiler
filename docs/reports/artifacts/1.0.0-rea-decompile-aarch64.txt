@@ -1,0 +1,1316 @@
+$ TMPDIR=/tmp/rea-tmp-1.0.0 timeout 600 rea decompile --provider ghidra docs/reports/artifacts/1.0.0-arch-aarch64.elf greet_arabic
+error: Analysis failed
+code: cleanup_incomplete
+category: execution_failure
+message: "The ghidra provider could not complete ghidra:java, and REA did not classify the failure. Any reason the provider reported is in details.diagnostics."
+retryable: false
+remediation:
+  action: Provider cleanup could not be fully confirmed. Review the reported local resources before opening another target.
+details:
+  provider_id: ghidra
+  operation: binary_session
+  diagnostics:
+    readiness_errors[1]:
+      - provider_id: ghidra
+        error:
+          code: cleanup_incomplete
+          category: execution_failure
+          message: "The ghidra provider could not complete ghidra:java, and REA did not classify the failure. Any reason the provider reported is in details.diagnostics."
+          retryable: false
+          remediation:
+            action: Provider cleanup could not be fully confirmed. Review the reported local resources before opening another target.
+          details:
+            provider_id: ghidra
+            operation: binary_session
+            diagnostics:
+              primary_error:
+                code: execution_failure
+                category: execution_failure
+                message: "The ghidra provider could not complete ghidra:java, and REA did not classify the failure. Any reason the provider reported is in details.diagnostics."
+                retryable: false
+                remediation:
+                  action: "Review the reported details. If the ghidra installation or configuration may be at fault, run `rea doctor --provider ghidra` and apply its fixes. Repeating the unchanged request is not expected to succeed."
+                details:
+                  provider_id: ghidra
+                  operation: "ghidra:java"
+                  diagnostics:
+                    java_observation:
+                      version: 25.0.5.1
+                      major: 25
+                      home: /home/hatch/workspace/tools/jdk25
+                      vmName: OpenJDK 64-Bit Server VM
+                      osArch: amd64
+                      osName: Linux
+                      bits: 64
+                      runtime: jdk
+                    stage: cleanup
+              cleanup_error:
+                code: cleanup_incomplete
+                category: execution_failure
+                message: Provider cleanup could not be fully confirmed. Review the reported local resources before opening another target.
+                retryable: false
+                remediation:
+                  action: Provider cleanup could not be fully confirmed. Review the reported local resources before opening another target.
+                details:
+                  provider_id: ghidra
+                  operation: "ghidra:java"
+                  cleanup: incomplete
+                  resources[3]: fcedb5c9-ceea-479b-a6fd-444437577e9e,"pid:21657","process-group:21657"
+                  diagnostics:
+                    reason: "process ownership token could not be read for 2 live process(es): environment_errno_EACCES=2; live candidates 21654=environment_errno_EACCES (name \"python3\", ppid 1642, pgid 21654, identity linux-starttime:640537), 21678=environment_errno_EACCES (name \"bash\", ppid 1642, pgid 21678, identity linux-starttime:640728)"
+                    process_cleanup:
+                      cleaned: false
+                      reason: "process ownership token could not be read for 2 live process(es): environment_errno_EACCES=2; live candidates 21654=environment_errno_EACCES (name \"python3\", ppid 1642, pgid 21654, identity linux-starttime:640537), 21678=environment_errno_EACCES (name \"bash\", ppid 1642, pgid 21678, identity linux-starttime:640728)"
+                      failures[2]{pid,reason,diagnostic,identityAfter{state,identity,name,effectiveUid,lifecycle{state,lifecycle},relation{state,parentPid,processGroupId}}}:
+                        21654,environment-unreadable,"EACCES: permission denied, open '/proc/21654/environ'",readable,"linux-starttime:640537",python3,0,observed,non-zombie,observed,1642,21654
+                        21678,environment-unreadable,"EACCES: permission denied, open '/proc/21678/environ'",readable,"linux-starttime:640728",bash,0,observed,non-zombie,observed,1642,21678
+                  execution_failure: execution_failure
+            cleanup: incomplete
+            resources[3]: fcedb5c9-ceea-479b-a6fd-444437577e9e,"pid:21657","process-group:21657"
+            cleanup_reason: Provider cleanup could not be fully confirmed. Review the reported local resources before opening another target.
+            execution_failure: execution_failure
+            captured_output:
+              stdout: ""
+              stderr: "NOTE: Picked up JDK_JAVA_OPTIONS: \nPicked up JAVA_TOOL_OPTIONS: \nPicked up _JAVA_OPTIONS: \nProperty settings:\n    file.encoding = UTF-8\n    file.separator = /\n    java.class.path = \n    java.class.version = 69.0\n    java.home = /home/hatch/workspace/tools/jdk25\n    java.io.tmpdir = /tmp\n    java.library.path = /usr/java/packages/lib\n        /usr/lib64\n        /lib64\n        /lib\n        /usr/lib\n    java.runtime.name = OpenJDK Runtime Environment\n    java.runtime.version = 25.0.5.1+2-LTS\n    java.specification.name = Java Platform API Specification\n    java.specification.vendor = Oracle Corporation\n    java.specification.version = 25\n    java.vendor = Eclipse Adoptium\n    java.vendor.url = https://adoptium.net/\n    java.vendor.url.bug = https://github.com/adoptium/adoptium-support/issues\n    java.vendor.version = Temurin-25.0.5.1+2\n    java.version = 25.0.5.1\n    java.version.date = 2026-11-17\n    java.vm.compressedOopsMode = 32-bit\n    java.vm.info = mixed mode, sharing\n    java.vm.name = OpenJDK 64-Bit Server VM\n    java.vm.specification.name = Java Virtual Machine Specification\n    java.vm.specification.vendor = Oracle Corporation\n    java.vm.specification.version = 25\n    java.vm.vendor = Eclipse Adoptium\n    java.vm.version = 25.0.5.1+2-LTS\n    jdk.debug = release\n    line.separator = \\n \n    native.encoding = ANSI_X3.4-1968\n    os.arch = amd64\n    os.name = Linux\n    os.version = 7.0.0-58-generic\n    path.separator = :\n    stderr.encoding = UTF-8\n    stdin.encoding = ANSI_X3.4-1968\n    stdout.encoding = UTF-8\n    sun.arch.data.model = 64\n    sun.boot.library.path = /home/hatch/workspace/tools/jdk25/lib\n    sun.cpu.endian = little\n    sun.io.unicode.encoding = UnicodeLittle\n    sun.java.launcher = SUN_STANDARD\n    sun.jnu.encoding = ANSI_X3.4-1968\n    sun.management.compiler = HotSpot 64-Bit Tiered Compilers\n    sun.stderr.encoding = UTF-8\n    sun.stdout.encoding = UTF-8\n    user.country = US\n    user.dir = /home/hatch/workspace/nuitka-decompiler\n    user.home = /root\n    user.language = en\n    user.name = root\n\nopenjdk version \"25.0.5.1\" 2026-11-17 LTS\nOpenJDK Runtime Environment Temurin-25.0.5.1+2 (build 25.0.5.1+2-LTS)\nOpenJDK 64-Bit Server VM Temurin-25.0.5.1+2 (build 25.0.5.1+2-LTS, mixed mode, sharing)\n"
+              truncated: false
+              stdout_bytes: 0
+              stderr_bytes: 2253
+              exit_code: 0
+              signal: null
+    readiness_candidates[3]:
+      - provider:
+          id: hopper
+          name: Hopper Disassembler
+          version: null
+        availability:
+          status: unavailable
+          code: executable_missing
+          reason: "Hopper launcher is missing or not executable: /opt/hopper/bin/Hopper"
+          remediation: "Run rea setup to install Hopper, or set HOPPER_LAUNCHER_PATH to an executable Hopper launcher in the environment that starts REA, then restart REA."
+          diagnostics:
+            launcher_path: /opt/hopper/bin/Hopper
+            platform: linux
+        targetSupport:
+          status: supported
+          code: null
+          reason: null
+          diagnostics:
+            target_kind: executable
+            target_format: elf
+            architecture: arm64
+        selected: false
+        capabilities[37]:
+          - provider:
+              id: hopper
+              name: Hopper Disassembler
+              version: null
+            operation: address_name
+            cachePolicy: live
+            available: true
+            reason: null
+            effects:
+              mutatesArtifact: false
+              launchesProcess: true
+              mayShowUi: true
+              mayAccessNetwork: false
+              mayWriteFilesystem: false
+              changesPermissions: false
+              requiresRoot: false
+            limitations[1]: Results depend on Hopper's completed static analysis.
+          - provider:
+              id: hopper
+              name: Hopper Disassembler
+              version: null
+            operation: comment
+            cachePolicy: live
+            available: true
+            reason: null
+            effects:
+              mutatesArtifact: false
+              launchesProcess: true
+              mayShowUi: true
+              mayAccessNetwork: false
+              mayWriteFilesystem: false
+              changesPermissions: false
+              requiresRoot: false
+            limitations[1]: Results depend on Hopper's completed static analysis.
+          - provider:
+              id: hopper
+              name: Hopper Disassembler
+              version: null
+            operation: current_address
+            cachePolicy: live
+            available: true
+            reason: null
+            effects:
+              mutatesArtifact: false
+              launchesProcess: true
+              mayShowUi: true
+              mayAccessNetwork: false
+              mayWriteFilesystem: false
+              changesPermissions: false
+              requiresRoot: false
+            limitations[1]: Results depend on Hopper's completed static analysis.
+          - provider:
+              id: hopper
+              name: Hopper Disassembler
+              version: null
+            operation: current_procedure
+            cachePolicy: live
+            available: true
+            reason: null
+            effects:
+              mutatesArtifact: false
+              launchesProcess: true
+              mayShowUi: true
+              mayAccessNetwork: false
+              mayWriteFilesystem: false
+              changesPermissions: false
+              requiresRoot: false
+            limitations[1]: Results depend on Hopper's completed static analysis.
+          - provider:
+              id: hopper
+              name: Hopper Disassembler
+              version: null
+            operation: current_document
+            cachePolicy: live
+            available: true
+            reason: null
+            effects:
+              mutatesArtifact: false
+              launchesProcess: true
+              mayShowUi: true
+              mayAccessNetwork: false
+              mayWriteFilesystem: false
+              changesPermissions: false
+              requiresRoot: false
+            limitations[1]: Results depend on Hopper's completed static analysis.
+          - provider:
+              id: hopper
+              name: Hopper Disassembler
+              version: null
+            operation: goto_address
+            cachePolicy: live
+            available: true
+            reason: null
+            effects:
+              mutatesArtifact: false
+              launchesProcess: true
+              mayShowUi: true
+              mayAccessNetwork: false
+              mayWriteFilesystem: false
+              changesPermissions: false
+              requiresRoot: false
+            limitations[1]: Results depend on Hopper's completed static analysis.
+          - provider:
+              id: hopper
+              name: Hopper Disassembler
+              version: null
+            operation: inline_comment
+            cachePolicy: live
+            available: true
+            reason: null
+            effects:
+              mutatesArtifact: false
+              launchesProcess: true
+              mayShowUi: true
+              mayAccessNetwork: false
+              mayWriteFilesystem: false
+              changesPermissions: false
+              requiresRoot: false
+            limitations[1]: Results depend on Hopper's completed static analysis.
+          - provider:
+              id: hopper
+              name: Hopper Disassembler
+              version: null
+            operation: list_bookmarks
+            cachePolicy: live
+            available: true
+            reason: null
+            effects:
+              mutatesArtifact: false
+              launchesProcess: true
+              mayShowUi: true
+              mayAccessNetwork: false
+              mayWriteFilesystem: false
+              changesPermissions: false
+              requiresRoot: false
+            limitations[1]: Results depend on Hopper's completed static analysis.
+          - provider:
+              id: hopper
+              name: Hopper Disassembler
+              version: null
+            operation: list_documents
+            cachePolicy: live
+            available: true
+            reason: null
+            effects:
+              mutatesArtifact: false
+              launchesProcess: true
+              mayShowUi: true
+              mayAccessNetwork: false
+              mayWriteFilesystem: false
+              changesPermissions: false
+              requiresRoot: false
+            limitations[1]: Results depend on Hopper's completed static analysis.
+          - provider:
+              id: hopper
+              name: Hopper Disassembler
+              version: null
+            operation: list_names
+            cachePolicy: live
+            available: true
+            reason: null
+            effects:
+              mutatesArtifact: false
+              launchesProcess: true
+              mayShowUi: true
+              mayAccessNetwork: false
+              mayWriteFilesystem: false
+              changesPermissions: false
+              requiresRoot: false
+            limitations[1]: Results depend on Hopper's completed static analysis.
+          - provider:
+              id: hopper
+              name: Hopper Disassembler
+              version: null
+            operation: list_procedures
+            cachePolicy: live
+            available: true
+            reason: null
+            effects:
+              mutatesArtifact: false
+              launchesProcess: true
+              mayShowUi: true
+              mayAccessNetwork: false
+              mayWriteFilesystem: false
+              changesPermissions: false
+              requiresRoot: false
+            limitations[1]: Results depend on Hopper's completed static analysis.
+          - provider:
+              id: hopper
+              name: Hopper Disassembler
+              version: null
+            operation: list_segments
+            cachePolicy: live
+            available: true
+            reason: null
+            effects:
+              mutatesArtifact: false
+              launchesProcess: true
+              mayShowUi: true
+              mayAccessNetwork: false
+              mayWriteFilesystem: false
+              changesPermissions: false
+              requiresRoot: false
+            limitations[1]: Results depend on Hopper's completed static analysis.
+          - provider:
+              id: hopper
+              name: Hopper Disassembler
+              version: null
+            operation: list_strings
+            cachePolicy: live
+            available: true
+            reason: null
+            effects:
+              mutatesArtifact: false
+              launchesProcess: true
+              mayShowUi: true
+              mayAccessNetwork: false
+              mayWriteFilesystem: false
+              changesPermissions: false
+              requiresRoot: false
+            limitations[4]: Results depend on Hopper's completed static analysis.,String values cover native typed objects. Hopper may split long literals into adjacent unterminated fragments; string searches match each object independently.,Undecodable typed objects retain native display text with an explicit decoding unknown; these values do not establish decoded source literals.,Reported string encodings are inferred from typed bytes and native display; the original source's intended encoding is unknown.
+          - provider:
+              id: hopper
+              name: Hopper Disassembler
+              version: null
+            operation: next_address
+            cachePolicy: live
+            available: true
+            reason: null
+            effects:
+              mutatesArtifact: false
+              launchesProcess: true
+              mayShowUi: true
+              mayAccessNetwork: false
+              mayWriteFilesystem: false
+              changesPermissions: false
+              requiresRoot: false
+            limitations[1]: Results depend on Hopper's completed static analysis.
+          - provider:
+              id: hopper
+              name: Hopper Disassembler
+              version: null
+            operation: prev_address
+            cachePolicy: live
+            available: true
+            reason: null
+            effects:
+              mutatesArtifact: false
+              launchesProcess: true
+              mayShowUi: true
+              mayAccessNetwork: false
+              mayWriteFilesystem: false
+              changesPermissions: false
+              requiresRoot: false
+            limitations[1]: Results depend on Hopper's completed static analysis.
+          - provider:
+              id: hopper
+              name: Hopper Disassembler
+              version: null
+            operation: procedure_address
+            cachePolicy: live
+            available: true
+            reason: null
+            effects:
+              mutatesArtifact: false
+              launchesProcess: true
+              mayShowUi: true
+              mayAccessNetwork: false
+              mayWriteFilesystem: false
+              changesPermissions: false
+              requiresRoot: false
+            limitations[1]: Results depend on Hopper's completed static analysis.
+          - provider:
+              id: hopper
+              name: Hopper Disassembler
+              version: null
+            operation: procedure_assembly
+            cachePolicy: live
+            available: true
+            reason: null
+            effects:
+              mutatesArtifact: false
+              launchesProcess: true
+              mayShowUi: true
+              mayAccessNetwork: false
+              mayWriteFilesystem: false
+              changesPermissions: false
+              requiresRoot: false
+            limitations[1]: Results depend on Hopper's completed static analysis.
+          - provider:
+              id: hopper
+              name: Hopper Disassembler
+              version: null
+            operation: procedure_callees
+            cachePolicy: live
+            available: true
+            reason: null
+            effects:
+              mutatesArtifact: false
+              launchesProcess: true
+              mayShowUi: true
+              mayAccessNetwork: false
+              mayWriteFilesystem: false
+              changesPermissions: false
+              requiresRoot: false
+            limitations[1]: Results depend on Hopper's completed static analysis.
+          - provider:
+              id: hopper
+              name: Hopper Disassembler
+              version: null
+            operation: procedure_callers
+            cachePolicy: live
+            available: true
+            reason: null
+            effects:
+              mutatesArtifact: false
+              launchesProcess: true
+              mayShowUi: true
+              mayAccessNetwork: false
+              mayWriteFilesystem: false
+              changesPermissions: false
+              requiresRoot: false
+            limitations[1]: Results depend on Hopper's completed static analysis.
+          - provider:
+              id: hopper
+              name: Hopper Disassembler
+              version: null
+            operation: procedure_info
+            cachePolicy: live
+            available: true
+            reason: null
+            effects:
+              mutatesArtifact: false
+              launchesProcess: true
+              mayShowUi: true
+              mayAccessNetwork: false
+              mayWriteFilesystem: false
+              changesPermissions: false
+              requiresRoot: false
+            limitations[1]: Results depend on Hopper's completed static analysis.
+          - provider:
+              id: hopper
+              name: Hopper Disassembler
+              version: null
+            operation: read_function_instructions
+            cachePolicy: live
+            available: true
+            reason: null
+            effects:
+              mutatesArtifact: false
+              launchesProcess: true
+              mayShowUi: true
+              mayAccessNetwork: false
+              mayWriteFilesystem: false
+              changesPermissions: false
+              requiresRoot: false
+            limitations[1]: Results depend on Hopper's completed static analysis.
+          - provider:
+              id: hopper
+              name: Hopper Disassembler
+              version: null
+            operation: read_bytes
+            cachePolicy: live
+            available: true
+            reason: null
+            effects:
+              mutatesArtifact: false
+              launchesProcess: true
+              mayShowUi: true
+              mayAccessNetwork: false
+              mayWriteFilesystem: false
+              changesPermissions: false
+              requiresRoot: false
+            limitations[1]: Results depend on Hopper's completed static analysis.
+          - provider:
+              id: hopper
+              name: Hopper Disassembler
+              version: null
+            operation: address_to_file_offset
+            cachePolicy: live
+            available: true
+            reason: null
+            effects:
+              mutatesArtifact: false
+              launchesProcess: true
+              mayShowUi: true
+              mayAccessNetwork: false
+              mayWriteFilesystem: false
+              changesPermissions: false
+              requiresRoot: false
+            limitations[2]: Results depend on Hopper's completed static analysis.,"Original-file coordinates require source bytes matching the selected executable digest. A changed, unavailable, or database-only source retains native mapping facts in partial error evidence."
+          - provider:
+              id: hopper
+              name: Hopper Disassembler
+              version: null
+            operation: procedure_references
+            cachePolicy: live
+            available: true
+            reason: null
+            effects:
+              mutatesArtifact: false
+              launchesProcess: true
+              mayShowUi: true
+              mayAccessNetwork: false
+              mayWriteFilesystem: false
+              changesPermissions: false
+              requiresRoot: false
+            limitations[1]: Results depend on Hopper's completed static analysis.
+          - provider:
+              id: hopper
+              name: Hopper Disassembler
+              version: null
+            operation: procedure_pseudo_code
+            cachePolicy: live
+            available: true
+            reason: null
+            effects:
+              mutatesArtifact: false
+              launchesProcess: true
+              mayShowUi: true
+              mayAccessNetwork: false
+              mayWriteFilesystem: false
+              changesPermissions: false
+              requiresRoot: false
+            limitations[1]: Results depend on Hopper's completed static analysis.
+          - provider:
+              id: hopper
+              name: Hopper Disassembler
+              version: null
+            operation: resolve_containing_procedure
+            cachePolicy: live
+            available: true
+            reason: null
+            effects:
+              mutatesArtifact: false
+              launchesProcess: true
+              mayShowUi: true
+              mayAccessNetwork: false
+              mayWriteFilesystem: false
+              changesPermissions: false
+              requiresRoot: false
+            limitations[1]: Results depend on Hopper's completed static analysis.
+          - provider:
+              id: hopper
+              name: Hopper Disassembler
+              version: null
+            operation: search_procedures
+            cachePolicy: live
+            available: true
+            reason: null
+            effects:
+              mutatesArtifact: false
+              launchesProcess: true
+              mayShowUi: true
+              mayAccessNetwork: false
+              mayWriteFilesystem: false
+              changesPermissions: false
+              requiresRoot: false
+            limitations[2]: Results depend on Hopper's completed static analysis.,Regex mode uses ECMAScript Unicode semantics in a cancellable worker with a 5000 ms matching deadline (source default) and an effective 128 MiB old-generation heap from its 128 MiB worker heap request (source default). inspect_analysis_settings and update_analysis_settings read and change regex.matching_deadline_ms and regex.worker_heap_request_mib; REA_REGEX_MATCHING_DEADLINE_MS and REA_REGEX_WORKER_HEAP_REQUEST_MIB seed them at launch. Deadline and heap errors report the bounds and recovery. Matching failure leaves the service available. Literal mode retains native casefold semantics.
+          - provider:
+              id: hopper
+              name: Hopper Disassembler
+              version: null
+            operation: search_strings
+            cachePolicy: live
+            available: true
+            reason: null
+            effects:
+              mutatesArtifact: false
+              launchesProcess: true
+              mayShowUi: true
+              mayAccessNetwork: false
+              mayWriteFilesystem: false
+              changesPermissions: false
+              requiresRoot: false
+            limitations[5]: Results depend on Hopper's completed static analysis.,Regex mode uses ECMAScript Unicode semantics in a cancellable worker with a 5000 ms matching deadline (source default) and an effective 128 MiB old-generation heap from its 128 MiB worker heap request (source default). inspect_analysis_settings and update_analysis_settings read and change regex.matching_deadline_ms and regex.worker_heap_request_mib; REA_REGEX_MATCHING_DEADLINE_MS and REA_REGEX_WORKER_HEAP_REQUEST_MIB seed them at launch. Deadline and heap errors report the bounds and recovery. Matching failure leaves the service available. Literal mode retains native casefold semantics.,String values cover native typed objects. Hopper may split long literals into adjacent unterminated fragments; string searches match each object independently.,Undecodable typed objects retain native display text with an explicit decoding unknown; these values do not establish decoded source literals.,Reported string encodings are inferred from typed bytes and native display; the original source's intended encoding is unknown.
+          - provider:
+              id: hopper
+              name: Hopper Disassembler
+              version: null
+            operation: set_address_name
+            cachePolicy: live
+            available: true
+            reason: null
+            effects:
+              mutatesArtifact: true
+              launchesProcess: true
+              mayShowUi: true
+              mayAccessNetwork: false
+              mayWriteFilesystem: true
+              changesPermissions: false
+              requiresRoot: false
+            limitations[1]: Results depend on Hopper's completed static analysis.
+          - provider:
+              id: hopper
+              name: Hopper Disassembler
+              version: null
+            operation: set_addresses_names
+            cachePolicy: live
+            available: true
+            reason: null
+            effects:
+              mutatesArtifact: true
+              launchesProcess: true
+              mayShowUi: true
+              mayAccessNetwork: false
+              mayWriteFilesystem: true
+              changesPermissions: false
+              requiresRoot: false
+            limitations[1]: Results depend on Hopper's completed static analysis.
+          - provider:
+              id: hopper
+              name: Hopper Disassembler
+              version: null
+            operation: set_bookmark
+            cachePolicy: live
+            available: true
+            reason: null
+            effects:
+              mutatesArtifact: true
+              launchesProcess: true
+              mayShowUi: true
+              mayAccessNetwork: false
+              mayWriteFilesystem: true
+              changesPermissions: false
+              requiresRoot: false
+            limitations[1]: Results depend on Hopper's completed static analysis.
+          - provider:
+              id: hopper
+              name: Hopper Disassembler
+              version: null
+            operation: set_comment
+            cachePolicy: live
+            available: true
+            reason: null
+            effects:
+              mutatesArtifact: true
+              launchesProcess: true
+              mayShowUi: true
+              mayAccessNetwork: false
+              mayWriteFilesystem: true
+              changesPermissions: false
+              requiresRoot: false
+            limitations[1]: Results depend on Hopper's completed static analysis.
+          - provider:
+              id: hopper
+              name: Hopper Disassembler
+              version: null
+            operation: set_inline_comment
+            cachePolicy: live
+            available: true
+            reason: null
+            effects:
+              mutatesArtifact: true
+              launchesProcess: true
+              mayShowUi: true
+              mayAccessNetwork: false
+              mayWriteFilesystem: true
+              changesPermissions: false
+              requiresRoot: false
+            limitations[1]: Results depend on Hopper's completed static analysis.
+          - provider:
+              id: hopper
+              name: Hopper Disassembler
+              version: null
+            operation: unset_bookmark
+            cachePolicy: live
+            available: true
+            reason: null
+            effects:
+              mutatesArtifact: true
+              launchesProcess: true
+              mayShowUi: true
+              mayAccessNetwork: false
+              mayWriteFilesystem: true
+              changesPermissions: false
+              requiresRoot: false
+            limitations[1]: Results depend on Hopper's completed static analysis.
+          - provider:
+              id: hopper
+              name: Hopper Disassembler
+              version: null
+            operation: xrefs
+            cachePolicy: live
+            available: true
+            reason: null
+            effects:
+              mutatesArtifact: false
+              launchesProcess: true
+              mayShowUi: true
+              mayAccessNetwork: false
+              mayWriteFilesystem: false
+              changesPermissions: false
+              requiresRoot: false
+            limitations[1]: Results depend on Hopper's completed static analysis.
+          - provider:
+              id: hopper
+              name: Hopper Disassembler
+              version: null
+            operation: analyze_function
+            cachePolicy: live
+            available: true
+            reason: null
+            effects:
+              mutatesArtifact: false
+              launchesProcess: true
+              mayShowUi: true
+              mayAccessNetwork: false
+              mayWriteFilesystem: false
+              changesPermissions: false
+              requiresRoot: false
+            limitations[4]: Results depend on Hopper's completed static analysis.,String values cover native typed objects. Hopper may split long literals into adjacent unterminated fragments; string searches match each object independently.,Undecodable typed objects retain native display text with an explicit decoding unknown; these values do not establish decoded source literals.,Reported string encodings are inferred from typed bytes and native display; the original source's intended encoding is unknown.
+          - provider:
+              id: hopper
+              name: Hopper Disassembler
+              version: null
+            operation: search_bytes
+            cachePolicy: live
+            available: false
+            reason: Masked byte search has not been verified for Hopper.
+            effects:
+              mutatesArtifact: false
+              launchesProcess: true
+              mayShowUi: true
+              mayAccessNetwork: false
+              mayWriteFilesystem: false
+              changesPermissions: false
+              requiresRoot: false
+            limitations[1]: Results depend on Hopper's completed static analysis.
+        selectionSource: null
+        rejections[1]{providerId,origin,code,reason,remediation,diagnostics{launcher_path,platform}}:
+          hopper,availability,executable_missing,"Hopper launcher is missing or not executable: /opt/hopper/bin/Hopper","Run rea setup to install Hopper, or set HOPPER_LAUNCHER_PATH to an executable Hopper launcher in the environment that starts REA, then restart REA.",/opt/hopper/bin/Hopper,linux
+      - provider:
+          id: ida
+          name: IDA MCP adapter
+          version: "1"
+        availability:
+          status: unavailable
+          code: not_configured
+          reason: "REA configuration is invalid: Set REA_IDA_MCP_CONFIG to an upstream IDA MCP JSON registration; see docs/providers/ida-provider.md."
+          remediation: "Correct REA_IDA_MCP_CONFIG in the environment that starts REA (your shell or the MCP client's registration), then rerun."
+          diagnostics:
+            configured: false
+            registration_path: null
+            live_connection_probed: false
+            configuration_details:
+              settings[1]{setting,constraint}:
+                REA_IDA_MCP_CONFIG,Set REA_IDA_MCP_CONFIG to an upstream IDA MCP JSON registration; see docs/providers/ida-provider.md.
+        targetSupport:
+          status: supported
+          code: null
+          reason: null
+          diagnostics:
+            target_kind: executable
+            target_format: elf
+        selected: false
+        capabilities[14]:
+          - provider:
+              id: ida
+              name: IDA MCP adapter
+              version: "1"
+            operation: list_procedures
+            cachePolicy: live
+            effects:
+              mutatesArtifact: false
+              launchesProcess: true
+              mayShowUi: false
+              mayAccessNetwork: true
+              mayWriteFilesystem: true
+              changesPermissions: false
+              requiresRoot: false
+            limitations[6]: Provider version identifies the REA IDA adapter. IDA engine and upstream distribution versions are unknown unless separately observed; MCP serverInfo is reported independently.,"Results describe the current IDA analysis database. Input identity does not prove an unmodified database; patches, annotations, analysis completeness, and database revision remain unknown.",Live results are never replayed from analysis snapshots. Target checks before and after a request do not provide an atomic lock against external GUI changes.,Caller cancellation drains the in-flight MCP request before cleanup; it does not prove that IDA engine work was interrupted.,"Headless workers are released through the upstream database lifecycle. Abrupt termination of REA, its proxy, or the supervisor cannot prove worker cleanup; inspect upstream inventory after an interrupted process.","Complete function body ranges, typed references, unresolved indirect calls, referenced data, and basic blocks are unavailable in this adapter. Empty unsupported dossier facets are unknown, not observed absence."
+            available: false
+            reason: "REA configuration is invalid: Set REA_IDA_MCP_CONFIG to an upstream IDA MCP JSON registration; see docs/providers/ida-provider.md."
+            availabilityCode: not_configured
+            remediation: "Correct REA_IDA_MCP_CONFIG in the environment that starts REA (your shell or the MCP client's registration), then rerun."
+          - provider:
+              id: ida
+              name: IDA MCP adapter
+              version: "1"
+            operation: search_procedures
+            cachePolicy: live
+            effects:
+              mutatesArtifact: false
+              launchesProcess: true
+              mayShowUi: false
+              mayAccessNetwork: true
+              mayWriteFilesystem: true
+              changesPermissions: false
+              requiresRoot: false
+            limitations[7]: Provider version identifies the REA IDA adapter. IDA engine and upstream distribution versions are unknown unless separately observed; MCP serverInfo is reported independently.,"Results describe the current IDA analysis database. Input identity does not prove an unmodified database; patches, annotations, analysis completeness, and database revision remain unknown.",Live results are never replayed from analysis snapshots. Target checks before and after a request do not provide an atomic lock against external GUI changes.,Caller cancellation drains the in-flight MCP request before cleanup; it does not prove that IDA engine work was interrupted.,"Headless workers are released through the upstream database lifecycle. Abrupt termination of REA, its proxy, or the supervisor cannot prove worker cleanup; inspect upstream inventory after an interrupted process.","Complete function body ranges, typed references, unresolved indirect calls, referenced data, and basic blocks are unavailable in this adapter. Empty unsupported dossier facets are unknown, not observed absence.",Regex mode uses ECMAScript Unicode semantics in a cancellable worker with a 5000 ms matching deadline (source default) and an effective 128 MiB old-generation heap from its 128 MiB worker heap request (source default). inspect_analysis_settings and update_analysis_settings read and change regex.matching_deadline_ms and regex.worker_heap_request_mib; REA_REGEX_MATCHING_DEADLINE_MS and REA_REGEX_WORKER_HEAP_REQUEST_MIB seed them at launch. Deadline and heap errors report the bounds and recovery. Matching failure leaves the service available.
+            available: false
+            reason: "REA configuration is invalid: Set REA_IDA_MCP_CONFIG to an upstream IDA MCP JSON registration; see docs/providers/ida-provider.md."
+            availabilityCode: not_configured
+            remediation: "Correct REA_IDA_MCP_CONFIG in the environment that starts REA (your shell or the MCP client's registration), then rerun."
+          - provider:
+              id: ida
+              name: IDA MCP adapter
+              version: "1"
+            operation: list_strings
+            cachePolicy: live
+            effects:
+              mutatesArtifact: false
+              launchesProcess: true
+              mayShowUi: false
+              mayAccessNetwork: true
+              mayWriteFilesystem: true
+              changesPermissions: false
+              requiresRoot: false
+            limitations[7]: Provider version identifies the REA IDA adapter. IDA engine and upstream distribution versions are unknown unless separately observed; MCP serverInfo is reported independently.,"Results describe the current IDA analysis database. Input identity does not prove an unmodified database; patches, annotations, analysis completeness, and database revision remain unknown.",Live results are never replayed from analysis snapshots. Target checks before and after a request do not provide an atomic lock against external GUI changes.,Caller cancellation drains the in-flight MCP request before cleanup; it does not prove that IDA engine work was interrupted.,"Headless workers are released through the upstream database lifecycle. Abrupt termination of REA, its proxy, or the supervisor cannot prove worker cleanup; inspect upstream inventory after an interrupted process.","Complete function body ranges, typed references, unresolved indirect calls, referenced data, and basic blocks are unavailable in this adapter. Empty unsupported dossier facets are unknown, not observed absence.",Native string observations use upstream C-string rendering; other string representations remain unknown.
+            available: false
+            reason: "REA configuration is invalid: Set REA_IDA_MCP_CONFIG to an upstream IDA MCP JSON registration; see docs/providers/ida-provider.md."
+            availabilityCode: not_configured
+            remediation: "Correct REA_IDA_MCP_CONFIG in the environment that starts REA (your shell or the MCP client's registration), then rerun."
+          - provider:
+              id: ida
+              name: IDA MCP adapter
+              version: "1"
+            operation: search_strings
+            cachePolicy: live
+            effects:
+              mutatesArtifact: false
+              launchesProcess: true
+              mayShowUi: false
+              mayAccessNetwork: true
+              mayWriteFilesystem: true
+              changesPermissions: false
+              requiresRoot: false
+            limitations[8]: Provider version identifies the REA IDA adapter. IDA engine and upstream distribution versions are unknown unless separately observed; MCP serverInfo is reported independently.,"Results describe the current IDA analysis database. Input identity does not prove an unmodified database; patches, annotations, analysis completeness, and database revision remain unknown.",Live results are never replayed from analysis snapshots. Target checks before and after a request do not provide an atomic lock against external GUI changes.,Caller cancellation drains the in-flight MCP request before cleanup; it does not prove that IDA engine work was interrupted.,"Headless workers are released through the upstream database lifecycle. Abrupt termination of REA, its proxy, or the supervisor cannot prove worker cleanup; inspect upstream inventory after an interrupted process.","Complete function body ranges, typed references, unresolved indirect calls, referenced data, and basic blocks are unavailable in this adapter. Empty unsupported dossier facets are unknown, not observed absence.",Native string observations use upstream C-string rendering; other string representations remain unknown.,Regex mode uses ECMAScript Unicode semantics in a cancellable worker with a 5000 ms matching deadline (source default) and an effective 128 MiB old-generation heap from its 128 MiB worker heap request (source default). inspect_analysis_settings and update_analysis_settings read and change regex.matching_deadline_ms and regex.worker_heap_request_mib; REA_REGEX_MATCHING_DEADLINE_MS and REA_REGEX_WORKER_HEAP_REQUEST_MIB seed them at launch. Deadline and heap errors report the bounds and recovery. Matching failure leaves the service available.
+            available: false
+            reason: "REA configuration is invalid: Set REA_IDA_MCP_CONFIG to an upstream IDA MCP JSON registration; see docs/providers/ida-provider.md."
+            availabilityCode: not_configured
+            remediation: "Correct REA_IDA_MCP_CONFIG in the environment that starts REA (your shell or the MCP client's registration), then rerun."
+          - provider:
+              id: ida
+              name: IDA MCP adapter
+              version: "1"
+            operation: procedure_address
+            cachePolicy: live
+            effects:
+              mutatesArtifact: false
+              launchesProcess: true
+              mayShowUi: false
+              mayAccessNetwork: true
+              mayWriteFilesystem: true
+              changesPermissions: false
+              requiresRoot: false
+            limitations[6]: Provider version identifies the REA IDA adapter. IDA engine and upstream distribution versions are unknown unless separately observed; MCP serverInfo is reported independently.,"Results describe the current IDA analysis database. Input identity does not prove an unmodified database; patches, annotations, analysis completeness, and database revision remain unknown.",Live results are never replayed from analysis snapshots. Target checks before and after a request do not provide an atomic lock against external GUI changes.,Caller cancellation drains the in-flight MCP request before cleanup; it does not prove that IDA engine work was interrupted.,"Headless workers are released through the upstream database lifecycle. Abrupt termination of REA, its proxy, or the supervisor cannot prove worker cleanup; inspect upstream inventory after an interrupted process.","Complete function body ranges, typed references, unresolved indirect calls, referenced data, and basic blocks are unavailable in this adapter. Empty unsupported dossier facets are unknown, not observed absence."
+            available: false
+            reason: "REA configuration is invalid: Set REA_IDA_MCP_CONFIG to an upstream IDA MCP JSON registration; see docs/providers/ida-provider.md."
+            availabilityCode: not_configured
+            remediation: "Correct REA_IDA_MCP_CONFIG in the environment that starts REA (your shell or the MCP client's registration), then rerun."
+          - provider:
+              id: ida
+              name: IDA MCP adapter
+              version: "1"
+            operation: procedure_pseudo_code
+            cachePolicy: live
+            effects:
+              mutatesArtifact: false
+              launchesProcess: true
+              mayShowUi: true
+              mayAccessNetwork: true
+              mayWriteFilesystem: true
+              changesPermissions: false
+              requiresRoot: false
+            limitations[6]: Provider version identifies the REA IDA adapter. IDA engine and upstream distribution versions are unknown unless separately observed; MCP serverInfo is reported independently.,"Results describe the current IDA analysis database. Input identity does not prove an unmodified database; patches, annotations, analysis completeness, and database revision remain unknown.",Live results are never replayed from analysis snapshots. Target checks before and after a request do not provide an atomic lock against external GUI changes.,Caller cancellation drains the in-flight MCP request before cleanup; it does not prove that IDA engine work was interrupted.,"Headless workers are released through the upstream database lifecycle. Abrupt termination of REA, its proxy, or the supervisor cannot prove worker cleanup; inspect upstream inventory after an interrupted process.","Complete function body ranges, typed references, unresolved indirect calls, referenced data, and basic blocks are unavailable in this adapter. Empty unsupported dossier facets are unknown, not observed absence."
+            available: false
+            reason: "REA configuration is invalid: Set REA_IDA_MCP_CONFIG to an upstream IDA MCP JSON registration; see docs/providers/ida-provider.md."
+            availabilityCode: not_configured
+            remediation: "Correct REA_IDA_MCP_CONFIG in the environment that starts REA (your shell or the MCP client's registration), then rerun."
+          - provider:
+              id: ida
+              name: IDA MCP adapter
+              version: "1"
+            operation: procedure_assembly
+            cachePolicy: live
+            effects:
+              mutatesArtifact: false
+              launchesProcess: true
+              mayShowUi: false
+              mayAccessNetwork: true
+              mayWriteFilesystem: true
+              changesPermissions: false
+              requiresRoot: false
+            limitations[6]: Provider version identifies the REA IDA adapter. IDA engine and upstream distribution versions are unknown unless separately observed; MCP serverInfo is reported independently.,"Results describe the current IDA analysis database. Input identity does not prove an unmodified database; patches, annotations, analysis completeness, and database revision remain unknown.",Live results are never replayed from analysis snapshots. Target checks before and after a request do not provide an atomic lock against external GUI changes.,Caller cancellation drains the in-flight MCP request before cleanup; it does not prove that IDA engine work was interrupted.,"Headless workers are released through the upstream database lifecycle. Abrupt termination of REA, its proxy, or the supervisor cannot prove worker cleanup; inspect upstream inventory after an interrupted process.","Complete function body ranges, typed references, unresolved indirect calls, referenced data, and basic blocks are unavailable in this adapter. Empty unsupported dossier facets are unknown, not observed absence."
+            available: false
+            reason: "REA configuration is invalid: Set REA_IDA_MCP_CONFIG to an upstream IDA MCP JSON registration; see docs/providers/ida-provider.md."
+            availabilityCode: not_configured
+            remediation: "Correct REA_IDA_MCP_CONFIG in the environment that starts REA (your shell or the MCP client's registration), then rerun."
+          - provider:
+              id: ida
+              name: IDA MCP adapter
+              version: "1"
+            operation: procedure_callers
+            cachePolicy: live
+            effects:
+              mutatesArtifact: false
+              launchesProcess: true
+              mayShowUi: false
+              mayAccessNetwork: true
+              mayWriteFilesystem: true
+              changesPermissions: false
+              requiresRoot: false
+            limitations[6]: Provider version identifies the REA IDA adapter. IDA engine and upstream distribution versions are unknown unless separately observed; MCP serverInfo is reported independently.,"Results describe the current IDA analysis database. Input identity does not prove an unmodified database; patches, annotations, analysis completeness, and database revision remain unknown.",Live results are never replayed from analysis snapshots. Target checks before and after a request do not provide an atomic lock against external GUI changes.,Caller cancellation drains the in-flight MCP request before cleanup; it does not prove that IDA engine work was interrupted.,"Headless workers are released through the upstream database lifecycle. Abrupt termination of REA, its proxy, or the supervisor cannot prove worker cleanup; inspect upstream inventory after an interrupted process.","Complete function body ranges, typed references, unresolved indirect calls, referenced data, and basic blocks are unavailable in this adapter. Empty unsupported dossier facets are unknown, not observed absence."
+            available: false
+            reason: IDA MCP profiles report code references without proving direct call edges.
+          - provider:
+              id: ida
+              name: IDA MCP adapter
+              version: "1"
+            operation: procedure_callees
+            cachePolicy: live
+            effects:
+              mutatesArtifact: false
+              launchesProcess: true
+              mayShowUi: false
+              mayAccessNetwork: true
+              mayWriteFilesystem: true
+              changesPermissions: false
+              requiresRoot: false
+            limitations[6]: Provider version identifies the REA IDA adapter. IDA engine and upstream distribution versions are unknown unless separately observed; MCP serverInfo is reported independently.,"Results describe the current IDA analysis database. Input identity does not prove an unmodified database; patches, annotations, analysis completeness, and database revision remain unknown.",Live results are never replayed from analysis snapshots. Target checks before and after a request do not provide an atomic lock against external GUI changes.,Caller cancellation drains the in-flight MCP request before cleanup; it does not prove that IDA engine work was interrupted.,"Headless workers are released through the upstream database lifecycle. Abrupt termination of REA, its proxy, or the supervisor cannot prove worker cleanup; inspect upstream inventory after an interrupted process.","Complete function body ranges, typed references, unresolved indirect calls, referenced data, and basic blocks are unavailable in this adapter. Empty unsupported dossier facets are unknown, not observed absence."
+            available: false
+            reason: "REA configuration is invalid: Set REA_IDA_MCP_CONFIG to an upstream IDA MCP JSON registration; see docs/providers/ida-provider.md."
+            availabilityCode: not_configured
+            remediation: "Correct REA_IDA_MCP_CONFIG in the environment that starts REA (your shell or the MCP client's registration), then rerun."
+          - provider:
+              id: ida
+              name: IDA MCP adapter
+              version: "1"
+            operation: read_function_instructions
+            cachePolicy: live
+            effects:
+              mutatesArtifact: false
+              launchesProcess: true
+              mayShowUi: false
+              mayAccessNetwork: true
+              mayWriteFilesystem: true
+              changesPermissions: false
+              requiresRoot: false
+            limitations[6]: Provider version identifies the REA IDA adapter. IDA engine and upstream distribution versions are unknown unless separately observed; MCP serverInfo is reported independently.,"Results describe the current IDA analysis database. Input identity does not prove an unmodified database; patches, annotations, analysis completeness, and database revision remain unknown.",Live results are never replayed from analysis snapshots. Target checks before and after a request do not provide an atomic lock against external GUI changes.,Caller cancellation drains the in-flight MCP request before cleanup; it does not prove that IDA engine work was interrupted.,"Headless workers are released through the upstream database lifecycle. Abrupt termination of REA, its proxy, or the supervisor cannot prove worker cleanup; inspect upstream inventory after an interrupted process.","Complete function body ranges, typed references, unresolved indirect calls, referenced data, and basic blocks are unavailable in this adapter. Empty unsupported dossier facets are unknown, not observed absence."
+            available: false
+            reason: "REA configuration is invalid: Set REA_IDA_MCP_CONFIG to an upstream IDA MCP JSON registration; see docs/providers/ida-provider.md."
+            availabilityCode: not_configured
+            remediation: "Correct REA_IDA_MCP_CONFIG in the environment that starts REA (your shell or the MCP client's registration), then rerun."
+          - provider:
+              id: ida
+              name: IDA MCP adapter
+              version: "1"
+            operation: xrefs
+            cachePolicy: live
+            effects:
+              mutatesArtifact: false
+              launchesProcess: true
+              mayShowUi: false
+              mayAccessNetwork: true
+              mayWriteFilesystem: true
+              changesPermissions: false
+              requiresRoot: false
+            limitations[6]: Provider version identifies the REA IDA adapter. IDA engine and upstream distribution versions are unknown unless separately observed; MCP serverInfo is reported independently.,"Results describe the current IDA analysis database. Input identity does not prove an unmodified database; patches, annotations, analysis completeness, and database revision remain unknown.",Live results are never replayed from analysis snapshots. Target checks before and after a request do not provide an atomic lock against external GUI changes.,Caller cancellation drains the in-flight MCP request before cleanup; it does not prove that IDA engine work was interrupted.,"Headless workers are released through the upstream database lifecycle. Abrupt termination of REA, its proxy, or the supervisor cannot prove worker cleanup; inspect upstream inventory after an interrupted process.","Complete function body ranges, typed references, unresolved indirect calls, referenced data, and basic blocks are unavailable in this adapter. Empty unsupported dossier facets are unknown, not observed absence."
+            available: false
+            reason: "REA configuration is invalid: Set REA_IDA_MCP_CONFIG to an upstream IDA MCP JSON registration; see docs/providers/ida-provider.md."
+            availabilityCode: not_configured
+            remediation: "Correct REA_IDA_MCP_CONFIG in the environment that starts REA (your shell or the MCP client's registration), then rerun."
+          - provider:
+              id: ida
+              name: IDA MCP adapter
+              version: "1"
+            operation: analyze_function
+            cachePolicy: live
+            effects:
+              mutatesArtifact: false
+              launchesProcess: true
+              mayShowUi: true
+              mayAccessNetwork: true
+              mayWriteFilesystem: true
+              changesPermissions: false
+              requiresRoot: false
+            limitations[6]: Provider version identifies the REA IDA adapter. IDA engine and upstream distribution versions are unknown unless separately observed; MCP serverInfo is reported independently.,"Results describe the current IDA analysis database. Input identity does not prove an unmodified database; patches, annotations, analysis completeness, and database revision remain unknown.",Live results are never replayed from analysis snapshots. Target checks before and after a request do not provide an atomic lock against external GUI changes.,Caller cancellation drains the in-flight MCP request before cleanup; it does not prove that IDA engine work was interrupted.,"Headless workers are released through the upstream database lifecycle. Abrupt termination of REA, its proxy, or the supervisor cannot prove worker cleanup; inspect upstream inventory after an interrupted process.","Complete function body ranges, typed references, unresolved indirect calls, referenced data, and basic blocks are unavailable in this adapter. Empty unsupported dossier facets are unknown, not observed absence."
+            available: false
+            reason: "REA configuration is invalid: Set REA_IDA_MCP_CONFIG to an upstream IDA MCP JSON registration; see docs/providers/ida-provider.md."
+            availabilityCode: not_configured
+            remediation: "Correct REA_IDA_MCP_CONFIG in the environment that starts REA (your shell or the MCP client's registration), then rerun."
+          - provider:
+              id: ida
+              name: IDA MCP adapter
+              version: "1"
+            operation: list_documents
+            cachePolicy: live
+            effects:
+              mutatesArtifact: false
+              launchesProcess: true
+              mayShowUi: false
+              mayAccessNetwork: true
+              mayWriteFilesystem: true
+              changesPermissions: false
+              requiresRoot: false
+            limitations[6]: Provider version identifies the REA IDA adapter. IDA engine and upstream distribution versions are unknown unless separately observed; MCP serverInfo is reported independently.,"Results describe the current IDA analysis database. Input identity does not prove an unmodified database; patches, annotations, analysis completeness, and database revision remain unknown.",Live results are never replayed from analysis snapshots. Target checks before and after a request do not provide an atomic lock against external GUI changes.,Caller cancellation drains the in-flight MCP request before cleanup; it does not prove that IDA engine work was interrupted.,"Headless workers are released through the upstream database lifecycle. Abrupt termination of REA, its proxy, or the supervisor cannot prove worker cleanup; inspect upstream inventory after an interrupted process.","Complete function body ranges, typed references, unresolved indirect calls, referenced data, and basic blocks are unavailable in this adapter. Empty unsupported dossier facets are unknown, not observed absence."
+            available: false
+            reason: "REA configuration is invalid: Set REA_IDA_MCP_CONFIG to an upstream IDA MCP JSON registration; see docs/providers/ida-provider.md."
+            availabilityCode: not_configured
+            remediation: "Correct REA_IDA_MCP_CONFIG in the environment that starts REA (your shell or the MCP client's registration), then rerun."
+          - provider:
+              id: ida
+              name: IDA MCP adapter
+              version: "1"
+            operation: resolve_containing_procedure
+            cachePolicy: live
+            effects:
+              mutatesArtifact: false
+              launchesProcess: true
+              mayShowUi: false
+              mayAccessNetwork: true
+              mayWriteFilesystem: true
+              changesPermissions: false
+              requiresRoot: false
+            limitations[6]: Provider version identifies the REA IDA adapter. IDA engine and upstream distribution versions are unknown unless separately observed; MCP serverInfo is reported independently.,"Results describe the current IDA analysis database. Input identity does not prove an unmodified database; patches, annotations, analysis completeness, and database revision remain unknown.",Live results are never replayed from analysis snapshots. Target checks before and after a request do not provide an atomic lock against external GUI changes.,Caller cancellation drains the in-flight MCP request before cleanup; it does not prove that IDA engine work was interrupted.,"Headless workers are released through the upstream database lifecycle. Abrupt termination of REA, its proxy, or the supervisor cannot prove worker cleanup; inspect upstream inventory after an interrupted process.","Complete function body ranges, typed references, unresolved indirect calls, referenced data, and basic blocks are unavailable in this adapter. Empty unsupported dossier facets are unknown, not observed absence."
+            available: false
+            reason: "REA configuration is invalid: Set REA_IDA_MCP_CONFIG to an upstream IDA MCP JSON registration; see docs/providers/ida-provider.md."
+            availabilityCode: not_configured
+            remediation: "Correct REA_IDA_MCP_CONFIG in the environment that starts REA (your shell or the MCP client's registration), then rerun."
+        selectionSource: null
+        rejections[1]:
+          - providerId: ida
+            origin: availability
+            code: not_configured
+            reason: "REA configuration is invalid: Set REA_IDA_MCP_CONFIG to an upstream IDA MCP JSON registration; see docs/providers/ida-provider.md."
+            remediation: "Correct REA_IDA_MCP_CONFIG in the environment that starts REA (your shell or the MCP client's registration), then rerun."
+            diagnostics:
+              configured: false
+              registration_path: null
+              live_connection_probed: false
+              configuration_details:
+                settings[1]{setting,constraint}:
+                  REA_IDA_MCP_CONFIG,Set REA_IDA_MCP_CONFIG to an upstream IDA MCP JSON registration; see docs/providers/ida-provider.md.
+      - provider:
+          id: kuna
+          name: Kuna
+          version: null
+        availability:
+          status: available
+          code: null
+          reason: null
+          diagnostics:
+            configured: true
+            command: /home/hatch/workspace/tools/kuna/kuna-v1.1000-linux-x86_64/kuna
+            cache_root: /home/hatch/.cache/rea/kuna
+            jobs: 1
+            version_probed: false
+        targetSupport:
+          status: supported
+          code: null
+          reason: null
+          diagnostics:
+            target_kind: executable
+            target_format: elf
+        selected: false
+        capabilities[13]:
+          - provider:
+              id: kuna
+              name: Kuna
+              version: null
+            operation: list_documents
+            available: true
+            reason: null
+            cachePolicy: live
+            effects:
+              mutatesArtifact: false
+              launchesProcess: true
+              mayShowUi: false
+              mayAccessNetwork: false
+              mayWriteFilesystem: true
+              changesPermissions: false
+              requiresRoot: false
+            limitations: []
+          - provider:
+              id: kuna
+              name: Kuna
+              version: null
+            operation: list_procedures
+            available: true
+            reason: null
+            cachePolicy: live
+            effects:
+              mutatesArtifact: false
+              launchesProcess: true
+              mayShowUi: false
+              mayAccessNetwork: false
+              mayWriteFilesystem: true
+              changesPermissions: false
+              requiresRoot: false
+            limitations[2]: "Kuna static analysis: addresses and bytes are its observations, procedure entries and extents its derivations, and pseudocode its reconstruction, never original source.",Kuna may split one function at an entry its own analysis infers; entry extents are upper bounds.
+          - provider:
+              id: kuna
+              name: Kuna
+              version: null
+            operation: search_procedures
+            available: true
+            reason: null
+            cachePolicy: live
+            effects:
+              mutatesArtifact: false
+              launchesProcess: true
+              mayShowUi: false
+              mayAccessNetwork: false
+              mayWriteFilesystem: true
+              changesPermissions: false
+              requiresRoot: false
+            limitations[3]: "Kuna static analysis: addresses and bytes are its observations, procedure entries and extents its derivations, and pseudocode its reconstruction, never original source.",Kuna may split one function at an entry its own analysis infers; entry extents are upper bounds.,Regex mode uses ECMAScript Unicode semantics in a cancellable worker with a 5000 ms matching deadline (source default) and an effective 128 MiB old-generation heap from its 128 MiB worker heap request (source default). inspect_analysis_settings and update_analysis_settings read and change regex.matching_deadline_ms and regex.worker_heap_request_mib; REA_REGEX_MATCHING_DEADLINE_MS and REA_REGEX_WORKER_HEAP_REQUEST_MIB seed them at launch. Deadline and heap errors report the bounds and recovery. Matching failure leaves the service available.
+          - provider:
+              id: kuna
+              name: Kuna
+              version: null
+            operation: list_strings
+            available: true
+            reason: null
+            cachePolicy: live
+            effects:
+              mutatesArtifact: false
+              launchesProcess: true
+              mayShowUi: false
+              mayAccessNetwork: false
+              mayWriteFilesystem: true
+              changesPermissions: false
+              requiresRoot: false
+            limitations[2]: "Kuna static analysis: addresses and bytes are its observations, procedure entries and extents its derivations, and pseudocode its reconstruction, never original source.","Kuna scans its mapped sections or segments for printable runs of at least five characters, including unterminated fragments. Encodings are ASCII, UTF-8 and Latin-range UTF-16LE; other text can remain undiscovered. String scanning skips references; an empty search is not proof of absence."
+          - provider:
+              id: kuna
+              name: Kuna
+              version: null
+            operation: search_strings
+            available: true
+            reason: null
+            cachePolicy: live
+            effects:
+              mutatesArtifact: false
+              launchesProcess: true
+              mayShowUi: false
+              mayAccessNetwork: false
+              mayWriteFilesystem: true
+              changesPermissions: false
+              requiresRoot: false
+            limitations[3]: "Kuna static analysis: addresses and bytes are its observations, procedure entries and extents its derivations, and pseudocode its reconstruction, never original source.","Kuna scans its mapped sections or segments for printable runs of at least five characters, including unterminated fragments. Encodings are ASCII, UTF-8 and Latin-range UTF-16LE; other text can remain undiscovered. String scanning skips references; an empty search is not proof of absence.",Regex mode uses ECMAScript Unicode semantics in a cancellable worker with a 5000 ms matching deadline (source default) and an effective 128 MiB old-generation heap from its 128 MiB worker heap request (source default). inspect_analysis_settings and update_analysis_settings read and change regex.matching_deadline_ms and regex.worker_heap_request_mib; REA_REGEX_MATCHING_DEADLINE_MS and REA_REGEX_WORKER_HEAP_REQUEST_MIB seed them at launch. Deadline and heap errors report the bounds and recovery. Matching failure leaves the service available.
+          - provider:
+              id: kuna
+              name: Kuna
+              version: null
+            operation: procedure_address
+            available: true
+            reason: null
+            cachePolicy: live
+            effects:
+              mutatesArtifact: false
+              launchesProcess: true
+              mayShowUi: false
+              mayAccessNetwork: false
+              mayWriteFilesystem: true
+              changesPermissions: false
+              requiresRoot: false
+            limitations[2]: "Kuna static analysis: addresses and bytes are its observations, procedure entries and extents its derivations, and pseudocode its reconstruction, never original source.",Kuna may split one function at an entry its own analysis infers; entry extents are upper bounds.
+          - provider:
+              id: kuna
+              name: Kuna
+              version: null
+            operation: address_name
+            available: true
+            reason: null
+            cachePolicy: live
+            effects:
+              mutatesArtifact: false
+              launchesProcess: true
+              mayShowUi: false
+              mayAccessNetwork: false
+              mayWriteFilesystem: true
+              changesPermissions: false
+              requiresRoot: false
+            limitations[2]: "Kuna static analysis: addresses and bytes are its observations, procedure entries and extents its derivations, and pseudocode its reconstruction, never original source.",Kuna may split one function at an entry its own analysis infers; entry extents are upper bounds.
+          - provider:
+              id: kuna
+              name: Kuna
+              version: null
+            operation: procedure_pseudo_code
+            independentDecompile: true
+            callDestinationDecompile: true
+            available: true
+            reason: null
+            cachePolicy: live
+            effects:
+              mutatesArtifact: false
+              launchesProcess: true
+              mayShowUi: false
+              mayAccessNetwork: false
+              mayWriteFilesystem: true
+              changesPermissions: false
+              requiresRoot: false
+            limitations[3]: "Kuna static analysis: addresses and bytes are its observations, procedure entries and extents its derivations, and pseudocode its reconstruction, never original source.","Pseudocode and assembly are exact Kuna text, not comparable as equal or different with another provider's text.",Each buffered source facet admits at most 16777216 bytes before allocation; larger project-export spans remain in the local project export.
+          - provider:
+              id: kuna
+              name: Kuna
+              version: null
+            operation: procedure_assembly
+            available: true
+            reason: null
+            cachePolicy: live
+            effects:
+              mutatesArtifact: false
+              launchesProcess: true
+              mayShowUi: false
+              mayAccessNetwork: false
+              mayWriteFilesystem: true
+              changesPermissions: false
+              requiresRoot: false
+            limitations[3]: "Kuna static analysis: addresses and bytes are its observations, procedure entries and extents its derivations, and pseudocode its reconstruction, never original source.","Pseudocode and assembly are exact Kuna text, not comparable as equal or different with another provider's text.",Each buffered source facet admits at most 16777216 bytes before allocation; larger project-export spans remain in the local project export.
+          - provider:
+              id: kuna
+              name: Kuna
+              version: null
+            operation: analyze_function
+            nativeValueFlow:
+              status: unavailable
+              reason: REA's Kuna provider does not report native def-use observations.
+            available: true
+            reason: null
+            cachePolicy: live
+            effects:
+              mutatesArtifact: false
+              launchesProcess: true
+              mayShowUi: false
+              mayAccessNetwork: false
+              mayWriteFilesystem: true
+              changesPermissions: false
+              requiresRoot: false
+            limitations[3]: "Kuna static analysis: addresses and bytes are its observations, procedure entries and extents its derivations, and pseudocode its reconstruction, never original source.","Pseudocode and assembly are exact Kuna text, not comparable as equal or different with another provider's text.",Each buffered source facet admits at most 16777216 bytes before allocation; larger project-export spans remain in the local project export.
+          - provider:
+              id: kuna
+              name: Kuna
+              version: null
+            operation: procedure_callers
+            available: true
+            reason: null
+            cachePolicy: live
+            effects:
+              mutatesArtifact: false
+              launchesProcess: true
+              mayShowUi: false
+              mayAccessNetwork: false
+              mayWriteFilesystem: true
+              changesPermissions: false
+              requiresRoot: false
+            limitations[2]: "Kuna static analysis: addresses and bytes are its observations, procedure entries and extents its derivations, and pseudocode its reconstruction, never original source.",Kuna reports call-kind edges between its discovered function nodes. Jump/data edges are excluded; unresolved indirect calls and targets outside that inventory remain unknown.
+          - provider:
+              id: kuna
+              name: Kuna
+              version: null
+            operation: procedure_callees
+            available: true
+            reason: null
+            cachePolicy: live
+            effects:
+              mutatesArtifact: false
+              launchesProcess: true
+              mayShowUi: false
+              mayAccessNetwork: false
+              mayWriteFilesystem: true
+              changesPermissions: false
+              requiresRoot: false
+            limitations[2]: "Kuna static analysis: addresses and bytes are its observations, procedure entries and extents its derivations, and pseudocode its reconstruction, never original source.",Kuna reports call-kind edges between its discovered function nodes. Jump/data edges are excluded; unresolved indirect calls and targets outside that inventory remain unknown.
+          - provider:
+              id: kuna
+              name: Kuna
+              version: null
+            operation: xrefs
+            available: true
+            reason: null
+            cachePolicy: live
+            effects:
+              mutatesArtifact: false
+              launchesProcess: true
+              mayShowUi: false
+              mayAccessNetwork: false
+              mayWriteFilesystem: true
+              changesPermissions: false
+              requiresRoot: false
+            limitations[2]: "Kuna static analysis: addresses and bytes are its observations, procedure entries and extents its derivations, and pseudocode its reconstruction, never original source.",Kuna's static reference walk unifies forwarding aliases and omits references internal to that alias class. REA keeps only exact-address incoming edges; an empty result does not prove no reference exists.
+        selectionSource: null
+        rejections: []
+  cleanup: incomplete
+  resources[3]: fcedb5c9-ceea-479b-a6fd-444437577e9e,"pid:21657","process-group:21657"
+  cleanup_reason: Provider ghidra adapter failed during binary_session
+  execution_failure: execution_failure
+  captured_output:
+    stdout: ""
+    stderr: "NOTE: Picked up JDK_JAVA_OPTIONS: \nPicked up JAVA_TOOL_OPTIONS: \nPicked up _JAVA_OPTIONS: \nProperty settings:\n    file.encoding = UTF-8\n    file.separator = /\n    java.class.path = \n    java.class.version = 69.0\n    java.home = /home/hatch/workspace/tools/jdk25\n    java.io.tmpdir = /tmp\n    java.library.path = /usr/java/packages/lib\n        /usr/lib64\n        /lib64\n        /lib\n        /usr/lib\n    java.runtime.name = OpenJDK Runtime Environment\n    java.runtime.version = 25.0.5.1+2-LTS\n    java.specification.name = Java Platform API Specification\n    java.specification.vendor = Oracle Corporation\n    java.specification.version = 25\n    java.vendor = Eclipse Adoptium\n    java.vendor.url = https://adoptium.net/\n    java.vendor.url.bug = https://github.com/adoptium/adoptium-support/issues\n    java.vendor.version = Temurin-25.0.5.1+2\n    java.version = 25.0.5.1\n    java.version.date = 2026-11-17\n    java.vm.compressedOopsMode = 32-bit\n    java.vm.info = mixed mode, sharing\n    java.vm.name = OpenJDK 64-Bit Server VM\n    java.vm.specification.name = Java Virtual Machine Specification\n    java.vm.specification.vendor = Oracle Corporation\n    java.vm.specification.version = 25\n    java.vm.vendor = Eclipse Adoptium\n    java.vm.version = 25.0.5.1+2-LTS\n    jdk.debug = release\n    line.separator = \\n \n    native.encoding = ANSI_X3.4-1968\n    os.arch = amd64\n    os.name = Linux\n    os.version = 7.0.0-58-generic\n    path.separator = :\n    stderr.encoding = UTF-8\n    stdin.encoding = ANSI_X3.4-1968\n    stdout.encoding = UTF-8\n    sun.arch.data.model = 64\n    sun.boot.library.path = /home/hatch/workspace/tools/jdk25/lib\n    sun.cpu.endian = little\n    sun.io.unicode.encoding = UnicodeLittle\n    sun.java.launcher = SUN_STANDARD\n    sun.jnu.encoding = ANSI_X3.4-1968\n    sun.management.compiler = HotSpot 64-Bit Tiered Compilers\n    sun.stderr.encoding = UTF-8\n    sun.stdout.encoding = UTF-8\n    user.country = US\n    user.dir = /home/hatch/workspace/nuitka-decompiler\n    user.home = /root\n    user.language = en\n    user.name = root\n\nopenjdk version \"25.0.5.1\" 2026-11-17 LTS\nOpenJDK Runtime Environment Temurin-25.0.5.1+2 (build 25.0.5.1+2-LTS)\nOpenJDK 64-Bit Server VM Temurin-25.0.5.1+2 (build 25.0.5.1+2-LTS, mixed mode, sharing)\n"
+    truncated: false
+    stdout_bytes: 0
+    stderr_bytes: 2253
+    exit_code: 0
+    signal: null
+  cleanup_error:
+    code: cleanup_incomplete
+    category: execution_failure
+    message: Provider cleanup could not be fully confirmed. Review the reported local resources before opening another target.
+    retryable: false
+    remediation:
+      action: Provider cleanup could not be fully confirmed. Review the reported local resources before opening another target.
+    details:
+      provider_id: rea
+      operation: close_binary
+      cleanup: incomplete
+      resources[3]: fcedb5c9-ceea-479b-a6fd-444437577e9e,"pid:21657","process-group:21657"
+      diagnostics:
+        reason: Provider ghidra adapter failed during close_binary; Provider ghidra adapter failed during binary_session; Provider rea adapter failed during open_binary
+      execution_failure: execution_failure
+exit=1

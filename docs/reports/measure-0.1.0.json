@@ -1,0 +1,370 @@
+{
+  "samples": [
+    {
+      "name": "sample_app",
+      "mode": "module",
+      "path": "fixtures/build/module/sample_app.cpython-312-x86_64-linux-gnu.so",
+      "exists": true,
+      "bytes": 397112,
+      "layers": {
+        "detection": {
+          "status": "ok",
+          "tool_status": "ok",
+          "returncode": 0,
+          "seconds": 1.4,
+          "recovered_files": 3,
+          "recovered_py": 1,
+          "json_reports": [
+            "report.json"
+          ],
+          "stderr_tail": "=64 nuitka=True onefile=False python=3.12\n[2/8]  12% Checking onefile payload ...\n[3/8]  25% Locating constants ...\n      found=True offset=343776 method=bytecode_marker sections=3\n[4/8]  38% Extracting embedded bytecode ...\n      bytecode entries: 0\n[5/8]  50% Analysing native code ...\n      native functions: 636\n[6/8]  62% Lifting functions ...\n      lifted functions: 490\n[7/8]  75% Reconstructing Python modules ...\n      modules reconstructed: 1\n[8/8]  88% Writing reports ...\n[8/8] 100% Done\n"
+        },
+        "onefile": {
+          "status": "n/a",
+          "detail": "mode is module"
+        },
+        "constants": {
+          "status": "ok",
+          "found": 22,
+          "expected": 22,
+          "missing": []
+        },
+        "structure": {
+          "status": "ok",
+          "functions_found": 8,
+          "functions_expected": 8,
+          "classes_found": 1,
+          "classes_expected": 1,
+          "missing": []
+        },
+        "py_compile": {
+          "status": "ok",
+          "compiled": 1,
+          "total": 1,
+          "failures": []
+        },
+        "behavior": {
+          "status": "failed",
+          "recovered_module": "sample_app.py",
+          "candidates_tried": [
+            "sample_app.py"
+          ],
+          "recovered_status": "ok",
+          "stdout_equal": false,
+          "original_stdout_lines": 8,
+          "recovered_stdout_lines": 0
+        }
+      },
+      "expected": {
+        "constants": 22,
+        "functions": 8,
+        "classes": 1
+      }
+    },
+    {
+      "name": "sample_app",
+      "mode": "standalone",
+      "path": "fixtures/build/standalone/sample_app.dist/sample_app.bin",
+      "exists": true,
+      "bytes": 4619968,
+      "layers": {
+        "detection": {
+          "status": "ok",
+          "tool_status": "ok",
+          "returncode": 0,
+          "seconds": 1.9,
+          "recovered_files": 293,
+          "recovered_py": 1,
+          "json_reports": [
+            "report.json"
+          ],
+          "stderr_tail": "nuitka=True onefile=False python=3.12\n[2/8]  12% Checking onefile payload ...\n[3/8]  25% Locating constants ...\n      found=True offset=507920 method=bytecode_marker sections=3\n[4/8]  38% Extracting embedded bytecode ...\n      bytecode entries: 290\n[5/8]  50% Analysing native code ...\n      native functions: 1263\n[6/8]  62% Lifting functions ...\n      lifted functions: 1081\n[7/8]  75% Reconstructing Python modules ...\n      modules reconstructed: 1\n[8/8]  88% Writing reports ...\n[8/8] 100% Done\n"
+        },
+        "onefile": {
+          "status": "n/a",
+          "detail": "mode is standalone"
+        },
+        "constants": {
+          "status": "ok",
+          "found": 22,
+          "expected": 22,
+          "missing": []
+        },
+        "structure": {
+          "status": "ok",
+          "functions_found": 8,
+          "functions_expected": 8,
+          "classes_found": 1,
+          "classes_expected": 1,
+          "missing": []
+        },
+        "py_compile": {
+          "status": "ok",
+          "compiled": 1,
+          "total": 1,
+          "failures": []
+        },
+        "behavior": {
+          "status": "failed",
+          "recovered_module": "__main__.py",
+          "candidates_tried": [
+            "__main__.py"
+          ],
+          "recovered_status": "ok",
+          "stdout_equal": false,
+          "original_stdout_lines": 8,
+          "recovered_stdout_lines": 0
+        }
+      },
+      "expected": {
+        "constants": 22,
+        "functions": 8,
+        "classes": 1
+      }
+    },
+    {
+      "name": "sample_app",
+      "mode": "onefile",
+      "path": "fixtures/build/onefile/sample_app.bin",
+      "exists": true,
+      "bytes": 9398488,
+      "layers": {
+        "detection": {
+          "status": "ok",
+          "tool_status": "ok",
+          "returncode": 0,
+          "seconds": 2.5,
+          "recovered_files": 295,
+          "recovered_py": 1,
+          "json_reports": [
+            "report.json"
+          ],
+          "stderr_tail": "le_app-onefile/onefile\n      analysing extracted main program: sample_app.bin\n[3/8]  25% Locating constants ...\n      found=True offset=507920 method=bytecode_marker sections=3\n[4/8]  38% Extracting embedded bytecode ...\n      bytecode entries: 290\n[5/8]  50% Analysing native code ...\n      native functions: 1276\n[6/8]  62% Lifting functions ...\n      lifted functions: 1084\n[7/8]  75% Reconstructing Python modules ...\n      modules reconstructed: 1\n[8/8]  88% Writing reports ...\n[8/8] 100% Done\n"
+        },
+        "onefile": {
+          "status": "ok",
+          "detail": "1 recovered .py file(s) from onefile payload"
+        },
+        "constants": {
+          "status": "ok",
+          "found": 22,
+          "expected": 22,
+          "missing": []
+        },
+        "structure": {
+          "status": "ok",
+          "functions_found": 8,
+          "functions_expected": 8,
+          "classes_found": 1,
+          "classes_expected": 1,
+          "missing": []
+        },
+        "py_compile": {
+          "status": "ok",
+          "compiled": 1,
+          "total": 1,
+          "failures": []
+        },
+        "behavior": {
+          "status": "failed",
+          "recovered_module": "__main__.py",
+          "candidates_tried": [
+            "__main__.py"
+          ],
+          "recovered_status": "ok",
+          "stdout_equal": false,
+          "original_stdout_lines": 8,
+          "recovered_stdout_lines": 0
+        }
+      },
+      "expected": {
+        "constants": 22,
+        "functions": 8,
+        "classes": 1
+      }
+    },
+    {
+      "name": "edge_cases",
+      "mode": "module",
+      "path": "fixtures/build/module/edge_cases.cpython-312-x86_64-linux-gnu.so",
+      "exists": true,
+      "bytes": 475072,
+      "layers": {
+        "detection": {
+          "status": "ok",
+          "tool_status": "ok",
+          "returncode": 0,
+          "seconds": 1.6,
+          "recovered_files": 3,
+          "recovered_py": 1,
+          "json_reports": [
+            "report.json"
+          ],
+          "stderr_tail": "=64 nuitka=True onefile=False python=3.12\n[2/8]  12% Checking onefile payload ...\n[3/8]  25% Locating constants ...\n      found=True offset=414880 method=bytecode_marker sections=3\n[4/8]  38% Extracting embedded bytecode ...\n      bytecode entries: 0\n[5/8]  50% Analysing native code ...\n      native functions: 715\n[6/8]  62% Lifting functions ...\n      lifted functions: 565\n[7/8]  75% Reconstructing Python modules ...\n      modules reconstructed: 1\n[8/8]  88% Writing reports ...\n[8/8] 100% Done\n"
+        },
+        "onefile": {
+          "status": "n/a",
+          "detail": "mode is module"
+        },
+        "constants": {
+          "status": "ok",
+          "found": 43,
+          "expected": 43,
+          "missing": []
+        },
+        "structure": {
+          "status": "ok",
+          "functions_found": 20,
+          "functions_expected": 20,
+          "classes_found": 2,
+          "classes_expected": 2,
+          "missing": []
+        },
+        "py_compile": {
+          "status": "ok",
+          "compiled": 1,
+          "total": 1,
+          "failures": []
+        },
+        "behavior": {
+          "status": "failed",
+          "recovered_module": "edge_cases.py",
+          "candidates_tried": [
+            "edge_cases.py"
+          ],
+          "recovered_status": "ok",
+          "stdout_equal": false,
+          "original_stdout_lines": 14,
+          "recovered_stdout_lines": 0
+        }
+      },
+      "expected": {
+        "constants": 43,
+        "functions": 20,
+        "classes": 2
+      }
+    },
+    {
+      "name": "edge_cases",
+      "mode": "standalone",
+      "path": "fixtures/build/standalone/edge_cases.dist/edge_cases.bin",
+      "exists": true,
+      "bytes": 6701600,
+      "layers": {
+        "detection": {
+          "status": "ok",
+          "tool_status": "ok",
+          "returncode": 0,
+          "seconds": 2.8,
+          "recovered_files": 392,
+          "recovered_py": 1,
+          "json_reports": [
+            "report.json"
+          ],
+          "stderr_tail": "nuitka=True onefile=False python=3.12\n[2/8]  12% Checking onefile payload ...\n[3/8]  25% Locating constants ...\n      found=True offset=753680 method=bytecode_marker sections=3\n[4/8]  38% Extracting embedded bytecode ...\n      bytecode entries: 389\n[5/8]  50% Analysing native code ...\n      native functions: 1634\n[6/8]  62% Lifting functions ...\n      lifted functions: 1442\n[7/8]  75% Reconstructing Python modules ...\n      modules reconstructed: 1\n[8/8]  88% Writing reports ...\n[8/8] 100% Done\n"
+        },
+        "onefile": {
+          "status": "n/a",
+          "detail": "mode is standalone"
+        },
+        "constants": {
+          "status": "ok",
+          "found": 43,
+          "expected": 43,
+          "missing": []
+        },
+        "structure": {
+          "status": "ok",
+          "functions_found": 20,
+          "functions_expected": 20,
+          "classes_found": 2,
+          "classes_expected": 2,
+          "missing": []
+        },
+        "py_compile": {
+          "status": "ok",
+          "compiled": 1,
+          "total": 1,
+          "failures": []
+        },
+        "behavior": {
+          "status": "failed",
+          "recovered_module": "__main__.py",
+          "candidates_tried": [
+            "__main__.py"
+          ],
+          "recovered_status": "ok",
+          "stdout_equal": false,
+          "original_stdout_lines": 14,
+          "recovered_stdout_lines": 0
+        }
+      },
+      "expected": {
+        "constants": 43,
+        "functions": 20,
+        "classes": 2
+      }
+    },
+    {
+      "name": "edge_cases",
+      "mode": "onefile",
+      "path": "fixtures/build/onefile/edge_cases.bin",
+      "exists": true,
+      "bytes": 9992408,
+      "layers": {
+        "detection": {
+          "status": "ok",
+          "tool_status": "ok",
+          "returncode": 0,
+          "seconds": 3.3,
+          "recovered_files": 394,
+          "recovered_py": 1,
+          "json_reports": [
+            "report.json"
+          ],
+          "stderr_tail": "_cases-onefile/onefile\n      analysing extracted main program: edge_cases.bin\n[3/8]  25% Locating constants ...\n      found=True offset=753680 method=bytecode_marker sections=3\n[4/8]  38% Extracting embedded bytecode ...\n      bytecode entries: 389\n[5/8]  50% Analysing native code ...\n      native functions: 1646\n[6/8]  62% Lifting functions ...\n      lifted functions: 1444\n[7/8]  75% Reconstructing Python modules ...\n      modules reconstructed: 1\n[8/8]  88% Writing reports ...\n[8/8] 100% Done\n"
+        },
+        "onefile": {
+          "status": "ok",
+          "detail": "1 recovered .py file(s) from onefile payload"
+        },
+        "constants": {
+          "status": "ok",
+          "found": 43,
+          "expected": 43,
+          "missing": []
+        },
+        "structure": {
+          "status": "ok",
+          "functions_found": 20,
+          "functions_expected": 20,
+          "classes_found": 2,
+          "classes_expected": 2,
+          "missing": []
+        },
+        "py_compile": {
+          "status": "ok",
+          "compiled": 1,
+          "total": 1,
+          "failures": []
+        },
+        "behavior": {
+          "status": "failed",
+          "recovered_module": "__main__.py",
+          "candidates_tried": [
+            "__main__.py"
+          ],
+          "recovered_status": "ok",
+          "stdout_equal": false,
+          "original_stdout_lines": 14,
+          "recovered_stdout_lines": 0
+        }
+      },
+      "expected": {
+        "constants": 43,
+        "functions": 20,
+        "classes": 2
+      }
+    }
+  ]
+}

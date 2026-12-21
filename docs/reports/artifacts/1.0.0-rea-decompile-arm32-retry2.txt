@@ -1,0 +1,59 @@
+$ env -u REA_GHIDRA_NATIVEAOT_JAR TMPDIR=$PWD/docs/reports/artifacts/.tmp-rea-1.0.0 timeout 600 rea decompile --provider ghidra docs/reports/artifacts/1.0.0-arch-arm32.elf greet_arabic
+evidence_id: ev_b2b7b607e4be929bbb97bfd7b877614efb07afe3d7a3e3133bcd1ed939946d08
+evidence_format: 2
+subject:
+  identity:
+    kind: file
+    sha256: 0b9a53ee25ecaaad59a881432e666e465b4aa1990e63c7fb65309e8fceed340d
+    selection: null
+    format: elf
+    architecture: arm
+  name: 1.0.0-arch-arm32.elf
+  local_path: /home/hatch/workspace/nuitka-decompiler/docs/reports/artifacts/1.0.0-arch-arm32.elf
+provider:
+  id: ghidra
+  name: Ghidra
+  version: "12.2"
+analysis_profile:
+  provider:
+    id: ghidra
+    name: Ghidra
+    version: "12.2"
+  parameters:
+    target_kind: executable
+    target_format: elf
+    architecture: arm
+    available_architectures[1]: arm
+    import_mode: ephemeral-source-immutable
+    producer:
+      rea_version: 6.10.1
+      sources_sha256: 8b451ef55e5f17d5542f85109427b24ccca6c0bfc8afa11a49db664755cd7779
+    annotation_policy: atomic-function-entry-metadata
+    loader_relocation_semantics: volatile-unapplied-relocation-destinations
+    no_return_repair: returning-imports-decoded-return
+    process_launch: inspected-jvm-launch-support
+    decompiler_jump_loads: true
+    loader: auto-from-header
+    language_id: auto-from-header
+    compiler_spec_id: auto-default
+    analyzer_preset: ghidra-default
+    function_coordinate_context:
+      kind: native-function-coordinate-context-v1
+      selected_image: null
+      mapping_sha256: 55a7964dc0bcdf067484a281c658e6ca8457a49405e0ea9dbd080366ee4c3198
+  digest: b4dd5ec3088af995d37ad1c8220c02ba2d49b9b700e08f6bf4e9754f6a323f8a
+predicate_type: rea.analysis
+operation: procedure_pseudo_code
+parameters:
+  procedure: greet_arabic
+caller_input_path: docs/reports/artifacts/1.0.0-arch-arm32.elf
+raw_result: null
+normalized_result: "\nundefined * greet_arabic(void)\n\n{\n  return &DAT_00010408;\n}\n\n"
+confidence: observed
+authority: shipped-artifact
+environment: null
+limitations[6]: The session serves operations only after Ghidra reports default auto-analysis complete; incomplete analysis does not expose partial results.,"Ghidra Program checkpoint mode is disabled: closing discards metadata edits; original executable bytes are unchanged. For stock ELF/PE/Mach-O on Linux/macOS, set REA_GHIDRA_CHECKPOINT_DIR to a private absolute directory before starting REA (restart MCP after changing its startup environment).",Cancelling an active Ghidra request terminates its ephemeral database and discards session annotations. The selected target remains open; the next provider query imports the original artifact again.,"Default-space addresses use lowercase 0x-prefixed hexadecimal; other address spaces use <percent-encoded-space>:0x<hex>.","Pseudocode is Ghidra decompiler output, not original source and not text-equivalent to Hopper output.",External functions and functions without an analyzable body return null; other decompiler failures remain explicit.
+relationship_coverage: null
+locations: []
+evidence_links: []
+exit=0

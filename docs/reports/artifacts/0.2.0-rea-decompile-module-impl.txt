@@ -1,0 +1,74 @@
+summary:
+  evidence_id: ev_e81d6c03e9351ed8e54588e9519a38556f02d0344e2c28140142fc543324c0fe
+  evidence_format: 2
+  subject:
+    identity:
+      kind: file
+      sha256: 94af9c1ee43157859ee2feb353bd443720bf499b6a5f564c7163be3f7a603f36
+      selection: null
+      format: elf
+      architecture: x86_64
+    name: sample_app.cpython-312-x86_64-linux-gnu.so
+    local_path: /home/hatch/workspace/nuitka-decompiler/fixtures/build/module/sample_app.cpython-312-x86_64-linux-gnu.so
+  provider:
+    id: rea-analysis-view
+    name: REA analysis view projection
+    version: "1"
+  analysis_profile: null
+  predicate_type: rea.analysis-view
+  operation: inspect_analysis_view
+  parameters:
+    parent_evidence_id: ev_f1ece6e3da81a0f0fe9d80661929c3b6f3b03c51e83857a32ec008bfaa7999d4
+    view:
+      kind: summary
+  raw_result: null
+  normalized_result:
+    kind: summary
+    view:
+      kind: summary
+    parent_evidence_id: ev_f1ece6e3da81a0f0fe9d80661929c3b6f3b03c51e83857a32ec008bfaa7999d4
+    parent_digest: f1ece6e3da81a0f0fe9d80661929c3b6f3b03c51e83857a32ec008bfaa7999d4
+    view_digest: 68b719c852f6680b7c966894bd4c73652bb46400d0a7be874cc5d2ef0e035621
+    artifact:
+      path: /home/hatch/workspace/nuitka-decompiler/fixtures/build/module/sample_app.cpython-312-x86_64-linux-gnu.so
+      sha256: 94af9c1ee43157859ee2feb353bd443720bf499b6a5f564c7163be3f7a603f36
+    coverage:
+      status: complete-within-view
+      examined: 1
+      total: 1
+      next_offset: null
+      exhausted: true
+    limitations[15]: The session serves operations only after Ghidra reports default auto-analysis complete; incomplete analysis does not expose partial results.,"Ghidra Program checkpoint mode is disabled: closing discards metadata edits; original executable bytes are unchanged. For stock ELF/PE/Mach-O on Linux/macOS, set REA_GHIDRA_CHECKPOINT_DIR to a private absolute directory before starting REA (restart MCP after changing its startup environment).",Cancelling an active Ghidra request terminates its ephemeral database and discards session annotations. The selected target remains open; the next provider query imports the original artifact again.,"Default-space addresses use lowercase 0x-prefixed hexadecimal; other address spaces use <percent-encoded-space>:0x<hex>.","Pseudocode is Ghidra decompiler output, not original source and not text-equivalent to Hopper output.",External functions and functions without an analyzable body return null; other decompiler failures remain explicit.,"Ghidra Listing reports a terminal call at 0x108265 to 0x1079c0 <EXTERNAL>::abort (external=false, thunk=true, hasNoReturn=true); fallthrough is excluded by Ghidra's flow model. This records Ghidra's FunctionManager flag, not an independent verification that the callee cannot return.","Ghidra Listing reports a terminal call at 0x1133c2 to 0x10826a <EXTERNAL>::abort (external=false, thunk=true, hasNoReturn=true); fallthrough is excluded by Ghidra's flow model. This records Ghidra's FunctionManager flag, not an independent verification that the callee cannot return.","Ghidra Listing reports a terminal call at 0x113c9d to 0x107ba0 <EXTERNAL>::__stack_chk_fail (external=false, thunk=true, hasNoReturn=true); fallthrough is excluded by Ghidra's flow model. This records Ghidra's FunctionManager flag, not an independent verification that the callee cannot return.","Ghidra Listing reports a terminal call at 0x113ca9 to 0x1079c0 <EXTERNAL>::abort (external=false, thunk=true, hasNoReturn=true); fallthrough is excluded by Ghidra's flow model. This records Ghidra's FunctionManager flag, not an independent verification that the callee cannot return.","Optional NativeAOT recovery is verified for .NET 8.0.22 RTR 9.1 Linux x64 ELF and Windows x64 PE targets on a Linux host. Other runtime layouts, target architectures and hosts are unsupported.","Type names and relationships use recovery heuristics; original C# source and custom field layouts are not recovered. Rehydrated analysis-memory bytes are derived, without original file offsets or runtime observations.","Method prototypes are Ghidra inferences, not original signatures. Pre-recovery conventions are retained; new functions use the loaded compiler default. Verify parameter roles against instructions and call sites.",The configured extension retains its actual JAR digest. Its reported source revision is not an attestation of caller-supplied build bytes.,"Known provider defect ghidra-9996 (jump-table-flow-references-omitted): Ghidra 12.2 can omit jump-table flow references and emit incorrect decompiler output for clang -O0 x86-64 switches whose case labels start above zero. Upstream issue https://github.com/NationalSecurityAgency/ghidra/issues/9996 is closed by c93917a622211349998f641de54cfdbe0e0e5bee, milestone 12.2.1, which is not yet released. This limitation is recorded for parsed 12.2 releases whose patch is below 12.2.1, including a zero patch and a suffix, and clears on 12.2.1. REA's verified switch lane compiles with -O2 and does not cover this shape."
+    unknowns: []
+    parent_operation: procedure_pseudo_code
+    summary:
+      selection:
+        procedure: "ram:0x110e80"
+      pseudocode:
+        available: true
+        code_units: 56382
+        unit: utf16-code-units
+  confidence: derived
+  authority: shipped-artifact
+  environment: null
+  limitations[15]: The session serves operations only after Ghidra reports default auto-analysis complete; incomplete analysis does not expose partial results.,"Ghidra Program checkpoint mode is disabled: closing discards metadata edits; original executable bytes are unchanged. For stock ELF/PE/Mach-O on Linux/macOS, set REA_GHIDRA_CHECKPOINT_DIR to a private absolute directory before starting REA (restart MCP after changing its startup environment).",Cancelling an active Ghidra request terminates its ephemeral database and discards session annotations. The selected target remains open; the next provider query imports the original artifact again.,"Default-space addresses use lowercase 0x-prefixed hexadecimal; other address spaces use <percent-encoded-space>:0x<hex>.","Pseudocode is Ghidra decompiler output, not original source and not text-equivalent to Hopper output.",External functions and functions without an analyzable body return null; other decompiler failures remain explicit.,"Ghidra Listing reports a terminal call at 0x108265 to 0x1079c0 <EXTERNAL>::abort (external=false, thunk=true, hasNoReturn=true); fallthrough is excluded by Ghidra's flow model. This records Ghidra's FunctionManager flag, not an independent verification that the callee cannot return.","Ghidra Listing reports a terminal call at 0x1133c2 to 0x10826a <EXTERNAL>::abort (external=false, thunk=true, hasNoReturn=true); fallthrough is excluded by Ghidra's flow model. This records Ghidra's FunctionManager flag, not an independent verification that the callee cannot return.","Ghidra Listing reports a terminal call at 0x113c9d to 0x107ba0 <EXTERNAL>::__stack_chk_fail (external=false, thunk=true, hasNoReturn=true); fallthrough is excluded by Ghidra's flow model. This records Ghidra's FunctionManager flag, not an independent verification that the callee cannot return.","Ghidra Listing reports a terminal call at 0x113ca9 to 0x1079c0 <EXTERNAL>::abort (external=false, thunk=true, hasNoReturn=true); fallthrough is excluded by Ghidra's flow model. This records Ghidra's FunctionManager flag, not an independent verification that the callee cannot return.","Optional NativeAOT recovery is verified for .NET 8.0.22 RTR 9.1 Linux x64 ELF and Windows x64 PE targets on a Linux host. Other runtime layouts, target architectures and hosts are unsupported.","Type names and relationships use recovery heuristics; original C# source and custom field layouts are not recovered. Rehydrated analysis-memory bytes are derived, without original file offsets or runtime observations.","Method prototypes are Ghidra inferences, not original signatures. Pre-recovery conventions are retained; new functions use the loaded compiler default. Verify parameter roles against instructions and call sites.",The configured extension retains its actual JAR digest. Its reported source revision is not an attestation of caller-supplied build bytes.,"Known provider defect ghidra-9996 (jump-table-flow-references-omitted): Ghidra 12.2 can omit jump-table flow references and emit incorrect decompiler output for clang -O0 x86-64 switches whose case labels start above zero. Upstream issue https://github.com/NationalSecurityAgency/ghidra/issues/9996 is closed by c93917a622211349998f641de54cfdbe0e0e5bee, milestone 12.2.1, which is not yet released. This limitation is recorded for parsed 12.2 releases whose patch is below 12.2.1, including a zero patch and a suffix, and clears on 12.2.1. REA's verified switch lane compiles with -O2 and does not cover this shape."
+  relationship_coverage: null
+  locations[1]{kind,path}:
+    artifact-path,/home/hatch/workspace/nuitka-decompiler/fixtures/build/module/sample_app.cpython-312-x86_64-linux-gnu.so
+  evidence_links[1]: ev_f1ece6e3da81a0f0fe9d80661929c3b6f3b03c51e83857a32ec008bfaa7999d4
+  caller_input_path: fixtures/build/module/sample_app.cpython-312-x86_64-linux-gnu.so
+delivery:
+  kind: agent-budget-summary
+  setting: delivery.agent_result_budget_bytes
+  budget_bytes: 32768
+  budget_source: default
+  budget_minimum: 4096
+  budget_maximum: 10485760
+  complete_bytes: 63775
+  estimated_complete_tokens: 21259
+  evidence_id: ev_f1ece6e3da81a0f0fe9d80661929c3b6f3b03c51e83857a32ec008bfaa7999d4
+  retained: not-retained
+  rerun:
+    complete[2]: "--detail",complete
+    retained[2]: "--evidence_output",<new-bundle-path>
+  note: "Complete procedure_pseudo_code Evidence ev_f1ece6e3da81a0f0fe9d80661929c3b6f3b03c51e83857a32ec008bfaa7999d4 is 63775 bytes (about 21259 tokens, estimated at 3 bytes per token), over the agent result budget of 32768 bytes (delivery.agent_result_budget_bytes, source default), so its summary was delivered. Nothing was truncated. This invocation selected no --evidence_output, so it was not retained and nothing was written: rerun the same command with rerun.complete (--detail complete) for all of it inline, or with rerun.retained (--evidence_output <new-bundle-path>) to save it for inspect-analysis-view."

@@ -1,0 +1,47 @@
+$ source ~/workspace/tools/env.sh && timeout 600 analyzeHeadless /tmp/ghidra-proj nuitka_sample -import fixtures/build/module/sample_app.cpython-312-x86_64-linux-gnu.so -scriptPath /tmp/ghidra-scripts -postScript ExportDecompiled.java docs/reports/artifacts/ghidra-decompiled.c -deleteProject
+[log tail; full log was /tmp/ghidra-headless-full.log]
+    Apply Data Archives                        0.747 secs
+    Call Convention ID                         0.007 secs
+    Call-Fixup Installer                      44.635 secs
+    Create Address Tables                      0.581 secs
+    Create Address Tables - One Time           0.165 secs
+    Create Function                            1.644 secs
+    DWARF                                      0.113 secs
+    Data Reference                             0.423 secs
+    Decompiler Switch Analysis                 0.950 secs
+    Decompiler Switch Analysis - One Time     31.372 secs
+    Demangler GNU                              0.615 secs
+    Disassemble                                7.580 secs
+    Disassemble Entry Points                   0.082 secs
+    ELF Scalar Operand References              1.919 secs
+    Embedded Media                             0.014 secs
+    External Entry References                  0.001 secs
+    Function ID                                0.234 secs
+    Function Start Pre Search                  0.141 secs
+    Function Start Search                      0.293 secs
+    Function Start Search After Code           0.106 secs
+    Function Start Search After Data           0.098 secs
+    GCC Exception Handlers                     2.084 secs
+    Non-Returning Functions - Discovered       0.728 secs
+    Non-Returning Functions - Known            0.012 secs
+    Reference                                  0.732 secs
+    Shared Return Calls                        0.937 secs
+    Source Language Support                    0.073 secs
+    Stack                                      5.415 secs
+    Subroutine References                      0.262 secs
+    Subroutine References - One Time           0.000 secs
+    Variadic Function Signature Override       0.371 secs
+    x86 Constant Reference Analyzer           10.747 secs
+-----------------------------------------------------
+     Total Time   114 secs
+-----------------------------------------------------
+ (AutoAnalysisManager)  
+INFO  REPORT: Analysis succeeded for file: file:///home/hatch/workspace/nuitka-decompiler/fixtures/build/module/sample_app.cpython-312-x86_64-linux-gnu.so (HeadlessAnalyzer)  
+INFO  REPORT: Execute script: ExportDecompiled.java 'docs/reports/artifacts/ghidra-decompiled.c'  (HeadlessAnalyzer)  
+INFO  SCRIPT: /tmp/ghidra-scripts/ExportDecompiled.java (HeadlessAnalyzer)  
+INFO  ExportDecompiled.java> ExportDecompiled wrote docs/reports/artifacts/ghidra-decompiled.c functions=504 (GhidraScript)  
+INFO  ANALYZING changes made by post scripts: file:///home/hatch/workspace/nuitka-decompiler/fixtures/build/module/sample_app.cpython-312-x86_64-linux-gnu.so (HeadlessAnalyzer)  
+INFO  REPORT: Post-analysis succeeded for file: file:///home/hatch/workspace/nuitka-decompiler/fixtures/build/module/sample_app.cpython-312-x86_64-linux-gnu.so (HeadlessAnalyzer)  
+INFO  /sample_app.cpython-312-x86_64-linux-gnu.so: file created (root) (LocalFileSystem)  
+INFO  REPORT: Save succeeded for: /sample_app.cpython-312-x86_64-linux-gnu.so (nuitka_sample:/sample_app.cpython-312-x86_64-linux-gnu.so) (HeadlessAnalyzer)  
+INFO  REPORT: Import succeeded (HeadlessAnalyzer)  

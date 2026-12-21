@@ -1,0 +1,149 @@
+// 0.3.0 Ghidra script: copy to /tmp/ghidra-scripts-0.3.0/ExportModuleMain.java
+// Args: <outPath> <leaSiteOffset:implOffset>... (offsets from image base, hex)
+// Exports: function count, per-impl function/xrefs, module-body containing
+// function, globals-slot refs (hardcoded offsets below), matching symbols,
+// defined strings json/math/GREETING, decompile head+tail of module function.
+import ghidra.app.script.GhidraScript;
+import ghidra.app.decompiler.DecompInterface;
+import ghidra.app.decompiler.DecompileResults;
+import ghidra.program.model.address.Address;
+import ghidra.program.model.listing.Data;
+import ghidra.program.model.listing.DataIterator;
+import ghidra.program.model.listing.Function;
+import ghidra.program.model.listing.FunctionIterator;
+import ghidra.program.model.symbol.Reference;
+import ghidra.program.model.symbol.ReferenceIterator;
+import ghidra.program.model.symbol.Symbol;
+import ghidra.program.model.symbol.SymbolIterator;
+import java.io.FileWriter;
+import java.io.PrintWriter;
+import java.util.ArrayList;
+import java.util.List;
+
+public class ExportModuleMain extends GhidraScript {
+    @Override
+    public void run() throws Exception {
+        String[] args = getScriptArgs();
+        String outPath = args[0];
+        Address base = currentProgram.getImageBase();
+        int funcCount = 0;
+        List<Function> largest = new ArrayList<>();
+        FunctionIterator it = currentProgram.getFunctionManager().getFunctions(true);
+        while (it.hasNext()) {
+            Function f = it.next();
+            if (!f.isExternal()) { funcCount++; largest.add(f); }
+        }
+        largest.sort((a, b) -> Long.compare(b.getBody().getNumAddresses(),
+                                            a.getBody().getNumAddresses()));
+        Function moduleFn = null;
+        try (PrintWriter out = new PrintWriter(new FileWriter(outPath))) {
+            out.println("// ExportModuleMain program=" + currentProgram.getName()
+                + " image_base=" + base + " non-external functions=" + funcCount);
+            out.println("// Largest 8 functions:");
+            for (int i = 0; i < Math.min(8, largest.size()); i++) {
+                Function f = largest.get(i);
+                out.println("//   " + f.getName() + " " + f.getEntryPoint()
+                    + " body_bytes=" + f.getBody().getNumAddresses());
+            }
+            for (int i = 1; i < args.length; i++) {
+                String[] pair = args[i].split(":");
+                Address site = base.add(Long.parseLong(pair[0], 16));
+                Address impl = base.add(Long.parseLong(pair[1], 16));
+                Function implFn = getFunctionAt(impl);
+                Function siteFn = getFunctionContaining(site);
+                if (moduleFn == null) moduleFn = siteFn;
+                out.println("CANDIDATE " + i + " lea_site=" + site + " impl=" + impl
+                    + " impl_function=" + (implFn == null ? "NONE"
+                        : implFn.getName() + " body_bytes=" + implFn.getBody().getNumAddresses())
+                    + " site_function=" + (siteFn == null ? "NONE"
+                        : siteFn.getName() + "@" + siteFn.getEntryPoint()
+                          + " body_bytes=" + siteFn.getBody().getNumAddresses()));
+                ReferenceIterator refs =
+                    currentProgram.getReferenceManager().getReferencesTo(impl);
+                int n = 0;
+                while (refs.hasNext()) {
+                    Reference r = refs.next();
+                    out.println("  xref from=" + r.getFromAddress()
+                        + " type=" + r.getReferenceType());
+                    n++;
+                }
+                out.println("  xref_count=" + n);
+            }
+            // globals-slot candidates (from pwntools top rip-relative refs)
+            for (String g : new String[]{"468ca8", "46aa70", "4686a8", "468660"}) {
+                Address slot = base.add(Long.parseLong(g, 16));
+                Symbol sym = getSymbolAt(slot);
+                ReferenceIterator refs =
+                    currentProgram.getReferenceManager().getReferencesTo(slot);
+                int n = 0; List<String> first = new ArrayList<>();
+                while (refs.hasNext()) {
+                    Reference r = refs.next();
+                    if (n < 8) {
+                        Function cf = getFunctionContaining(r.getFromAddress());
+                        first.add(r.getFromAddress() + " in "
+                            + (cf == null ? "NONE" : cf.getName()));
+                    }
+                    n++;
+                }
+                out.println("GLOBALS slot=" + slot + " symbol="
+                    + (sym == null ? "NONE" : sym.getName())
+                    + " ref_count=" + n + " first_refs=" + first);
+            }
+            // symbols of interest
+            SymbolIterator syms = currentProgram.getSymbolTable().getAllSymbols(true);
+            int symHits = 0;
+            while (syms.hasNext()) {
+                Symbol s = syms.next();
+                String nm = s.getName();
+                String low = nm.toLowerCase();
+                if (low.contains("json") || low.contains("math")
+                        || nm.contains("Calculator") || nm.contains("GREETING")
+                        || nm.equals("main") || nm.equals("Py_Main")) {
+                    out.println("SYMBOL " + nm + " @ " + s.getAddress());
+                    symHits++;
+                }
+            }
+            out.println("SYMBOL_HITS=" + symHits);
+            // defined strings exactly json/math or containing GREETING
+            DataIterator dit = currentProgram.getListing().getDefinedData(true);
+            int strHits = 0;
+            while (dit.hasNext() && strHits < 40) {
+                Data d = dit.next();
+                Object v = d.getValue();
+                if (v instanceof String) {
+                    String sv = (String) v;
+                    if (sv.equals("json") || sv.equals("math")
+                            || sv.contains("GREETING") || sv.equals("__main__")) {
+                        out.println("STRING " + d.getAddress() + " " + sv);
+                        strHits++;
+                    }
+                }
+            }
+            out.println("STRING_HITS_SHOWN=" + strHits);
+            if (moduleFn != null) {
+                DecompInterface decomp = new DecompInterface();
+                decomp.openProgram(currentProgram);
+                out.println("\n// ===== DECOMPILE module-body " + moduleFn.getName()
+                    + " @ " + moduleFn.getEntryPoint() + " body_bytes="
+                    + moduleFn.getBody().getNumAddresses() + " =====");
+                DecompileResults res = decomp.decompileFunction(moduleFn, 180, monitor);
+                if (res != null && res.getDecompiledFunction() != null) {
+                    String c = res.getDecompiledFunction().getC();
+                    out.println("// decompiled_chars=" + c.length());
+                    if (c.length() > 16000) {
+                        out.println(c.substring(0, 4000));
+                        out.println("// ...[middle truncated]...");
+                        out.println(c.substring(c.length() - 12000));
+                    } else {
+                        out.println(c);
+                    }
+                } else {
+                    out.println("// DECOMPILE FAILED: "
+                        + (res == null ? "null result" : res.getErrorMessage()));
+                }
+                decomp.dispose();
+            }
+        }
+        println("ExportModuleMain wrote " + outPath + " functions=" + funcCount);
+    }
+}

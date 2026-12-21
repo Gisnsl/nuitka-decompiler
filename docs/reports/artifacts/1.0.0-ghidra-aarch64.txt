@@ -1,0 +1,68 @@
+program=1.0.0-arch-aarch64.elf
+language=AARCH64:LE:64:v8A
+image_base=0x100000
+executable_format=Executable and Linking Format (ELF)
+functions_total=30
+functions_non_external=30
+named_function main @ 00100700 offset=0x700 body_bytes=144
+named_function greet_arabic @ 001008e0 offset=0x8e0 body_bytes=12
+named_function classify_value @ 00100900 offset=0x900 body_bytes=40
+defined_strings_matching_markers:
+  string @ 001009c8 offset=0x9c8 value=hello from the architecture sample
+defined_strings_matching_count=1
+===== decompile main @ 00100700 =====
+decompile_chars=503
+
+undefined8 main(int param_1,long param_2)
+
+{
+  int iVar1;
+  char *pcVar2;
+  undefined8 uVar3;
+  undefined8 uVar4;
+  
+  pcVar2 = (char *)greet_arabic();
+  iVar1 = puts(pcVar2);
+  pcVar2 = (char *)greet_english(iVar1);
+  puts(pcVar2);
+  uVar3 = classify_value(param_1 + -1);
+  uVar4 = total_upto(10);
+  __printf_chk(2,"%s %ld argc=%d\n",uVar3,uVar4,param_1);
+  if ((1 < param_1) && (iVar1 = strcmp(*(char **)(param_2 + 8),"--english"), iVar1 == 0)) {
+    puts("english mode enabled");
+  }
+  return 0;
+}
+
+
+===== decompile greet_arabic @ 001008e0 =====
+decompile_chars=63
+
+undefined1 * greet_arabic(void)
+
+{
+  return &DAT_00100980;
+}
+
+
+===== decompile classify_value @ 00100900 =====
+decompile_chars=262
+
+undefined * classify_value(int param_1)
+
+{
+  undefined *puVar1;
+  undefined *puVar2;
+  
+  puVar1 = &DAT_00100a08;
+  if (param_1 != 0) {
+    puVar1 = &DAT_00100a18;
+  }
+  puVar2 = &DAT_001009f0;
+  if (-1 < param_1) {
+    puVar2 = puVar1;
+  }
+  return puVar2;
+}
+
+

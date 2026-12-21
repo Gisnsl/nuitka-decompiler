@@ -1,0 +1,65 @@
+[build-system]
+requires = ["setuptools>=77"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "nuitka-decompiler"
+version = "1.0.0"
+description = "Recover readable Python modules, constants and structure from Nuitka-compiled binaries"
+readme = "README.md"
+requires-python = ">=3.9"
+license = "MIT"
+authors = [
+    { name = "أحمد الحراني" },
+]
+keywords = ["nuitka", "decompiler", "reverse-engineering", "python"]
+classifiers = [
+    "Development Status :: 4 - Beta",
+    "Environment :: Console",
+    "Intended Audience :: Developers",
+    "Operating System :: OS Independent",
+    "Programming Language :: Python :: 3",
+    "Programming Language :: Python :: 3.9",
+    "Programming Language :: Python :: 3.10",
+    "Programming Language :: Python :: 3.11",
+    "Programming Language :: Python :: 3.12",
+    "Programming Language :: Python :: 3.13",
+    "Programming Language :: Python :: 3.14",
+    "Topic :: Software Development :: Disassemblers",
+]
+# Core is pure Python with NO required dependencies, by measurement:
+# the built-in ELF parser matched pyelftools exactly on 10 real
+# fixtures (288/288 sections, 2468/2468 symbols) and additionally
+# does function discovery / PLT mapping / strings, so pyelftools
+# earned no place; disassembly (lift + body recovery) runs on the
+# built-in pure-Python decoders -- x86decode for x86-64/x86-32
+# (matched reference instruction boundaries on 2,061,308
+# instructions, 0 unknown, when measured) and armdecode for
+# arm64/arm32 -- so there is no native disassembler dependency or
+# extra at all.  Keeping the core dependency-free is also what
+# makes plain `pip install .` work on Termux/Android
+# (Python 3.14), where a zstandard wheel may not exist and a source
+# build would need a C toolchain.
+dependencies = []
+
+[project.urls]
+Homepage = "https://github.com/Gisnsl/nuitka-decompiler"
+Repository = "https://github.com/Gisnsl/nuitka-decompiler"
+Issues = "https://github.com/Gisnsl/nuitka-decompiler/issues"
+Author = "https://github.com/Gisnsl"
+
+[project.optional-dependencies]
+# zstandard: onefile payload decompression.  Fallbacks without it:
+# Python 3.14+ stdlib compression.zstd, system libzstd, zstd CLI.
+# (Disassembly needs no extra: the decoders are built in.)
+onefile = ["zstandard>=0.19"]
+all = ["zstandard>=0.19"]
+
+[project.scripts]
+nuitka-decompiler = "nuitka_decompiler.cli:main"
+
+[tool.setuptools.packages.find]
+where = ["src"]
+
+[tool.setuptools.package-data]
+"nuitka_decompiler.vendor.py_cdec" = ["LICENSE", "NOTICE.md"]

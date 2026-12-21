@@ -1,0 +1,42 @@
+$ TMPDIR=/tmp/rea-tmp-1.0.0 timeout 600 rea inspect --provider ghidra docs/reports/artifacts/1.0.0-arch-aarch64.elf
+error: Analysis failed
+code: capability_unavailable
+category: unsupported_provider
+message: "Unsupported elf target for resolve_analysis_profile at /home/hatch/workspace/nuitka-decompiler/docs/reports/artifacts/1.0.0-arch-aarch64.elf: NativeAOT recovery requires an x86-64 ELF or native PE target on Linux; PE/CLI and ReadyToRun assemblies use inspect_managed_artifact; omit REA_GHIDRA_NATIVEAOT_JAR for ordinary native analysis."
+retryable: false
+remediation:
+  action: The selected target's elf form is outside what resolve_analysis_profile reads. Choose another operation or provider for this target.
+details:
+  operation: open_binary
+  selection_reason: target_unsupported
+  requested_provider_id: ghidra
+  candidate_ids[4]: ghidra,hopper,ida,kuna
+  rejections[3]:
+    - provider_id: ghidra
+      origin: target
+      code: target_format_unsupported
+      reason: NativeAOT recovery requires an x86-64 ELF or native PE target on Linux; PE/CLI and ReadyToRun assemblies use inspect_managed_artifact; omit REA_GHIDRA_NATIVEAOT_JAR for ordinary native analysis.
+      diagnostics:
+        path: /home/hatch/workspace/nuitka-decompiler/docs/reports/artifacts/1.0.0-arch-aarch64.elf
+        error_tag: AnalysisTargetFailureError
+    - provider_id: hopper
+      origin: availability
+      code: executable_missing
+      reason: "Hopper launcher is missing or not executable: /opt/hopper/bin/Hopper"
+      remediation: "Run rea setup to install Hopper, or set HOPPER_LAUNCHER_PATH to an executable Hopper launcher in the environment that starts REA, then restart REA."
+      diagnostics:
+        launcher_path: /opt/hopper/bin/Hopper
+        platform: linux
+    - provider_id: ida
+      origin: availability
+      code: not_configured
+      reason: "REA configuration is invalid: Set REA_IDA_MCP_CONFIG to an upstream IDA MCP JSON registration; see docs/providers/ida-provider.md."
+      remediation: "Correct REA_IDA_MCP_CONFIG in the environment that starts REA (your shell or the MCP client's registration), then rerun."
+      diagnostics:
+        configured: false
+        registration_path: null
+        live_connection_probed: false
+        configuration_details:
+          settings[1]{setting,constraint}:
+            REA_IDA_MCP_CONFIG,Set REA_IDA_MCP_CONFIG to an upstream IDA MCP JSON registration; see docs/providers/ida-provider.md.
+exit=1

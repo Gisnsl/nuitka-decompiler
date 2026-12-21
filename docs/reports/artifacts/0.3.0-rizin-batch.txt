@@ -1,0 +1,211 @@
+ERROR: Cannot peek memory without specifying an address (esil address: 0x000611b0)
+ERROR: Cannot peek memory without specifying an address (esil address: 0x00061268)
+ERROR: Cannot peek memory without specifying an address (esil address: 0x00061360)
+ERROR: Cannot peek memory without specifying an address (esil address: 0x00061490)
+AFL_COUNT
+381
+AFI_MODULE_LEA_SITE
+AFI_MAIN_IMPL
+AXT_MAIN_IMPL
+(nofunc) 0x2b11c [DATA] lea rdi, qword [0x00027c00]
+AXT_INIT_IMPL
+(nofunc) 0x2aba6 [DATA] lea rdi, qword [0x0001ea90]
+AFL_MAIN_IMPL
+AFL_MODULE_FN
+0x000206d0   40 529  -> 506  fcn.000206d0
+0x000208f0  152 2111 -> 1998 fcn.000208f0
+0x00021130   17 166  -> 147  fcn.00021130
+0x00021c40   11 201  -> 191  fcn.00021c40
+0x00021d10   24 385  -> 372  fcn.00021d10
+0x00021ea0   26 431  -> 409  fcn.00021ea0
+0x00022050   16 284  -> 269  fcn.00022050
+0x00022170   16 284  -> 269  fcn.00022170
+0x00023480   33 614  -> 587  fcn.00023480
+0x00023f70   71 1192 -> 1166 fcn.00023f70
+0x00024420   67 1242 -> 1184 fcn.00024420
+0x00024900   54 906  -> 880  fcn.00024900
+0x00024c90   16 499  -> 493  fcn.00024c90
+0x00024e90   31 803  -> 772  fcn.00024e90
+0x000252e0   19 215  -> 194  fcn.000252e0
+0x00025670   59 711  -> 662  fcn.00025670
+0x00025940   16 290  -> 259  fcn.00025940
+0x00025a70   42 545  -> 519  fcn.00025a70
+0x0002c210   57 958  -> 915  fcn.0002c210
+0x0002c5d0   61 1028 -> 1003 fcn.0002c5d0
+0x0002c9e0  154 3173 -> 3071 fcn.0002c9e0
+0x0002d650  173 2959 -> 2852 fcn.0002d650
+0x0002e1e0   39 791  -> 771  fcn.0002e1e0
+IZZ_JSON
+0x0006b107 0x0006b107   12   13 .rodata   ascii   json.scanner
+0x0006b114 0x0006b114   12   13 .rodata   ascii   json.encoder
+0x0006b121 0x0006b121   12   13 .rodata   ascii   json.decoder
+0x0006b12e 0x0006b12e    4    5 .rodata   ascii   json
+0x000cd084 0x000ce084  884  884 .data     ascii   _crypt _dbm _testbuffer _testcapi _tkinter array _asyncio _bisect _contextvars _csv _heapq _json _lsprof _opcode _pickle _queue _random _struct _xxsubinterpreters _xxinterpchannels _zoneinfo audioop math cmath _statistics _datetime _decimal binascii _bz2 _lzma zlib readline _md5 _sha1 _sha2 _sha3 _blake2 pyexpat _elementtree _codecs_cn _codecs_hk _codecs_iso2022 _codecs_jp _codecs_kr _codecs_tw _multibytecodec unicodedata fcntl grp mmap ossaudiodev _posixsubprocess resource select _socket spwd syslog termios _posixshmem _multiprocessing _ctypes _curses _curses_panel _sqlite3 _ssl _hashlib _uuid xxsubtype _xxtestfuzz _testinternalcapi _testimportmultiple _testmultiphase _testsinglephase _ctypes_test atexit faulthandler posix _signal _tracemalloc _codecs _collections errno _io itertools _sre _thread time _typing _weakref _abc _functools _locale _operator _stat _symtable pwd
+0x000cd45c 0x000ce45c 2047 2047 .data     ascii   Modules/arraymodule.o Modules/_asynciomodule.o Modules/_bisectmodule.o Modules/_contextvarsmodule.o Modules/_csv.o Modules/_heapqmodule.o Modules/_json.o Modules/_lsprof.o Modules/rotatingtree.o Modules/_opcode.o Modules/_pickle.o Modules/_queuemodule.o Modules/_randommodule.o Modules/_struct.o Modules/_xxsubinterpretersmodule.o Modules/_xxinterpchannelsmodule.o Modules/_zoneinfo.o Modules/audioop.o Modules/mathmodule.o Modules/cmathmodule.o Modules/_statisticsmodule.o Modules/_datetimemodule.o Modules/_decimal/_decimal.o Modules/binascii.o Modules/_bz2module.o Modules/_lzmamodule.o Modules/zlibmodule.o Modules/readline.o Modules/md5module.o Modules/_hacl/Hacl_Hash_MD5.o Modules/sha1module.o Modules/_hacl/Hacl_Hash_SHA1.o Modules/sha2module.o Modules/sha3module.o Modules/_hacl/Hacl_Hash_SHA3.o Modules/_blake2/blake2module.o Modules/_blake2/blake2b_impl.o Modules/_blake2/blake2s_impl.o Modules/pyexpat.o Modules/_elementtree.o Modules/cjkcodecs/_codecs_cn.o Modules/cjkcodecs/_codecs_hk.o Modules/cjkcodecs/_codecs_iso2022.o Modules/cjkcodecs/_codecs_jp.o Modules/cjkcodecs/_codecs_kr.o Modules/cjkcodecs/_codecs_tw.o Modules/cjkcodecs/multibytecodec.o Modules/unicodedata.o Modules/fcntlmodule.o Modules/grpmodule.o Modules/mmapmodule.o Modules/ossaudiodev.o Modules/_posixsubprocess.o Modules/resource.o Modules/selectmodule.o Modules/socketmodule.o Modules/spwdmodule.o Modules/syslogmodule.o Modules/termios.o Modules/_multiprocessing/posixshmem.o Modules/_multiprocessing/multiprocessing.o Modules/_multiprocessing/semaphore.o Modules/_ctypes/_ctypes.o Modules/_ctypes/callbacks.o Modules/_ctypes/callproc.o Modules/_ctypes/stgdict.o Modules/_ctypes/cfield.o Modules/_cursesmodule.o Modules/_curses_panel.o Modules/_sqlite/blob.o Modules/_sqlite/connection.o Modules/_sqlite/cursor.o Modules/_sqlite/microprotocols.o Modules/_sqlite/module.o Modules/_sqlite/prepare_protocol.o Modules/_sqlite/row.o Modules/_sqlite/statement.o Modules/_sqlite/util.o Modules/_ssl.o Modules/_hashopenssl.o Modules/_uuidmodule.o Modules/xxsubtype.o 
+0x000cf3d7 0x000d03d7   20   20 .data     ascii   MODULE__JSON_LDFLAGS
+0x000cf3ed 0x000d03ed   18   18 .data     ascii   MODULE__JSON_STATE
+0x00276c23 0x00277c23   32   33 .data     ascii   Message.json.<locals>.transformR
+0x00276cdb 0x00277cdb   19   20 .data     ascii   jsonz\fMessage.jsonK
+0x00278502 0x00279502    5    5 .data     ascii   jsonz
+0x00278508 0x00279508   21   22 .data     ascii   PackageMetadata.json(
+0x002b1946 0x002b2946   12   12 .data     ascii   \vJSONDecoder
+0x002b1954 0x002b2954   15   15 .data     ascii   JSONDecodeError
+0x002b1964 0x002b2964   13   13 .data     ascii   \vJSONEncoderz
+0x002b1be9 0x002b2be9    9    9 .data     ascii   \ajson.pyr
+0x002b254b 0x002b354b   55   55 .data     ascii   z5the JSON object must be str, bytes or bytearray, not 
+0x002b2b57 0x002b3b57   12   12 .data     ascii   \vJSONDecoder
+0x002b2b65 0x002b3b65   15   15 .data     ascii   JSONDecodeError
+0x002b2d6c 0x002b3d6c   16   16 .data     ascii   json/decoder.pyr
+0x002b2d82 0x002b3d82   24   24 .data     ascii   JSONDecodeError.__init__
+0x002b2ed7 0x002b3ed7   27   28 .data     ascii   JSONDecodeError.__reduce__*
+0x002b3e20 0x002b4e20   13   14 .data     ascii   \nJSONObjectrk
+0x002b4450 0x002b5450   12   13 .data     ascii   \tJSONArrayro
+0x002b48e1 0x002b58e1   20   20 .data     ascii   JSONDecoder.__init__
+0x002b4ac6 0x002b5ac6   19   19 .data     ascii   JSONDecoder.decodeM
+0x002b4c39 0x002b5c39   23   23 .data     ascii   JSONDecoder.raw_decodeX
+0x002b4d66 0x002b5d66    5    5 .data     ascii   jsonr
+0x002b4d71 0x002b5d71    6    6 .data     ascii   _jsonr
+0x002b5389 0x002b6389   15   15 .data     ascii   json/encoder.py
+0x002b5813 0x002b6813   13   13 .data     ascii   \vJSONEncoderr
+0x002b59e6 0x002b69e6   21   22 .data     ascii   JSONEncoder.__init__i
+0x002b5aeb 0x002b6aeb   26   26 .data     ascii    is not JSON serializable)
+0x002b5b43 0x002b6b43   19   19 .data     ascii   JSONEncoder.default
+0x002b5d1c 0x002b6d1c   18   18 .data     ascii   JSONEncoder.encode
+0x002b6095 0x002b7095   73   73 .data     ascii   \bInfinityz\t-Infinityz2Out of range float values are not JSON compliant: )
+0x002b612a 0x002b712a   51   51 .data     ascii   \bfloatstrz(JSONEncoder.iterencode.<locals>.floatstr
+0x002b628b 0x002b728b   22   22 .data     ascii   JSONEncoder.iterencode
+0x002b774b 0x002b874b    6    6 .data     ascii   _jsonr
+0x002b80dd 0x002b90dd   17   18 .data     ascii   json/scanner.pyr'
+0x002b85af 0x002b95af    6    6 .data     ascii   _jsonr
+0x002ceb10 0x002cfb10    6    6 .data     ascii   .jsonz
+0x002ceb17 0x002cfb17   31   31 .data     ascii   application/jsonz\f.webmanifestz
+0x002ceb37 0x002cfb37   26   26 .data     ascii   application/manifest+jsonz
+0x00459f0d 0x0045af0d    5    6 .data     ascii   ajson
+IZZ_MATH
+0x00097bfd 0x00098bfd    5    5 .data     ascii   _math
+0x000a7d03 0x000a8d03    5    5 .data     ascii   mathr
+0x000cd084 0x000ce084  884  884 .data     ascii   _crypt _dbm _testbuffer _testcapi _tkinter array _asyncio _bisect _contextvars _csv _heapq _json _lsprof _opcode _pickle _queue _random _struct _xxsubinterpreters _xxinterpchannels _zoneinfo audioop math cmath _statistics _datetime _decimal binascii _bz2 _lzma zlib readline _md5 _sha1 _sha2 _sha3 _blake2 pyexpat _elementtree _codecs_cn _codecs_hk _codecs_iso2022 _codecs_jp _codecs_kr _codecs_tw _multibytecodec unicodedata fcntl grp mmap ossaudiodev _posixsubprocess resource select _socket spwd syslog termios _posixshmem _multiprocessing _ctypes _curses _curses_panel _sqlite3 _ssl _hashlib _uuid xxsubtype _xxtestfuzz _testinternalcapi _testimportmultiple _testmultiphase _testsinglephase _ctypes_test atexit faulthandler posix _signal _tracemalloc _codecs _collections errno _io itertools _sre _thread time _typing _weakref _abc _functools _locale _operator _stat _symtable pwd
+0x000cd45c 0x000ce45c 2047 2047 .data     ascii   Modules/arraymodule.o Modules/_asynciomodule.o Modules/_bisectmodule.o Modules/_contextvarsmodule.o Modules/_csv.o Modules/_heapqmodule.o Modules/_json.o Modules/_lsprof.o Modules/rotatingtree.o Modules/_opcode.o Modules/_pickle.o Modules/_queuemodule.o Modules/_randommodule.o Modules/_struct.o Modules/_xxsubinterpretersmodule.o Modules/_xxinterpchannelsmodule.o Modules/_zoneinfo.o Modules/audioop.o Modules/mathmodule.o Modules/cmathmodule.o Modules/_statisticsmodule.o Modules/_datetimemodule.o Modules/_decimal/_decimal.o Modules/binascii.o Modules/_bz2module.o Modules/_lzmamodule.o Modules/zlibmodule.o Modules/readline.o Modules/md5module.o Modules/_hacl/Hacl_Hash_MD5.o Modules/sha1module.o Modules/_hacl/Hacl_Hash_SHA1.o Modules/sha2module.o Modules/sha3module.o Modules/_hacl/Hacl_Hash_SHA3.o Modules/_blake2/blake2module.o Modules/_blake2/blake2b_impl.o Modules/_blake2/blake2s_impl.o Modules/pyexpat.o Modules/_elementtree.o Modules/cjkcodecs/_codecs_cn.o Modules/cjkcodecs/_codecs_hk.o Modules/cjkcodecs/_codecs_iso2022.o Modules/cjkcodecs/_codecs_jp.o Modules/cjkcodecs/_codecs_kr.o Modules/cjkcodecs/_codecs_tw.o Modules/cjkcodecs/multibytecodec.o Modules/unicodedata.o Modules/fcntlmodule.o Modules/grpmodule.o Modules/mmapmodule.o Modules/ossaudiodev.o Modules/_posixsubprocess.o Modules/resource.o Modules/selectmodule.o Modules/socketmodule.o Modules/spwdmodule.o Modules/syslogmodule.o Modules/termios.o Modules/_multiprocessing/posixshmem.o Modules/_multiprocessing/multiprocessing.o Modules/_multiprocessing/semaphore.o Modules/_ctypes/_ctypes.o Modules/_ctypes/callbacks.o Modules/_ctypes/callproc.o Modules/_ctypes/stgdict.o Modules/_ctypes/cfield.o Modules/_cursesmodule.o Modules/_curses_panel.o Modules/_sqlite/blob.o Modules/_sqlite/connection.o Modules/_sqlite/cursor.o Modules/_sqlite/microprotocols.o Modules/_sqlite/module.o Modules/_sqlite/prepare_protocol.o Modules/_sqlite/row.o Modules/_sqlite/statement.o Modules/_sqlite/util.o Modules/_ssl.o Modules/_hashopenssl.o Modules/_uuidmodule.o Modules/xxsubtype.o 
+0x000ce076 0x000cf076   18   18 .data     ascii   MODULE_CMATH_DEPSz
+0x000ce089 0x000cf089   17   17 .data     ascii   ./Modules/_math.h
+0x000ce09c 0x000cf09c   20   20 .data     ascii   MODULE_CMATH_LDFLAGS
+0x000ce0b2 0x000cf0b2   18   18 .data     ascii   MODULE_CMATH_STATE
+0x000ce19d 0x000cf19d   16   16 .data     ascii   MODULE_MATH_DEPS
+0x000ce1af 0x000cf1af   19   19 .data     ascii   MODULE_MATH_LDFLAGS
+0x000ce1c4 0x000cf1c4   17   17 .data     ascii   MODULE_MATH_STATE
+0x0024856d 0x0024956d    7    7 .data     ascii   imath;u
+0x00248846 0x00249846    7    7 .data     ascii   jmath;u
+0x00368943 0x00369943    4    4 .data     ascii   math
+0x00424dba 0x00425dba    4    4 .data     ascii   math
+0x00459f13 0x0045af13    5    6 .data     ascii   amath
+IZZ_GREETING
+0x00459f36 0x0045af36    9   10 .data     ascii   aGREETING
+PD_MAIN_LEA
+            0x0002b110      xor   ecx, ecx
+            0x0002b112      xor   r8d, r8d
+            0x0002b115      push  0x00
+            0x0002b117      xor   edx, edx
+            0x0002b119      mov   rcx, r12
+            0x0002b11c      lea   rdi, qword [0x00027c00]
+            0x0002b123      push  0x00
+            0x0002b125      push  0x00
+            0x0002b127      push  r13
+            0x0002b129      push  0x00
+            0x0002b12b      call  fcn.00024e90
+            0x0002b130      mov   rsi, qword [data.00468ca8]           ; [0x468ca8:8]=0
+            0x0002b137      add   rsp, 0x30
+            0x0002b13b      mov   rdi, rbx
+            0x0002b13e      mov   rdx, qword [0x00468ca0]              ; [0x468ca0:8]=0
+            0x0002b145      mov   rcx, rax
+PD_MAIN_IMPL_HEAD
+            ; DATA XREF from fcn.00025a70 @ +0x56ac
+            0x00027c00      endbr64
+            0x00027c04      push  rbp
+            0x00027c05      mov   rbp, rsp
+            0x00027c08      push  r15
+            0x00027c0a      push  r14
+            0x00027c0c      push  r13
+            0x00027c0e      push  r12
+            0x00027c10      push  rbx
+            0x00027c11      mov   rbx, rdi
+            0x00027c14      sub   rsp, 0xc8
+AXT_GLOBALS_TOP
+main 0x178ea [DATA] cmp qword [data.0046aa70], 0x00
+main 0x178ff [DATA] mov rsi, qword [data.0046aa70]
+main 0x17a41 [DATA] mov qword [data.0046aa70], rax
+fcn.0003ebe0 0x3ebee [DATA] mov rsi, qword [data.0046aa70]
+fcn.0003ebe0 0x3eda8 [DATA] mov qword [data.0046aa70], rax
+fcn.00042990 0x429a2 [DATA] mov rsi, qword [data.0046aa70]
+fcn.00042990 0x42a39 [DATA] mov qword [data.0046aa70], rax
+(nofunc) 0x55c68 [DATA] mov rsi, qword [data.0046aa70]
+(nofunc) 0x55cb1 [DATA] mov qword [data.0046aa70], rax
+fcn.00055d00 0x55e20 [DATA] mov rsi, qword [data.0046aa70]
+fcn.00055d00 0x55e69 [DATA] mov qword [data.0046aa70], rax
+(nofunc) 0x56030 [DATA] mov rsi, qword [data.0046aa70]
+(nofunc) 0x56079 [DATA] mov qword [data.0046aa70], rax
+(nofunc) 0x56178 [DATA] mov rsi, qword [data.0046aa70]
+(nofunc) 0x561c1 [DATA] mov qword [data.0046aa70], rax
+(nofunc) 0x562b8 [DATA] mov rsi, qword [data.0046aa70]
+(nofunc) 0x56301 [DATA] mov qword [data.0046aa70], rax
+(nofunc) 0x563f8 [DATA] mov rsi, qword [data.0046aa70]
+(nofunc) 0x56441 [DATA] mov qword [data.0046aa70], rax
+(nofunc) 0x565b0 [DATA] mov rsi, qword [data.0046aa70]
+(nofunc) 0x565f9 [DATA] mov qword [data.0046aa70], rax
+(nofunc) 0x56770 [DATA] mov rsi, qword [data.0046aa70]
+(nofunc) 0x567b9 [DATA] mov qword [data.0046aa70], rax
+(nofunc) 0x568b8 [DATA] mov rsi, qword [data.0046aa70]
+(nofunc) 0x56901 [DATA] mov qword [data.0046aa70], rax
+(nofunc) 0x56b60 [DATA] mov rsi, qword [data.0046aa70]
+(nofunc) 0x56ba9 [DATA] mov qword [data.0046aa70], rax
+(nofunc) 0x56db8 [DATA] mov rsi, qword [data.0046aa70]
+(nofunc) 0x56e01 [DATA] mov qword [data.0046aa70], rax
+(nofunc) 0x5c700 [DATA] mov rsi, qword [data.0046aa70]
+(nofunc) 0x5c759 [DATA] mov qword [data.0046aa70], rax
+(nofunc) 0x5c8c8 [DATA] mov rsi, qword [data.0046aa70]
+(nofunc) 0x5c8f8 [DATA] mov rsi, qword [data.0046aa70]
+(nofunc) 0x5c941 [DATA] mov qword [data.0046aa70], rax
+(nofunc) 0x5c999 [DATA] mov qword [data.0046aa70], rax
+(nofunc) 0x5d540 [DATA] mov rsi, qword [data.0046aa70]
+(nofunc) 0x5d585 [DATA] mov qword [data.0046aa70], rax
+(nofunc) 0x5e310 [DATA] mov rsi, qword [data.0046aa70]
+(nofunc) 0x5e340 [DATA] mov rsi, qword [data.0046aa70]
+(nofunc) 0x5e387 [DATA] mov qword [data.0046aa70], rax
+(nofunc) 0x5e455 [DATA] mov qword [data.0046aa70], rax
+fcn.00022050 0x2205a [DATA] mov rax, qword [data.00468ca8]
+fcn.00022170 0x2217a [DATA] mov rax, qword [data.00468ca8]
+(nofunc) 0x27d63 [DATA] mov rdi, qword [data.00468ca8]
+(nofunc) 0x27dff [DATA] mov rdi, qword [data.00468ca8]
+(nofunc) 0x28015 [DATA] mov rdi, qword [data.00468ca8]
+(nofunc) 0x28097 [DATA] mov rdi, qword [data.00468ca8]
+(nofunc) 0x2817d [DATA] mov rdi, qword [data.00468ca8]
+(nofunc) 0x28306 [DATA] mov rdi, qword [data.00468ca8]
+(nofunc) 0x28397 [DATA] mov rdi, qword [data.00468ca8]
+(nofunc) 0x285d4 [DATA] mov rdi, qword [data.00468ca8]
+(nofunc) 0x2a5f3 [DATA] mov qword [data.00468ca8], rsi
+(nofunc) 0x2a631 [DATA] mov rdi, qword [data.00468ca8]
+(nofunc) 0x2a6a7 [DATA] mov rsi, qword [data.00468ca8]
+(nofunc) 0x2a6d9 [DATA] mov rsi, qword [data.00468ca8]
+(nofunc) 0x2a712 [DATA] mov rsi, qword [data.00468ca8]
+(nofunc) 0x2a759 [DATA] mov rsi, qword [data.00468ca8]
+(nofunc) 0x2a77c [DATA] mov rsi, qword [data.00468ca8]
+(nofunc) 0x2a799 [DATA] mov rsi, qword [data.00468ca8]
+(nofunc) 0x2a7f7 [DATA] mov rsi, qword [data.00468ca8]
+(nofunc) 0x2a904 [DATA] movhps xmm0, qword [data.00468ca8]
+(nofunc) 0x2a93f [DATA] mov rsi, qword [data.00468ca8]
+(nofunc) 0x2a977 [DATA] movhps xmm0, qword [data.00468ca8]
+(nofunc) 0x2a9b4 [DATA] mov rsi, qword [data.00468ca8]
+(nofunc) 0x2a9d4 [DATA] mov rsi, qword [data.00468ca8]
+(nofunc) 0x2aa60 [DATA] mov rsi, qword [data.00468ca8]
+(nofunc) 0x2aa85 [DATA] mov rsi, qword [data.00468ca8]
+(nofunc) 0x2aaa8 [DATA] mov rsi, qword [data.00468ca8]
+(nofunc) 0x2aac7 [DATA] mov rsi, qword [data.00468ca8]
+(nofunc) 0x2aaea [DATA] mov rsi, qword [data.00468ca8]
+(nofunc) 0x2aee0 [DATA] mov rsi, qword [data.00468ca8]
+(nofunc) 0x2af86 [DATA] mov rsi, qword [data.00468ca8]
+(nofunc) 0x2aff4 [DATA] mov rsi, qword [data.00468ca8]
+(nofunc) 0x2b062 [DATA] mov rsi, qword [data.00468ca8]
+(nofunc) 0x2b0d0 [DATA] mov rsi, qword [data.00468ca8]
+(nofunc) 0x2b130 [DATA] mov rsi, qword [data.00468ca8]
+(nofunc) 0x2b154 [DATA] mov rdi, qword [data.00468ca8]
+(nofunc) 0x2b261 [DATA] mov rsi, qword [data.00468ca8]
+(nofunc) 0x2b48a [DATA] mov rsi, qword [data.00468ca8]

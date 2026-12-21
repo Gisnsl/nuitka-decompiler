@@ -1,0 +1,33 @@
+$ PYTHONWARNINGS=ignore .venv-fixtures/bin/python /tmp/measure_vendored.py  # vendored py-cdec via nuitka_decompiler.pyc_source.decompile_bytecode_dir, timeout=10s/file
+vendored main.py: /home/hatch/workspace/nuitka-decompiler/src/nuitka_decompiler/vendor/py_cdec/main.py
+autopep8 in vendored module: None
+sha256 d840e18c2695c3adb74a5c6cf4ba3074f64d3e5b869f7e78ad85b76962160e62 src/nuitka_decompiler/vendor/py_cdec/main.py
+sha256 70cbaeedd3c7b01da916451680f3b37beb878ec7b1bbb1d06b2566693d732b18 src/nuitka_decompiler/vendor/py_cdec/__init__.py
+sha256 67ccd3728563288f4b6b9d552c154ae94a2cbb4e4147b2865756018ab7242401 src/nuitka_decompiler/vendor/py_cdec/LICENSE
+
+== sample_app: extracted=290 converted=290 compiled_ok=131 failed=159 elapsed=11.6s
+  fail[recovered_source_syntax_error]=159
+  e.g. _aix_support.py -> recovered_source_syntax_error: line 8: invalid syntax
+  e.g. _collections_abc.py -> recovered_source_syntax_error: line 8: invalid syntax
+  e.g. _compat_pickle.py -> recovered_source_syntax_error: line 7: invalid syntax
+  e.g. _compression.py -> recovered_source_syntax_error: line 25: invalid decimal literal
+  e.g. _markupbase.py -> recovered_source_syntax_error: line 10: invalid decimal literal
+  e.g. _osx_support.py -> recovered_source_syntax_error: line 7: invalid syntax
+  e.g. _py_abc.py -> recovered_source_syntax_error: line 14: invalid syntax
+  e.g. _pydatetime.py -> recovered_source_syntax_error: line 343: invalid decimal literal
+  py_files_written=290 pyc_fallback_copies=159
+  compile-ok example: __future__.py -> /tmp/vendored-recovered-sample_app/__future__.py
+
+== edge_cases: extracted=389 converted=389 compiled_ok=140 failed=249 elapsed=19.6s
+  fail[recovered_source_syntax_error]=249
+  e.g. _aix_support.py -> recovered_source_syntax_error: line 8: invalid syntax
+  e.g. _collections_abc.py -> recovered_source_syntax_error: line 8: invalid syntax
+  e.g. _compat_pickle.py -> recovered_source_syntax_error: line 7: invalid syntax
+  e.g. _compression.py -> recovered_source_syntax_error: line 25: invalid decimal literal
+  e.g. _markupbase.py -> recovered_source_syntax_error: line 10: invalid decimal literal
+  e.g. _osx_support.py -> recovered_source_syntax_error: line 7: invalid syntax
+  e.g. _py_abc.py -> recovered_source_syntax_error: line 14: invalid syntax
+  e.g. _pydatetime.py -> recovered_source_syntax_error: line 343: invalid decimal literal
+  py_files_written=389 pyc_fallback_copies=249
+  compile-ok example: __future__.py -> /tmp/vendored-recovered-edge_cases/__future__.py
+exit=0

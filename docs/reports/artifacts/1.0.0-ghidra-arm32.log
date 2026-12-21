@@ -1,0 +1,111 @@
+$ timeout 300 analyzeHeadless /tmp/ghidra-proj-1.0.0-arm32 arch_arm32 -import docs/reports/artifacts/1.0.0-arch-arm32.elf -scriptPath /tmp/ghidra-scripts-1.0.0 -postScript ExportArch.java <out> name:main name:greet_arabic name:classify_value -deleteProject
+openjdk version "25.0.5.1" 2026-11-17 LTS
+OpenJDK Runtime Environment Temurin-25.0.5.1+2 (build 25.0.5.1+2-LTS)
+OpenJDK 64-Bit Server VM Temurin-25.0.5.1+2 (build 25.0.5.1+2-LTS, mixed mode)
+INFO  Using log config file: jar:file:/home/hatch/workspace/tools/ghidra/ghidra_12.2_PUBLIC/Ghidra/Framework/Generic/lib/Generic.jar!/generic.log4j.xml (LoggingInitialization)  
+INFO  Using log file: /root/.config/ghidra/ghidra_12.2_PUBLIC/application.log (LoggingInitialization)  
+INFO  Loading user preferences: /root/.config/ghidra/ghidra_12.2_PUBLIC/preferences (Preferences)  
+INFO  Searching for classes... (ClassSearcher)  
+INFO  Class search complete (11367 ms) (ClassSearcher)  
+INFO  Initializing SSL Context (DefaultSSLContextInitializer)  
+INFO  Initializing Random Number Generator... (SecureRandomFactory)  
+INFO  Random Number Generator initialization complete: NativePRNGNonBlocking (SecureRandomFactory)  
+INFO  Loaded 121 trusted CA certificate(s) from /etc/ssl/certs/ca-certificates.crt (UnixSystemTrustKeyStoreUtil)  
+INFO  Loaded 121 trusted CA certificates from the OS trust store. (DefaultTrustManagerFactory)  
+INFO  Loaded 117 trusted CA certificates from the Java default trust store. (DefaultTrustManagerFactory)  
+INFO  Headless startup complete (40141 ms) (AnalyzeHeadless)  
+INFO  Class searcher loaded 60 extension points (19 false positives) (ClassSearcher)  
+INFO  HEADLESS Script Paths:
+    /home/hatch/workspace/tools/ghidra/ghidra_12.2_PUBLIC/Ghidra/Features/MicrosoftCodeAnalyzer/ghidra_scripts
+    /home/hatch/workspace/tools/ghidra/ghidra_12.2_PUBLIC/Ghidra/Debug/Debugger-rmi-trace/ghidra_scripts
+    /home/hatch/workspace/tools/ghidra/ghidra_12.2_PUBLIC/Ghidra/Debug/Debugger/ghidra_scripts
+    /home/hatch/workspace/tools/ghidra/ghidra_12.2_PUBLIC/Ghidra/Processors/PIC/ghidra_scripts
+    /home/hatch/workspace/tools/ghidra/ghidra_12.2_PUBLIC/Ghidra/Features/WildcardAssembler/ghidra_scripts
+    /home/hatch/workspace/tools/ghidra/ghidra_12.2_PUBLIC/Ghidra/Processors/8051/ghidra_scripts
+    /tmp/ghidra-scripts-1.0.0
+    /home/hatch/workspace/tools/ghidra/ghidra_12.2_PUBLIC/Ghidra/Features/PyGhidra/ghidra_scripts
+    /home/hatch/workspace/tools/ghidra/ghidra_12.2_PUBLIC/Ghidra/Processors/DATA/ghidra_scripts
+    /home/hatch/workspace/tools/ghidra/ghidra_12.2_PUBLIC/Ghidra/Features/GnuDemangler/ghidra_scripts
+    /home/hatch/workspace/tools/ghidra/ghidra_12.2_PUBLIC/Ghidra/Features/DecompilerDependent/ghidra_scripts
+    /home/hatch/workspace/tools/ghidra/ghidra_12.2_PUBLIC/Ghidra/Features/VersionTracking/ghidra_scripts
+    /home/hatch/workspace/tools/ghidra/ghidra_12.2_PUBLIC/Ghidra/Features/PDB/ghidra_scripts
+    /home/hatch/workspace/tools/ghidra/ghidra_12.2_PUBLIC/Ghidra/Processors/Atmel/ghidra_scripts
+    /home/hatch/workspace/tools/ghidra/ghidra_12.2_PUBLIC/Ghidra/Features/BytePatterns/ghidra_scripts
+    /home/hatch/workspace/tools/ghidra/ghidra_12.2_PUBLIC/Ghidra/Features/BSim/ghidra_scripts
+    /home/hatch/workspace/tools/ghidra/ghidra_12.2_PUBLIC/Ghidra/Features/Swift/ghidra_scripts
+    /home/hatch/workspace/tools/ghidra/ghidra_12.2_PUBLIC/Ghidra/Features/Base/ghidra_scripts
+    /home/hatch/workspace/tools/ghidra/ghidra_12.2_PUBLIC/Ghidra/Features/SystemEmulation/ghidra_scripts
+    /home/hatch/workspace/tools/ghidra/ghidra_12.2_PUBLIC/Ghidra/Processors/JVM/ghidra_scripts
+    /home/hatch/workspace/tools/ghidra/ghidra_12.2_PUBLIC/Ghidra/Features/FunctionID/ghidra_scripts
+    /home/hatch/workspace/tools/ghidra/ghidra_12.2_PUBLIC/Ghidra/Features/Decompiler/ghidra_scripts
+    /home/hatch/workspace/tools/ghidra/ghidra_12.2_PUBLIC/Ghidra/Features/FileFormats/ghidra_scripts (HeadlessAnalyzer)  
+INFO  HEADLESS: execution starts (HeadlessAnalyzer)  
+INFO  Creating temporary project: /tmp/ghidra-proj-1.0.0-arm32/arch_arm32 (HeadlessAnalyzer)  
+INFO  Creating project: /tmp/ghidra-proj-1.0.0-arm32/arch_arm32 (DefaultProject)  
+INFO  REPORT: Processing input files:  (HeadlessAnalyzer)  
+INFO       project: /tmp/ghidra-proj-1.0.0-arm32/arch_arm32 (HeadlessAnalyzer)  
+INFO  IMPORTING: file:///home/hatch/workspace/nuitka-decompiler/docs/reports/artifacts/1.0.0-arch-arm32.elf (HeadlessAnalyzer)  
+INFO  Using Loader: Executable and Linking Format (ELF) (ProgramLoader)  
+INFO  Using Language/Compiler: ARM:LE:32:v8:default (ProgramLoader)  
+INFO  Using Library Search Path: [., /bin, /lib, /lib64, /lib/x86_64-linux-gnu, /lib/aarch64-linux-gnu, /usr/bin, /usr/lib, /usr/X11R6/bin, /usr/X11R6/lib, /usr/java/packages/lib, /usr/lib64] (ProgramLoader)  
+INFO  Additional info:
+Loading file:///home/hatch/workspace/nuitka-decompiler/docs/reports/artifacts/1.0.0-arch-arm32.elf?MD5=c61440a827e415f95a356069ee7b99f0...
+Failed to properly markup GNU Hash table at 000102cc: Conflicting data exists at address 000102e4 to 000102e7
+Setting block .dynamic to read-only
+------------------------------------------------
+
+Linking the External Programs of '1.0.0-arch-arm32.elf' to imported libraries...
+  [libdl.so] -> not found in project
+  [libc.so] -> not found in project
+------------------------------------------------
+
+Resolving External Symbols of [/1.0.0-arch-arm32.elf] - 5 unresolved symbols, no external libraries configured - skipping
+ (ProgramLoader)  
+INFO  IMPORTING: Loaded 0 additional files (HeadlessAnalyzer)  
+INFO  ANALYZING all memory and code: file:///home/hatch/workspace/nuitka-decompiler/docs/reports/artifacts/1.0.0-arch-arm32.elf (HeadlessAnalyzer)  
+INFO  Unable to find DWARF information, skipping DWARF analysis (DWARFAnalyzer)  
+INFO  Packed database cache: /var/tmp/root-ghidra/packed-db-cache (PackedDatabaseCache)  
+INFO  Applied data type archive: generic_clib (ApplyDataArchiveAnalyzer)  
+INFO  -----------------------------------------------------
+    ARM Constant Reference Analyzer            0.514 secs
+    ARM Symbol                                 0.002 secs
+    ASCII Strings                              5.033 secs
+    Apply Data Archives                        8.490 secs
+    Call Convention ID                         0.609 secs
+    Call-Fixup Installer                       0.009 secs
+    Create Address Tables                      0.006 secs
+    Create Function                            0.487 secs
+    DWARF                                      0.059 secs
+    Data Reference                             0.084 secs
+    Decompiler Switch Analysis                 1.724 secs
+    Demangler GNU                              0.303 secs
+    Disassemble Entry Points                   1.143 secs
+    Embedded Media                             0.003 secs
+    External Entry References                  0.001 secs
+    Function ID                                0.803 secs
+    Function Start Pre Search                  0.035 secs
+    Function Start Search                      0.670 secs
+    Function Start Search After Code           0.087 secs
+    Function Start Search After Data           0.108 secs
+    Non-Returning Functions - Discovered       0.215 secs
+    Non-Returning Functions - Known            0.015 secs
+    Reference                                  0.116 secs
+    Shared Return Calls                        0.257 secs
+    Source Language Support                    0.116 secs
+    Stack                                      0.275 secs
+    Subroutine References                      0.024 secs
+    Variadic Function Signature Override       1.933 secs
+-----------------------------------------------------
+     Total Time   23 secs
+-----------------------------------------------------
+ (AutoAnalysisManager)  
+INFO  REPORT: Analysis succeeded for file: file:///home/hatch/workspace/nuitka-decompiler/docs/reports/artifacts/1.0.0-arch-arm32.elf (HeadlessAnalyzer)  
+INFO  REPORT: Execute script: ExportArch.java '/home/hatch/workspace/nuitka-decompiler/docs/reports/artifacts/1.0.0-ghidra-arm32.txt' 'name:main' 'name:greet_arabic' 'name:classify_value'  (HeadlessAnalyzer)  
+INFO  SCRIPT: /tmp/ghidra-scripts-1.0.0/ExportArch.java (HeadlessAnalyzer)  
+INFO  ExportArch.java> ExportArch wrote /home/hatch/workspace/nuitka-decompiler/docs/reports/artifacts/1.0.0-ghidra-arm32.txt functions_non_external=19 (GhidraScript)  
+INFO  ANALYZING changes made by post scripts: file:///home/hatch/workspace/nuitka-decompiler/docs/reports/artifacts/1.0.0-arch-arm32.elf (HeadlessAnalyzer)  
+INFO  REPORT: Post-analysis succeeded for file: file:///home/hatch/workspace/nuitka-decompiler/docs/reports/artifacts/1.0.0-arch-arm32.elf (HeadlessAnalyzer)  
+INFO  /1.0.0-arch-arm32.elf: file created (root) (LocalFileSystem)  
+INFO  REPORT: Save succeeded for: /1.0.0-arch-arm32.elf (arch_arm32:/1.0.0-arch-arm32.elf) (HeadlessAnalyzer)  
+INFO  REPORT: Import succeeded (HeadlessAnalyzer)  
+exit=0
