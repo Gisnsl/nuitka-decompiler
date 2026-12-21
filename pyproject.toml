@@ -4,7 +4,7 @@ build-backend = "setuptools.build_meta"
 
 [project]
 name = "nuitka-decompiler"
-version = "1.0.0"
+version = "1.0.1"
 description = "Recover readable Python modules, constants and structure from Nuitka-compiled binaries"
 readme = "README.md"
 requires-python = ">=3.9"

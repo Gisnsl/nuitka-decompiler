@@ -252,3 +252,22 @@ class TestJobsIdenticalOutput(unittest.TestCase):
 
 if __name__ == "__main__":
     unittest.main()
+
+
+class TestSubProgress(unittest.TestCase):
+    def test_substage_and_elapsed_visible_in_bar(self):
+        stream = io.StringIO()
+        progress = _Progress(stream=stream, mode="always")
+        progress.stage(5, "Decompiling bytecode to source (py-cdec)")
+        progress.substage(5, 3, 24)
+        progress.tick()
+        text = stream.getvalue()
+        self.assertIn("(3/24)", text)
+        self.assertIn("elapsed", text)
+
+    def test_substage_plain_lines_without_bar(self):
+        stream = io.StringIO()
+        progress = _Progress(stream=stream, mode="never")
+        progress.stage(5, "Decompiling bytecode to source (py-cdec)")
+        progress.substage(5, 1, 4)
+        self.assertIn("1/4 parts done", stream.getvalue())

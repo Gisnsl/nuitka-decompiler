@@ -117,7 +117,7 @@ class TestPackagingDecision(unittest.TestCase):
             self.skipTest("tomllib unavailable")
         with open(ROOT / "pyproject.toml", "rb") as handle:
             project = tomllib.load(handle)["project"]
-        self.assertEqual(project["version"], "1.0.0")
+        self.assertEqual(project["version"], "1.0.1")
         self.assertEqual(project["dependencies"], [])
         extras = project["optional-dependencies"]
         # No native-disassembler extra; [all] is zstandard only.

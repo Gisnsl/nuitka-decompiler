@@ -107,7 +107,7 @@ Options:
 | `-q`, `--quiet` | Suppress progress output on stderr |
 | `--stage-timeout <seconds>` | Deadline per analysis stage (default: 600; `0` disables) |
 | `--check-libraries` | Report optional library availability and exit |
-| `--version` | Print `nuitka-decompiler 1.0.0` and exit |
+| `--version` | Print `nuitka-decompiler 1.0.1` and exit |
 | `--help` | Show help and exit |
 
 Exit codes: `0` = analysis completed (warnings may still be reported),

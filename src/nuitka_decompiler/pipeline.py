@@ -453,6 +453,7 @@ class _Progress:
                     and (self.mode == "always" or self._isatty))
         self._completed = set()
         self._current = {}  # index -> label, for parallel stages
+        self._sub = {}  # index -> (done, total) shard sub-progress
         self._started = time.monotonic()
         self._lock = threading.Lock()
         self._bar_drawn = False
@@ -471,14 +472,20 @@ class _Progress:
         if whole < self._BAR_WIDTH:
             bar += "╸" if filled - whole >= 0.5 else "─"
             bar += "─" * (self._BAR_WIDTH - whole - 1)
-        labels = [self._current[i] for i in sorted(self._current)]
+        labels = []
+        for i in sorted(self._current):
+            text = self._current[i]
+            sub = self._sub.get(i)
+            if sub and sub[1] > 1:
+                text = "%s (%d/%d)" % (text, sub[0], sub[1])
+            labels.append(text)
         label = " + ".join(labels) if labels else "Done"
         elapsed = time.monotonic() - self._started
         eta = (elapsed * (1.0 - fraction) / fraction
                if 0.0 < fraction < 1.0 else (0.0 if fraction >= 1.0 else None))
-        line = "%s %3d%% [%d/%d] %s ETA %s" % (
+        line = "%s %3d%% [%d/%d] %s elapsed %s ETA %s" % (
             bar, percent, len(self._completed), self.total, label,
-            _format_eta(eta))
+            _format_eta(elapsed), _format_eta(eta))
         try:
             width = shutil.get_terminal_size().columns
         except Exception:
@@ -527,7 +534,29 @@ class _Progress:
             return
         with self._lock:
             self._current.pop(index, None)
+            self._sub.pop(index, None)
             self._completed.add(index)
+            self._render()
+
+    def substage(self, index, done, total):
+        """Shard sub-progress inside a long stage (never looks hung)."""
+        if self.quiet or total <= 1:
+            return
+        with self._lock:
+            self._sub[index] = (done, total)
+            if self.bar:
+                self._render()
+            else:
+                self.stream.write(
+                    "      %s: %d/%d parts done\n"
+                    % (self._current.get(index, "stage"), done, total))
+                self.stream.flush()
+
+    def tick(self):
+        """Heartbeat redraw so elapsed time visibly advances."""
+        if self.quiet or not self.bar:
+            return
+        with self._lock:
             self._render()
 
     def note(self, message):
@@ -562,6 +591,7 @@ class _Progress:
 # --------------------------------------------------------------------------
 
 _WORKER_CONTEXT = {}
+_MISSING = object()  # shard slot not yet filled (order preservation)
 
 
 def _worker_init(context=None):
@@ -973,39 +1003,72 @@ def run_pipeline(input_path, output_dir, quiet=False,
                 pool = mp_context.Pool(
                     processes=min(jobs, len(flat)),
                     initializer=_worker_init, initargs=(context,))
-                async_results = [
-                    (pos, pool.apply_async(_call_sibling, (task,)))
-                    for pos, task in flat
-                ]
+                counters = {}
+                async_results = []
+                for pos, task in flat:
+                    task_idx = counters.get(pos, 0)
+                    counters[pos] = task_idx + 1
+                    async_results.append(
+                        (pos, task_idx,
+                         pool.apply_async(_call_sibling, (task,))))
                 pool.close()
                 deadline = (started + stage_timeout
                             if stage_timeout and stage_timeout > 0 else None)
-                for pos, async_result in async_results:
-                    remaining = (None if deadline is None else
-                                 max(0.0, deadline - time.monotonic()))
-                    try:
-                        outcome = async_result.get(timeout=remaining)
-                    except mp.TimeoutError:
-                        failures.setdefault(
-                            pos, ("timeout",
-                                  "stage timed out after %.0fs and was "
-                                  "aborted" % stage_timeout))
+                # Poll instead of blocking on the first result: shard
+                # completions update sub-progress as they land and a
+                # heartbeat redraws elapsed time, so a long stage on
+                # a slow device never looks frozen at one percent.
+                pending = list(async_results)
+                done_tasks = {pos: 0 for pos in range(len(specs))}
+                last_tick = time.monotonic()
+                while pending:
+                    if deadline is not None \
+                            and time.monotonic() >= deadline:
+                        for pos, _idx, _ar in pending:
+                            failures.setdefault(
+                                pos, ("timeout",
+                                      "stage timed out after %.0fs and "
+                                      "was aborted" % stage_timeout))
                         pool.terminate()
+                        pending = []
                         break
-                    except Exception as exc:  # pool/worker failure
-                        failures.setdefault(
-                            pos, ("error", "%s: %s"
-                                  % (type(exc).__name__, exc)))
-                        continue
-                    if outcome[0] == "ok":
-                        shard_results[pos].append(outcome[1])
-                    else:
-                        failures.setdefault(
-                            pos, ("error", "%s: %s"
-                                  % (outcome[1], outcome[2])))
-                    if len(shard_results[pos]) >= len(specs[pos]["tasks"]):
-                        durations[pos] = time.monotonic() - started
-                        progress.stage_done(specs[pos]["index"])
+                    progressed = False
+                    for pos, task_idx, async_result in list(pending):
+                        if not async_result.ready():
+                            continue
+                        pending.remove((pos, task_idx, async_result))
+                        progressed = True
+                        try:
+                            outcome = async_result.get(timeout=0)
+                        except Exception as exc:  # pool/worker failure
+                            failures.setdefault(
+                                pos, ("error", "%s: %s"
+                                      % (type(exc).__name__, exc)))
+                            continue
+                        if outcome[0] == "ok":
+                            # Slot by task index: completion order
+                            # must never change merge order/output.
+                            slots = shard_results[pos]
+                            while len(slots) <= task_idx:
+                                slots.append(_MISSING)
+                            slots[task_idx] = outcome[1]
+                        else:
+                            failures.setdefault(
+                                pos, ("error", "%s: %s"
+                                      % (outcome[1], outcome[2])))
+                        done_tasks[pos] += 1
+                        progress.substage(
+                            specs[pos]["index"], done_tasks[pos],
+                            len(specs[pos]["tasks"]))
+                        if done_tasks[pos] \
+                                >= len(specs[pos]["tasks"]):
+                            durations[pos] = time.monotonic() - started
+                            progress.stage_done(specs[pos]["index"])
+                    if not progressed:
+                        time.sleep(0.2)
+                    if time.monotonic() - last_tick >= 2.0:
+                        progress.tick()
+                        last_tick = time.monotonic()
                 pool.join()
             except Exception:
                 # Pool itself failed: fall through to sequential below.
@@ -1051,6 +1114,10 @@ def run_pipeline(input_path, output_dir, quiet=False,
                 _WORKER_CONTEXT = previous_context
             for spec in specs:
                 progress.stage_done(spec["index"])
+        for pos in shard_results:
+            shard_results[pos] = [
+                value for value in shard_results[pos]
+                if value is not _MISSING]
         for pos, spec in enumerate(specs):
             if pos not in failures \
                     and len(shard_results[pos]) < len(spec["tasks"]):
@@ -1452,24 +1519,28 @@ def run_pipeline(input_path, output_dir, quiet=False,
                        str(out_dir / "bytecode_source"))],
             "default": None,
         }
-        names = [str(item.get("name") or "")
-                 if isinstance(item, dict) else ""
-                 for item in bytecode_items]
-        keys = [re.sub(r"[^A-Za-z0-9]+", "/", name).strip("/").lower()
-                for name in names]
-        if jobs > 1 and len(bytecode_items) >= 8 \
-                and len(set(keys)) == len(keys):
-            # Shard .pyc decompilation across cores; unique output
-            # names keep files byte-identical.  Many more shards
+        if jobs > 1 and len(bytecode_items) >= 8:
+            # Shard .pyc decompilation across cores.  Output stems
+            # are preassigned in original order (duplicate module
+            # names get the same _2/_3 suffixes the sequential path
+            # assigns), so shards never collide on filenames.  The
+            # old uniqueness gate meant ONE duplicate name in a
+            # 318-file onefile payload disabled sharding entirely
+            # and a single core did all the work.  Many more shards
             # than workers (still contiguous, so the merge restores
             # the original order exactly): per-file cost varies by
             # orders of magnitude, and one shard per worker left the
             # worker holding the heavy modules running long after
             # the others finished.
             shard_count = min(len(bytecode_items), pyc_workers * 8)
+            stems = pyc_source_mod.assign_output_stems(bytecode_items)
+            sharded_items = [
+                dict(item, output_stem=stem)
+                if isinstance(item, dict) else item
+                for item, stem in zip(bytecode_items, stems)]
             pyc_spec["tasks"] = [
                 ("pyc_source", chunk, str(out_dir / "bytecode_source"))
-                for chunk in _chunks(bytecode_items, shard_count)
+                for chunk in _chunks(sharded_items, shard_count)
             ]
             pyc_spec["merge"] = _merge_pyc_results
         specs.append(pyc_spec)

@@ -1,3 +1,21 @@
+## [1.0.1] - 2026-12-21
+
+### Fixed
+- One duplicate bytecode module name in a onefile payload no longer
+  disables .pyc decompilation sharding: output stems are preassigned
+  in original order, so hundreds of stdlib .pyc files spread across
+  cores instead of running on one (measured on a real Termux arm64
+  onefile, 318 bytecode entries: the stage sat at 64% with no visible
+  progress; it now completes with shard sub-progress).
+- Long stages show shard sub-progress and elapsed time; the progress
+  bar redraws on a heartbeat so it never looks frozen.
+- py-cdec caches instruction lists per code object (re-running `dis`
+  was the largest single cost on stdlib modules).
+- Bytecode-source batch has a 300s work budget with named
+  `decompile_budget_exceeded` skips (original .pyc kept) and
+  size-scaled per-file timeouts, instead of losing the whole stage
+  to the pipeline deadline.
+
 ## Unreleased (cross-architecture strings completeness)
 
 ### Fixed

@@ -45,7 +45,7 @@ class TestCli(unittest.TestCase):
         self.assertEqual(
             stdout.getvalue().strip(), "nuitka-decompiler %s" % __version__
         )
-        self.assertEqual(__version__, "1.0.0")
+        self.assertEqual(__version__, "1.0.1")
 
     def test_rejects_python_source(self):
         with tempfile.TemporaryDirectory() as tmp:

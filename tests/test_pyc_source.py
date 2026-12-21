@@ -139,3 +139,27 @@ class TestDecompileBytecodeDir(unittest.TestCase):
 
 if __name__ == "__main__":
     unittest.main()
+
+
+class TestBatchBudget(unittest.TestCase):
+    def test_budget_exceeded_skips_named_and_keeps_pyc(self):
+        with tempfile.TemporaryDirectory() as tmp:
+            src = Path(tmp) / "mod.pyc"
+            src.write_bytes(make_pyc())
+            out = Path(tmp) / "out"
+            summary = decompile_bytecode_dir(
+                [{"name": "mod", "path": str(src)}], out,
+                budget_seconds=0.000001)
+            self.assertEqual(summary["converted"], 0)
+            self.assertIn("decompile_budget_exceeded",
+                          summary["failed"][0]["error"])
+            self.assertTrue((out / "mod.pyc").exists())
+
+    def test_instruction_cache_returns_copies(self):
+        from nuitka_decompiler.vendor.py_cdec.main import (
+            get_instructions_for)
+        code = compile("x = 1\nprint(x)\n", "t.py", "exec")
+        first = get_instructions_for(code)
+        first.clear()
+        second = get_instructions_for(code)
+        self.assertGreater(len(second), 0)

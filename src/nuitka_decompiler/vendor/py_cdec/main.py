@@ -38,6 +38,7 @@ import re
 import sys
 import tokenize
 import types
+import weakref
 from dataclasses import dataclass
 from pathlib import Path
 from types import CodeType
@@ -1251,26 +1252,51 @@ def detect_marshal_version(data: bytes) -> Optional[Tuple[int, int]]:
     return None
 
 
+# Instruction lists are requested repeatedly for the same code object
+# (CFG build, structure pass, body emit, child scan): measured on
+# stdlib 3.14 modules, re-running dis each time was the single largest
+# cost and made large onefile payloads look hung on slow devices.
+# Cache per code object (weak keys: no leak, no id-reuse hazard) and
+# hand out shallow copies so callers cannot mutate the cached list.
+_INSTRUCTION_CACHE: Any = weakref.WeakKeyDictionary()
+
+
 def get_instructions_for(
     code: Any, version: Optional[Tuple[int, int]] = None
 ) -> List[Any]:
     """Instructions for ``code``: native dis on a matching host, the
     embedded decoder for 3.13/3.14 bytecode on a mismatched host."""
+    cache_key = version
+    try:
+        per_code = _INSTRUCTION_CACHE.get(code)
+    except TypeError:
+        per_code = None
+    if per_code is not None and cache_key in per_code:
+        return list(per_code[cache_key])
     host = sys.version_info[:2]
-    if version is not None and version != host:
-        if version in CROSS_VERSION_DECODABLE:
-            return decode_instructions(code, version)
-    if _is_code_like(code) and not isinstance(code, CodeType) \
+    if version is not None and version != host \
+            and version in CROSS_VERSION_DECODABLE:
+        result = decode_instructions(code, version)
+    elif _is_code_like(code) and not isinstance(code, CodeType) \
             and version in CROSS_VERSION_DECODABLE:
         # A CodeLike read from a .pyc has no co_lines/co_positions, so
         # the host dis cannot decode it even when the versions match.
-        return decode_instructions(code, version)
+        result = decode_instructions(code, version)
         # Other versions: best effort through host dis (marshal may
         # still load); failures surface as named errors upstream.
+    else:
+        try:
+            result = list(dis.get_instructions(code, **get_dis_kwargs()))
+        except TypeError:
+            result = list(dis.get_instructions(code))
     try:
-        return list(dis.get_instructions(code, **get_dis_kwargs()))
+        if per_code is None:
+            per_code = {}
+            _INSTRUCTION_CACHE[code] = per_code
+        per_code[cache_key] = result
     except TypeError:
-        return list(dis.get_instructions(code))
+        pass
+    return list(result)
 
 
 def _is_jump_instruction(instr: Any) -> bool:

@@ -33,6 +33,7 @@ import re
 import signal
 import sys
 import tempfile
+import time
 import threading
 import warnings
 from pathlib import Path
@@ -346,6 +347,38 @@ def _safe_relative(name: str) -> Path | None:
     return Path(*parts)
 
 
+def assign_output_stems(bytecode_items) -> list:
+    """Unique output stem per item, in original order.
+
+    The pipeline shards decompilation across cores; preassigning
+    stems with the exact suffix rules below lets shards write in
+    parallel without filename collisions -- previously one duplicate
+    module name (e.g. importlib/abc.py twice in a onefile payload)
+    disabled sharding entirely and hundreds of .pyc files ran on a
+    single core, which looked hung on slow devices.
+    """
+    used: set = set()
+    stems = []
+    for item in bytecode_items or []:
+        name = item.get("name") or "bytecode" if isinstance(item, dict) \
+            else "bytecode"
+        stem_key = item.get("output_stem")
+        if not stem_key:
+            relative = _safe_relative(name)
+            if relative is None:
+                relative = Path(_safe_stem(name))
+            if relative.suffix in (".py", ".pyc", ".pyo"):
+                relative = relative.with_suffix("")
+            stem_key = str(relative)
+            suffix = 2
+            while stem_key in used:
+                stem_key = "%s_%d" % (relative, suffix)
+                suffix += 1
+        used.add(stem_key)
+        stems.append(stem_key)
+    return stems
+
+
 def decompile_bytecode_dir(bytecode_items, out_dir, **kwargs) -> dict:
     """Convert extracted ``.bytecode`` entries to ``.py`` under out_dir.
 
@@ -367,6 +400,16 @@ def decompile_bytecode_dir(bytecode_items, out_dir, **kwargs) -> dict:
     destination = Path(out_dir)
     destination.mkdir(parents=True, exist_ok=True)
     items = list(bytecode_items or [])
+    # Overall work budget: a onefile payload carries hundreds of
+    # stdlib .pyc files; on a slow device the batch must finish with
+    # named skips (original .pyc kept) instead of looking hung until
+    # the pipeline stage deadline kills the whole stage and loses
+    # every result.  Per-file timeouts scale with file size for the
+    # same reason (a flat 30s lets a few pathological files eat the
+    # batch on slow hardware).
+    budget = kwargs.pop("budget_seconds", 300.0)
+    deadline = (time.monotonic() + budget
+                if budget and budget > 0 else None)
     converted = 0
     compiled_ok = 0
     failed: list = []
@@ -396,7 +439,20 @@ def decompile_bytecode_dir(bytecode_items, out_dir, **kwargs) -> dict:
             item_kwargs.setdefault(
                 "python_version", item["python_version"]
             )
-        result = decompile_pyc_file(src_path, **item_kwargs)
+        if deadline is not None and time.monotonic() >= deadline:
+            result = _result(
+                False, "",
+                "decompile_budget_exceeded: batch budget %.0fs "
+                "reached; original .pyc kept" % budget, [])
+        else:
+            if "timeout" not in item_kwargs:
+                try:
+                    size = Path(src_path).stat().st_size
+                except OSError:
+                    size = 0
+                item_kwargs["timeout"] = min(
+                    DEFAULT_TIMEOUT, max(8.0, 5.0 + size / 16384.0))
+            result = decompile_pyc_file(src_path, **item_kwargs)
         # decompile_pyc_file names the source by path; prefer module name.
         if result["source"]:
             result["source"] = re.sub(
